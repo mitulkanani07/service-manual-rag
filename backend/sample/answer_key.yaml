@@ -1,0 +1,239 @@
+# The correct answers, copied by hand from the official PDFs in sample/pdfs/.
+# Only tests and evals may read this file. The app must never read it.
+#
+# applies_to lists only the Cessna 172 family. Most notices also cover other models.
+# page is the page number inside the PDF. ref is the paragraph of the rule.
+# Notice numbers need quotes, because YAML would read 2000-04-01 as a date.
+# from_picture: the value is printed in a drawing or in a table saved as a picture.
+
+notices:
+  - code: "2000-04-01"
+    topic: Engine oil pressure switch
+    published_on: 2000-02-22
+    effective_on: 2000-03-11
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2000-02-22/pdf/00-3794.pdf
+    applies_to:
+      - {model: 172R, serials: [17280001-17280830]}
+      - {model: 172S, serials: [172S8001-172S8324, 172S8326-172S8333, 172S8340, 172S8342, 172S8344, 172S8345, 172S8347]}
+    facts:
+      - {id: first-check, page: 3, ref: (d), values: ["25 hours"]}
+      - {id: old-switch, page: 3, ref: (d), values: ["77041", "Prior to further flight"]}
+      - {id: new-switch, page: 3, ref: (d), values: ["83278", "No further action is required"]}
+
+  - code: "2013-11-11"
+    topic: Engine oil pressure switch
+    published_on: 2013-06-27
+    effective_on: 2013-08-01
+    replaces: ["2000-04-01"]
+    url: https://www.govinfo.gov/content/pkg/FR-2013-06-27/pdf/2013-14995.pdf
+    applies_to:
+      - {model: 172R, serials: [17280001-17281618]}
+      - {model: 172S, serials: [172S8001-172S11256]}
+    facts:
+      - {id: first-check, page: 2, ref: (g), values: ["12 months", "August 1, 2013"]}
+      - {id: old-switch, page: 2, ref: (g), values: ["77041", "before further flight"]}
+      - {id: new-switch-limit, page: 2, ref: (g), values: ["83278", "3,000 hours TIS", "50 hours TIS"]}
+
+  - code: "2008-03-02"
+    topic: Fuel return line
+    published_on: 2008-01-31
+    effective_on: 2008-03-06
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2008-01-31/pdf/E8-1460.pdf
+    applies_to:
+      - {model: 172R, serials: [17281188-17281390]}
+      - {model: 172S, serials: [172S9491-172S10489]}
+    facts:
+      - {id: deadline, page: 3, ref: (e), values: ["100 hours", "12 months"]}
+      - {id: smallest-gap, page: 3, ref: (e), values: ["0.5 inch"]}
+      - {id: parts, page: 3, ref: (e), values: ["0500118-49", "MC0543022-2C"]}
+
+  - code: "2012-02-02"
+    topic: Fuel return line
+    published_on: 2012-02-07
+    effective_on: 2012-03-13
+    replaces: ["2008-03-02"]
+    url: https://www.govinfo.gov/content/pkg/FR-2012-02-07/pdf/2012-1451.pdf
+    applies_to:
+      - {model: 172R, serials: [17281188-17281390, 17281391-17281572]}
+      - {model: 172S, serials: [172S9491-172S10489, 172S10490-172S11073]}
+    facts:
+      - {id: deadline-new-groups, page: 3, ref: (g), values: ["100 hours TIS", "March 13, 2012", "12 months"]}
+      - {id: smallest-gap, page: 3, ref: (i), values: ["0.5 inch"]}
+
+  - code: "2012-22-01"
+    topic: Fuel return line
+    published_on: 2012-11-23
+    effective_on: 2012-12-28
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2012-11-23/pdf/2012-26500.pdf
+    applies_to:
+      - {model: 172R, serials: [17280001-17281187], only_if: Modification kit MK172-28-01 (service bulletin SB04-28-03) was installed}
+      - {model: 172S, serials: [172S8001-172S9490], only_if: Modification kit MK172-28-01 (service bulletin SB04-28-03) was installed}
+    # The PDF prints "l72S8001", with a small letter L in place of the 1.
+    facts:
+      - {id: deadline, page: 3, ref: (g), values: ["100 hours", "12 calendar months"]}
+      - {id: smallest-gap, page: 3, ref: (i), values: ["0.5 inch"]}
+
+  - code: "2013-03-15"
+    topic: Fuel return line
+    published_on: 2013-02-12
+    effective_on: 2013-03-19
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2013-02-12/pdf/2013-02897.pdf
+    applies_to:
+      - {model: 172R, serials: [17281573-17281616]}
+      - {model: 172S, serials: [172S11074-172S11193]}
+    # The PDF prints "l72S11074", with a small letter L in place of the 1.
+    facts:
+      - {id: part, page: 3, ref: (g), values: ["0516031-1"]}
+      - {id: extra-work, page: 3, ref: (j), values: ["support clamps and brackets"]}
+
+  - code: "2003-24-13"
+    topic: KAP 140 autopilot
+    published_on: 2003-12-04
+    effective_on: 2004-01-20
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2003-12-04/pdf/03-30075.pdf
+    applies_to:
+      - {model: 172R, serials: [17280001-17281073, 17281075-17281127, 17281130], only_if: A KAP 140 autopilot computer with one of the listed part numbers is installed}
+      - {model: 172S, serials: [172S8001-172S9195, 172S9197, 172S9198, 172S9200-172S9203], only_if: A KAP 140 autopilot computer with one of the listed part numbers is installed}
+    facts:
+      - {id: part-numbers, page: 3, ref: (c), values: ["065-00176-2602", "065-00176-5402", "065-00176-7702"]}
+
+  - code: "2004-15-18"
+    topic: KAP 140 autopilot
+    published_on: 2004-07-30
+    effective_on: 2004-09-12
+    replaces: ["2003-24-13"]
+    url: https://www.govinfo.gov/content/pkg/FR-2004-07-30/pdf/04-17217.pdf
+    applies_to:
+      - {model: 172R, serials: [17280001-17281073, 17281075-17281127, 17281130], only_if: A KAP 140 autopilot computer with one of the listed part numbers is installed}
+      - {model: 172S, serials: [172S8001-172S9195, 172S9197, 172S9198, 172S9200-172S9203], only_if: A KAP 140 autopilot computer with one of the listed part numbers is installed}
+    facts:
+      - {id: added-part-numbers, page: 3, ref: (c), values: ["065-00176-2501", "065-00176-5001", "065-00176-5101", "065-00176-5201"]}
+      - {id: deadline-new-group, page: 4, ref: (e), values: ["100 hours", "September 12, 2004"]}
+
+  - code: "2006-17-04"
+    topic: Fuel hose connections
+    published_on: 2006-08-18
+    effective_on: 2006-09-01
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2006-08-18/pdf/E6-13442.pdf
+    applies_to:
+      - {model: 172R, serials: [17281244-17281334]}
+      - {model: 172S, serials: [172S9809-172S10219]}
+    facts:
+      - {id: deadline, page: 3, ref: (e), values: ["5 hours"]}
+
+  - code: "2007-08-03"
+    topic: Fuel hose connections
+    published_on: 2007-04-12
+    effective_on: 2007-05-02
+    replaces: ["2006-17-04"]
+    url: https://www.govinfo.gov/content/pkg/FR-2007-04-12/pdf/E7-6826.pdf
+    applies_to:
+      - {model: 172R, serials: [17281244-17281364, 17281366-17281372, 17281374-17281376, 17281379]}
+      - {model: 172S, serials: [172S9809-172S10349, 172S10351-172S10374, 172S10376-172S10423, 172S10425-172S10426, 172S10428-172S10430, 172S10432-172S10444, 172S10446-172S10450, 172S10452-172S10454]}
+    facts:
+      - {id: deadline, page: 3, ref: (e), values: ["5 hours", "May 2, 2007"]}
+      - {id: smallest-hose-torque, page: 4, ref: appendix, values: ["135", "150"]}
+
+  - code: "2001-06-17"
+    topic: Engine idle speed and fuel mixture
+    published_on: 2001-03-30
+    effective_on: 2001-04-20
+    replaces: []
+    # The rule text on page 2 prints the wrong number, 2001-06-14.
+    # The FAA corrected it to 2001-06-17 on April 10, 2001. The header on page 1 is right.
+    other_code: "2001-06-14"
+    url: https://www.govinfo.gov/content/pkg/FR-2001-03-30/pdf/01-7831.pdf
+    applies_to:
+      - {model: 172R, serials: all}
+      - {model: 172S, serials: all}
+    facts:
+      - {id: deadline, page: 3, ref: (d), values: ["10 hours"]}
+      - {id: idle-speed, page: 3, ref: (d), values: ["575", "625"]}
+
+  - code: "2005-13-10"
+    topic: Main circuit breakers
+    published_on: 2005-06-22
+    effective_on: 2005-08-09
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2005-06-22/pdf/05-12175.pdf
+    applies_to:
+      - {model: 172R, serials: [17281186-17281232]}
+      - {model: 172S, serials: [172S9476-172S9689, 172S9691-172S9770]}
+    facts:
+      - {id: deadline, page: 3, ref: (e), values: ["30 days"]}
+      - {id: breaker, page: 3, ref: (e), values: ["40-amp", "S3100-297", "S3100-344"]}
+
+  - code: "2001-23-03"
+    topic: Door post switch and fuel line
+    published_on: 2001-11-15
+    effective_on: 2001-12-27
+    replaces: ["80-04-08"]
+    url: https://www.govinfo.gov/content/pkg/FR-2001-11-15/pdf/01-28332.pdf
+    applies_to:
+      - {model: 172N, serials: [17261445, 17261578, 17267585-17270049, 17270050, 17270051-17274009]}
+      - {model: 172P, serials: [17274010-17276654]}
+      - {model: 172RG, serials: [172RG0001-172RG1191, "691"]}
+      - {model: F172N, serials: [F17201515-F17202039]}
+      - {model: F172P, serials: [F17202040-F17202254]}
+      - {model: FR172J, serials: [FR17200531-FR17200590]}
+      - {model: FR172K, serials: [FR17200591-FR17200675]}
+      - {model: R172K, serials: [R1722000-R1723454, "680"]}
+    facts:
+      - {id: repeat, page: 3, ref: (d), values: ["100 hours", "12 calendar months"]}
+      - {id: part, page: 4, ref: (d), values: ["0511080-1"]}
+
+  - code: "2011-10-09"
+    topic: Seat rails
+    published_on: 2011-05-13
+    effective_on: 2011-06-17
+    replaces: ["87-20-03 R2"]
+    url: https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-10988.pdf
+    applies_to:
+      - {models: ["172", 172A, 172B, 172C, 172D, 172E, 172F, 172G, 172H, 172I, 172K, 172L, 172M, 172N, 172P, 172Q, 172RG, F172D, F172E, F172F, F172G, F172H, F172K, F172L, F172M, F172N, F172P, FR172E, FR172F, FR172G, FR172H, FR172J, FR172K, P172D, R172E, R172F, R172G, R172H, R172J, R172K], serials: all}
+    facts:
+      - {id: repeat, page: 5, ref: (g), values: ["100 hours", "12 months"]}
+      - {id: hole-size, page: 5, ref: (g), values: ["0.42 of an inch"]}
+      - {id: tang-thickness, page: 6, ref: (g), values: ["0.05 of an inch"]}
+      - {id: tang-length, page: 7, ref: (g), values: ["0.230 inches"]}
+      - {id: pin-depth, page: 8, ref: (g), values: ["0.15 of an inch"]}
+      - {id: crack-rules, page: 8, ref: figure 5, from_picture: true, values: ["exceeds four", "closer than one inch"]}
+
+  - code: "2020-18-01"
+    topic: Cracks at the wing strut
+    published_on: 2020-10-07
+    effective_on: 2020-11-12
+    replaces: []
+    url: https://www.govinfo.gov/content/pkg/FR-2020-10-07/pdf/2020-22039.pdf
+    applies_to:                      # page 4 is a table saved as a picture
+      - {model: 172N, serials: [17272885-17274009]}
+      - {model: 172P, serials: all}
+      - {model: 172Q, serials: [17275869, 17275927-17275934, 17275952, 17275959, 17275960, 17275962, 17275964, 17275965, 17275967, 17275968, 17275969, 17275971, 17275992, 17275999, 17276002, 17276005, 17276029, 17276032, 17276042, 17276045, 17276051, 17276052, 17276054, 17276101, 17276109, 17276140, 17276147, 17276188, 17276211]}
+      - {model: 172RG, serials: all}
+      - {model: F172N, serials: [F17201910-F17202039]}
+      - {model: F172P, serials: all}
+      - {model: FR172K, serials: [FR17200656-FR17200675]}
+      - {model: R172K, serials: [R1723200-R1723454]}
+    facts:
+      - {id: first-check, page: 5, ref: (g), values: ["4,000 hours", "200 hours TIS"]}
+      - {id: repeat, page: 5, ref: (h), values: ["36 calendar months", "1,000 hours TIS"]}
+
+# Which notices the app must show for a machine. Numbers that were replaced must not appear.
+# maybe = the notice depends on an installed part, so the app must ask, not decide.
+machines:
+  - {model: 172R, serial: "17280500", applies: ["2001-06-17", "2013-11-11"], maybe: ["2004-15-18", "2012-22-01"]}
+  - {model: 172R, serial: "17281450", applies: ["2001-06-17", "2012-02-02", "2013-11-11"], maybe: []}
+  - {model: 172S, serial: 172S9500, applies: ["2001-06-17", "2005-13-10", "2012-02-02", "2013-11-11"], maybe: []}
+  - {model: 172N, serial: "17273000", applies: ["2001-23-03", "2011-10-09", "2020-18-01"], maybe: []}
+  # Limits: the last number of one group and the first of the next.
+  - {model: 172R, serial: "17281187", applies: ["2001-06-17", "2005-13-10", "2013-11-11"], maybe: ["2012-22-01"]}
+  - {model: 172R, serial: "17281188", applies: ["2001-06-17", "2005-13-10", "2012-02-02", "2013-11-11"], maybe: []}
+  - {model: 172R, serial: "17281572", applies: ["2001-06-17", "2012-02-02", "2013-11-11"], maybe: []}
+  - {model: 172R, serial: "17281573", applies: ["2001-06-17", "2013-03-15", "2013-11-11"], maybe: []}
+  - {model: 172R, serial: "17281364", applies: ["2001-06-17", "2007-08-03", "2012-02-02", "2013-11-11"], maybe: []}
+  - {model: 172R, serial: "17281365", applies: ["2001-06-17", "2012-02-02", "2013-11-11"], maybe: []}   # a gap in "2007-08-03"
