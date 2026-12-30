@@ -1,0 +1,102 @@
+"""Everything that asks the database which documents count. No AI decides anything here."""
+
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+from psycopg import AsyncConnection
+from psycopg.rows import dict_row
+
+SQL_DIR = Path(__file__).parent.parent / "db"
+HYBRID_SQL = (SQL_DIR / "hybrid_search.sql").read_text()
+MY_AIRPLANE_SQL = (SQL_DIR / "my_airplane.sql").read_text()
+NEWEST_SQL = (SQL_DIR / "newest_notice.sql").read_text()
+
+
+def split_serial(serial: str) -> tuple[str, int]:
+    """'172S9491' -> ('172S', 9491) and '17281450' -> ('', 17281450)"""
+    match = re.fullmatch(r"(.*?[A-Z])?(\d{1,9})", serial.strip().upper())
+    if not match:
+        raise ValueError("This does not look like a serial number.")
+    return match[1] or "", int(match[2])
+
+
+@dataclass
+class Airplane:
+    model: str
+    serial: str
+    role: str = "technician"
+    as_of: date = field(default_factory=date.today)
+
+    def params(self) -> dict:
+        prefix, number = split_serial(self.serial)
+        return {
+            "model": self.model,
+            "prefix": prefix,
+            "number": number,
+            "role": self.role,
+            "as_of": self.as_of,
+        }
+
+
+async def _rows(conn: AsyncConnection, sql: str, params: dict) -> list[dict]:
+    async with conn.cursor(row_factory=dict_row) as cur:
+        await cur.execute(sql, params)
+        return await cur.fetchall()
+
+
+async def check_serial(conn: AsyncConnection, airplane: Airplane) -> None:
+    """Stop when the serial number has the wrong form for the model. Without this check, a
+    typing mistake would look like good news: 'no rules found'."""
+    params = airplane.params()
+    prefix = params["prefix"]
+    # Very short numbers are single test airplanes. They count only when they match exactly.
+    rows = await _rows(
+        conn,
+        """
+        SELECT DISTINCT serial_prefix FROM document_applicability
+        WHERE model = %(model)s
+          AND (serial_prefix <> '' OR serial_from > 9999
+               OR (serial_prefix = %(prefix)s
+                   AND %(number)s BETWEEN serial_from AND serial_to))""",
+        params,
+    )
+    known = {row["serial_prefix"] for row in rows}
+    if known and prefix not in known:
+        example = " or ".join(f"with {p}" if p else "without letters" for p in sorted(known))
+        raise ValueError(f"Serial numbers of the {airplane.model} are written {example}.")
+
+
+async def hybrid_search(
+    conn: AsyncConnection,
+    airplane: Airplane,
+    *,
+    question: str,
+    embedding: list[float],
+    codes: list[str],
+    current_only: bool = True,
+) -> list[dict]:
+    """current_only=False is for the pipelines that do not know about replaced notices."""
+    return await _rows(
+        conn,
+        HYBRID_SQL,
+        {
+            **airplane.params(),
+            "question": question,
+            "embedding": str(embedding),
+            "codes": codes,
+            "current_only": current_only,
+        },
+    )
+
+
+async def my_airplane(conn: AsyncConnection, airplane: Airplane) -> list[dict]:
+    """Every current rule for one airplane. only_if means: a person must check a part first."""
+    return await _rows(conn, MY_AIRPLANE_SQL, airplane.params())
+
+
+async def newest_notices(conn: AsyncConnection, codes: list[str], as_of: date) -> dict[str, str]:
+    """{'2000-04-01': '2013-11-11'} for every asked number that is no longer the right one."""
+    rows = await _rows(conn, NEWEST_SQL, {"codes": codes, "as_of": as_of})
+    return {row["asked"]: row["newest"] for row in rows}

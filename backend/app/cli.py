@@ -1,0 +1,139 @@
+"""All commands. Run them from the backend folder: uv run python -m app.cli --help"""
+
+import asyncio
+from collections.abc import Coroutine
+from decimal import Decimal
+from pathlib import Path
+from typing import Annotated
+
+import psycopg
+import typer
+from psycopg.rows import dict_row
+
+from app.config import settings
+from app.costs import cost_usd
+from app.ingest import ingest_file
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+
+@app.callback()
+def main() -> None:
+    """Airplane safety rules: load the documents, check them and ask questions."""
+
+
+def run(work: Coroutine) -> None:
+    asyncio.run(work)
+
+
+@app.command()
+def ingest(
+    path: Annotated[Path, typer.Argument(help="One PDF or a folder with PDFs")],
+    manager_only: Annotated[
+        list[str] | None, typer.Option(help="File name that only managers may read. Can repeat.")
+    ] = None,
+    force: Annotated[bool, typer.Option(help="Read again, also when nothing changed")] = False,
+) -> None:
+    """Read PDFs with Gemini and save them. Files that did not change are skipped."""
+    files = sorted(path.glob("*.pdf")) if path.is_dir() else [path]
+    private = set(manager_only or [])
+    if unknown := private - {f.name for f in files}:
+        raise typer.BadParameter(f"not in this folder: {', '.join(sorted(unknown))}")
+
+    async def work() -> int:
+        total, failed = Decimal(0), 0
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True
+        ) as conn:
+            for file in files:
+                typer.echo(file.name)
+                # Without the option the level stays open. The review then points at it.
+                access = "manager" if file.name in private else "technician" if private else None
+                try:
+                    result = await ingest_file(
+                        conn, file, access, force, log=lambda line: typer.echo(f"   {line}")
+                    )
+                except Exception as error:  # one bad file must not stop the others
+                    failed += 1
+                    typer.secho(f"   failed, nothing was saved: {error}", fg="red")
+                    continue
+                if result.skipped:
+                    typer.echo("   already loaded, skipped")
+                    continue
+                total += sum((cost_usd(u) for u in result.usages), Decimal(0))
+                for problem in result.problems:
+                    typer.secho(f"   check: {problem}", fg="red")
+        typer.echo(f"Cost of the Gemini text calls: ${total:.4f} (vectors are not included)")
+        return failed
+
+    if asyncio.run(work()):
+        raise typer.Exit(1)
+
+
+@app.command()
+def review(
+    codes: Annotated[list[str] | None, typer.Argument(help="Document numbers. Empty: all")] = None,
+    approve: Annotated[bool, typer.Option(help="Approve without a question")] = False,
+) -> None:
+    """Show what Gemini read in each waiting document, and approve or reject it."""
+
+    async def work() -> None:
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True, row_factory=dict_row
+        ) as conn:
+            documents = await (
+                await conn.execute(
+                    """SELECT d.*,
+                           (SELECT array_agg(concat_ws(' ', coalesce(a.model, 'every model'),
+                                   CASE WHEN a.serial_from IS NULL THEN 'all serial numbers'
+                                        ELSE a.serial_prefix || a.serial_from || ' to '
+                                             || a.serial_prefix || a.serial_to END,
+                                   '| only if: ' || a.only_if) ORDER BY a.id)
+                            FROM document_applicability a WHERE a.document_id = d.id) AS airplanes,
+                           (SELECT array_agg(s.old_doc_code || ' (' || s.review_status || '): '
+                                   || s.summary)
+                            FROM supersessions s WHERE s.new_document_id = d.id) AS links
+                       FROM documents d
+                       WHERE d.ingest_status = 'needs_review'
+                         AND (%(codes)s::text[] IS NULL OR d.doc_code = ANY(%(codes)s))
+                       ORDER BY d.doc_code""",
+                    {"codes": codes or None},
+                )
+            ).fetchall()
+            if not documents:
+                typer.echo("No document waits for review.")
+            for doc in documents:
+                show(doc)
+                if approve or typer.confirm("Is this correct?"):
+                    new = ("ready", None)
+                else:
+                    new = ("failed", "rejected in the review")
+                await conn.execute(
+                    "UPDATE documents SET ingest_status = %s, ingest_error = %s WHERE id = %s",
+                    (*new, doc["id"]),
+                )
+                typer.secho(f"{doc['doc_code']} is now {new[0]}\n", bold=True)
+
+    run(work())
+
+
+def show(doc: dict) -> None:
+    typer.secho(f"{doc['doc_code']}  {doc['title']}", bold=True)
+    typer.echo(f"  {doc['doc_type']}, readers: {doc['access_level']}, {doc['file_path']}")
+    typer.echo(f"  published {doc['published_on']}, counts from {doc['effective_on']}")
+    for name in ("airplanes", "links"):
+        for line in doc[name] or []:
+            typer.echo(f"  {name[:-1]}: {line}")
+    if card := doc["card"]:
+        typer.echo(f"  danger: {card['danger']}")
+        for action in card["actions"]:
+            parts = f" Parts: {', '.join(action['parts'])}" if action["parts"] else ""
+            typer.echo(
+                f"  - {action['section_ref']} {action['do']} When: {action['deadline']}{parts}"
+            )
+    for problem in (doc["ingest_error"] or "").splitlines():
+        typer.secho(f"  check: {problem}", fg="red")
+
+
+if __name__ == "__main__":
+    app()
