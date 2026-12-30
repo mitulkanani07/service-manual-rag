@@ -9,6 +9,7 @@ from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 
 SQL_DIR = Path(__file__).parent.parent / "db"
+BASIC_SQL = (SQL_DIR / "basic_search.sql").read_text()
 HYBRID_SQL = (SQL_DIR / "hybrid_search.sql").read_text()
 MY_AIRPLANE_SQL = (SQL_DIR / "my_airplane.sql").read_text()
 NEWEST_SQL = (SQL_DIR / "newest_notice.sql").read_text()
@@ -66,6 +67,11 @@ async def check_serial(conn: AsyncConnection, airplane: Airplane) -> None:
     if known and prefix not in known:
         example = " or ".join(f"with {p}" if p else "without letters" for p in sorted(known))
         raise ValueError(f"Serial numbers of the {airplane.model} are written {example}.")
+
+
+async def basic_search(conn: AsyncConnection, embedding: list[float], top_k: int = 5) -> list[dict]:
+    """The chunks with the closest meaning, from every document. No filter for the airplane."""
+    return await _rows(conn, BASIC_SQL, {"embedding": str(embedding), "top_k": top_k})
 
 
 async def hybrid_search(

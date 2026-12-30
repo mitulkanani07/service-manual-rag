@@ -13,6 +13,7 @@ from psycopg.rows import dict_row
 from app.config import settings
 from app.costs import cost_usd
 from app.ingest import ingest_file
+from app.pipeline import Ask, run_pipeline
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -133,6 +134,40 @@ def show(doc: dict) -> None:
             )
     for problem in (doc["ingest_error"] or "").splitlines():
         typer.secho(f"  check: {problem}", fg="red")
+
+
+@app.command()
+def ask(
+    question: str,
+    model: Annotated[str, typer.Option(help="Airplane model, such as 172R")],
+    serial: Annotated[str, typer.Option(help="Serial number, such as 17280500")],
+    pipeline: Annotated[str, typer.Option(help="Only basic for now")] = "basic",
+    top_k: Annotated[int, typer.Option(help="How many pieces of text Gemini may read")] = 5,
+) -> None:
+    """Ask one question. Shows the pieces that were found, then the answer."""
+
+    async def work() -> None:
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True
+        ) as conn:
+            request = Ask(question, model.upper(), serial.upper(), pipeline, top_k)
+            async for name, data in run_pipeline(conn, request):
+                if name == "token":
+                    typer.echo(data["text"], nl=False)
+                elif name == "step" and data["name"] == "search":
+                    for hit in data["detail"]["found"]:
+                        typer.echo(
+                            f"  {hit['similarity']:.3f}  {hit['document']}, page {hit['page']}"
+                        )
+                    typer.echo()
+                elif name == "done":
+                    typer.echo(f"\n\n{data['outcome']}, saved as run {data['run_id']}")
+                    for source in data["citations"]:
+                        typer.echo(
+                            f"  {source['source']} = {source['document']}, page {source['page']}"
+                        )
+
+    run(work())
 
 
 if __name__ == "__main__":
