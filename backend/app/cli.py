@@ -14,7 +14,7 @@ from psycopg.rows import dict_row
 from app.config import settings
 from app.costs import cost_usd
 from app.ingest import ingest_file
-from app.pipeline import Ask, run_pipeline
+from app.pipeline import PIPELINES, Ask, run_pipeline
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -142,8 +142,9 @@ def ask(
     question: str,
     model: Annotated[str, typer.Option(help="Airplane model, such as 172R")],
     serial: Annotated[str, typer.Option(help="Serial number, such as 17280500")],
-    pipeline: Annotated[str, typer.Option(help="Only basic for now")] = "basic",
+    pipeline: Annotated[str, typer.Option(help="basic or hybrid")] = "basic",
     top_k: Annotated[int, typer.Option(help="How many pieces of text Gemini may read")] = 5,
+    role: Annotated[str, typer.Option(help="technician or manager")] = "technician",
 ) -> None:
     """Ask one question. Shows the pieces that were found, then the answer."""
 
@@ -152,14 +153,15 @@ def ask(
             settings.database_url, autocommit=True
         ) as conn:
             request = Ask(question, model.upper(), serial.upper(), pipeline, top_k)
-            async for name, data in run_pipeline(conn, request):
+            async for name, data in run_pipeline(conn, request, role):
                 if name == "token":
                     typer.echo(data["text"], nl=False)
+                elif name == "step" and data["name"] == "filter":
+                    allowed = data["detail"]["allowed"]
+                    typer.echo(f"  Documents for this airplane: {', '.join(allowed) or 'none'}\n")
                 elif name == "step" and data["name"] == "search":
                     for hit in data["detail"]["found"]:
-                        typer.echo(
-                            f"  {hit['similarity']:.3f}  {hit['document']}, page {hit['page']}"
-                        )
+                        typer.echo(f"  {describe(hit)}")
                     typer.echo()
                 elif name == "done":
                     typer.echo(f"\n\n{data['outcome']}, saved as run {data['run_id']}")
@@ -168,13 +170,28 @@ def ask(
                             f"  {source['source']} = {source['document']}, page {source['page']}"
                         )
 
-    run(work())
+    if role not in ("technician", "manager"):
+        raise typer.BadParameter("use technician or manager")
+    try:
+        run(work())
+    except ValueError as error:  # a wrong serial number must not look like "no rules found"
+        typer.secho(str(error), fg="red", err=True)
+        raise typer.Exit(1) from None
+
+
+def describe(hit: dict) -> str:
+    """One line for one piece that the search found."""
+    place = f"{hit['document']}, page {hit['page']}"
+    if "similarity" in hit:
+        return f"{hit['similarity']:.3f}  {place}"
+    ranks = f"meaning {hit['by_meaning'] or '-':>2}, words {hit['by_words'] or '-':>2}"
+    return f"{hit['score']:.4f}  ({ranks})  {place}, {hit['section'][:50]}"
 
 
 @app.command("eval")
 def evaluate(
     split: Annotated[str, typer.Option(help="dev, or test only at the end")] = "dev",
-    pipeline: Annotated[str, typer.Option(help="Only basic for now")] = "basic",
+    pipeline: Annotated[str, typer.Option(help="basic or hybrid")] = "basic",
     fresh: Annotated[bool, typer.Option(help="Ask Gemini again. This costs money")] = False,
 ) -> None:
     """Ask the test questions and show the score. Saved answers make a second run free."""
@@ -183,8 +200,8 @@ def evaluate(
 
     if split not in ("dev", "test"):
         raise typer.BadParameter("use dev or test")
-    if pipeline != "basic":
-        raise typer.BadParameter("only basic is built")
+    if pipeline not in PIPELINES:
+        raise typer.BadParameter(f"use one of these: {', '.join(PIPELINES)}")
     file = asyncio.run(run_all(pipeline, split, fresh, typer.echo))
     typer.echo(
         f"\n{table(json.loads(file.read_text()))}\n  Saved in {file.relative_to(Path.cwd())}"

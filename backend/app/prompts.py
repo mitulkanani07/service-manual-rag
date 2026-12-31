@@ -69,6 +69,11 @@ Fields:
   and say if the earlier or the later one counts. Write a date, not "the effective date".
 - parts: only part numbers that this action names. An empty list is fine."""
 
+# Goes in front of the sources when the database already removed the notices for other airplanes.
+SELECTED = """The database selected these SOURCES for the airplane in the QUESTION. Each document
+applies to its model and serial number, also when the text does not repeat them. A document can
+still have different rules for groups of serial numbers. Use only the rule for this airplane."""
+
 ANSWER = """You explain official safety notices to airplane owners. Answer only from the SOURCES.
 
 Rules:

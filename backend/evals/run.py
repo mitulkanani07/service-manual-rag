@@ -62,16 +62,17 @@ async def ask_one(conn: psycopg.AsyncConnection, question: Question, pipeline: s
         pieces = {row["id"]: row for row in await cur.fetchall()}
 
     found = [pieces[h["chunk_id"]] for h in hits]
-    cited = [{**pieces[c["chunk_id"]], "source": c["source"]} for c in done["citations"]]
+    cited = [
+        {**pieces[c["chunk_id"]], "source": c["source"], "condition": c["condition"]}
+        for c in done["citations"]
+    ]
     return {
         "outcome": done["outcome"],
         "answer": done["answer"],
         "score": score_one(question, done["outcome"], done["answer"], found, cited),
         "found": [
             {
-                "document": h["document"],
-                "page": h["page"],
-                "similarity": h["similarity"],
+                **{name: value for name, value in h.items() if name != "chunk_id"},
                 "proves_answer": any(
                     proves(s, h["document"], pieces[h["chunk_id"]]["text"])
                     for s in question.sources

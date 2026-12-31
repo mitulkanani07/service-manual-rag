@@ -69,6 +69,22 @@ async def check_serial(conn: AsyncConnection, airplane: Airplane) -> None:
         raise ValueError(f"Serial numbers of the {airplane.model} are written {example}.")
 
 
+async def allowed_documents(
+    conn: AsyncConnection, airplane: Airplane, current_only: bool = True
+) -> list[dict]:
+    """The documents that this person may read and that name this airplane."""
+    return await _rows(
+        conn,
+        """
+        SELECT d.id, d.doc_code, a.only_if
+        FROM allowed_documents(%(model)s, %(prefix)s, %(number)s, %(role)s, %(as_of)s,
+                               %(current_only)s) a
+        JOIN documents d ON d.id = a.document_id
+        ORDER BY d.doc_code""",
+        airplane.params() | {"current_only": current_only},
+    )
+
+
 async def basic_search(conn: AsyncConnection, embedding: list[float], top_k: int = 5) -> list[dict]:
     """The chunks with the closest meaning, from every document. No filter for the airplane."""
     return await _rows(conn, BASIC_SQL, {"embedding": str(embedding), "top_k": top_k})
@@ -95,6 +111,23 @@ async def hybrid_search(
             "current_only": current_only,
         },
     )
+
+
+async def full_texts(conn: AsyncConnection, chunk_ids: list[int]) -> dict[int, dict]:
+    """The whole paragraph or picture around each chunk. A small piece is easy to find, but
+    it often starts in the middle of a rule."""
+    rows = await _rows(
+        conn,
+        """
+        SELECT c.id, d.doc_code, d.effective_on, coalesce(s.heading, f.label, '') AS section,
+               coalesce(s.content, f.ai_text, c.content) AS content
+        FROM chunks c JOIN documents d ON d.id = c.document_id
+        LEFT JOIN sections s ON s.id = c.section_id
+        LEFT JOIN figures f ON f.id = c.figure_id
+        WHERE c.id = ANY(%(ids)s)""",
+        {"ids": chunk_ids},
+    )
+    return {row.pop("id"): row for row in rows}
 
 
 async def my_airplane(conn: AsyncConnection, airplane: Airplane) -> list[dict]:

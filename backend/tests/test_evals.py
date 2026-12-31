@@ -171,6 +171,23 @@ def test_saved_answer_is_the_same_and_asks_gemini_only_once(tmp_path, monkeypatc
     assert len(calls) == 1
 
 
+def test_the_judge_sees_the_condition_too(monkeypatch):
+    from evals import judge as judging
+
+    prompts = []
+
+    async def fake_json(model, system, prompt, schema):
+        prompts.append(prompt)
+        return schema(claims=[]), Usage(model, 1, 1)
+
+    monkeypatch.setattr(judging, "generate_json", fake_json)
+    piece = NEW | {"source": "S1", "effective_on": "2013-08-01"}
+    for condition in ("If the kit is installed", None):
+        asyncio.run(judging.judge("?", "Yes [S1]", [piece | {"condition": condition}]))
+    assert "Condition: If the kit is installed" in prompts[0]
+    assert "Condition" not in prompts[1]
+
+
 def test_a_typing_mistake_in_a_question_gives_an_error():
     with pytest.raises(ValueError):
         Question(**RAVI.model_dump(), must_inclde=["x"])

@@ -1,4 +1,4 @@
-"""The basic pipeline with a fake Gemini, so the tests are free and always the same."""
+"""The pipelines with a fake Gemini, so the tests are free and always the same."""
 
 import asyncio
 import json
@@ -78,6 +78,88 @@ def test_sources_are_newest_first(ask):
     dates = [line.split('effective="')[1][:10] for line in prompt.splitlines() if "<source" in line]
     assert len(dates) == 5
     assert dates == sorted(dates, reverse=True)
+
+
+# Two pieces of one paragraph in the new oil switch notice.
+TWO_PIECES = """
+    WITH section AS (
+        INSERT INTO sections (document_id, section_ref, heading, content, page_from, page_to)
+        SELECT id, '(g)', '(g) Actions', 'Start of the rule. Replace the oil switch. The end.', 2, 2
+        FROM documents WHERE doc_code = '2013-11-11' RETURNING id, document_id
+    ), first AS (
+        UPDATE chunks c SET section_id = s.id FROM section s WHERE c.document_id = s.document_id
+    )
+    INSERT INTO chunks (document_id, section_id, pipeline, chunk_index, content, codes, page,
+                        content_hash, embed_model, embedding)
+    SELECT c.document_id, s.id, 'full', 1, 'Replace the oil switch.', c.codes, 2, '', 'test',
+           c.embedding
+    FROM chunks c JOIN section s ON s.document_id = c.document_id"""
+
+
+@pytest.fixture
+def ask_hybrid(db, monkeypatch):
+    def run(question: Ask, *before: str, role: str = "technician"):
+        prompts = []
+
+        async def fake_embed(texts):
+            return [[1.0] * 768 for _ in texts]
+
+        async def fake_stream(model, system, prompt, thinking="low"):
+            prompts.append(prompt)
+            yield "Replace it [S1]."
+            yield Usage(model, 1000, 100)
+
+        monkeypatch.setattr(pipeline, "embed", fake_embed)
+        monkeypatch.setattr(pipeline, "stream_text", fake_stream)
+
+        async def work(conn: psycopg.AsyncConnection):
+            events = [event async for event in run_pipeline(conn, question, role)]
+            json.dumps(events)
+            steps = {data["name"]: data["detail"] for name, data in events if name == "step"}
+            return steps, prompts[0]
+
+        return db(work, *before)
+
+    return run
+
+
+def hybrid(serial: str, question: str = "Which fuel return line must I inspect?") -> Ask:
+    return Ask(question, "172R", serial, "hybrid")
+
+
+def test_neighbours_get_different_notices(ask_hybrid):
+    for serial, right, wrong in [
+        ("17281572", "2012-02-02", "2013-03-15"),
+        ("17281573", "2013-03-15", "2012-02-02"),
+    ]:
+        steps, prompt = ask_hybrid(hybrid(serial))
+        assert right in steps["filter"]["allowed"] and wrong not in steps["filter"]["allowed"]
+        assert f'document="{right}"' in prompt and wrong not in prompt
+
+
+def test_gemini_reads_the_whole_paragraph_once(ask_hybrid):
+    steps, prompt = ask_hybrid(hybrid("17280500", "Oil switch 83278?"), TWO_PIECES)
+    assert prompt.count("Start of the rule. Replace the oil switch. The end.") == 1
+    assert 'section="(g) Actions"' in prompt
+    assert [f["document"] for f in steps["search"]["found"]].count("2013-11-11") == 1
+
+
+def test_a_condition_reaches_gemini(ask_hybrid):
+    rule = "UPDATE document_applicability SET only_if = 'If the kit is installed'"
+    _, prompt = ask_hybrid(hybrid("17280500"), rule)
+    assert 'condition="If the kit is installed"' in prompt
+
+
+def test_hybrid_hides_a_manager_note(ask_hybrid):
+    secret = "UPDATE documents SET access_level = 'manager' WHERE doc_code = '2013-11-11'"
+    for role, visible in [("technician", False), ("manager", True)]:
+        _, prompt = ask_hybrid(hybrid("17280500"), secret, role=role)
+        assert ("2013-11-11" in prompt) is visible
+
+
+def test_hybrid_stops_at_a_wrong_serial_form(ask_hybrid):
+    with pytest.raises(ValueError, match="172R are written without letters"):
+        ask_hybrid(hybrid("172R0500"))
 
 
 def test_other_pipelines_do_not_exist_yet():
