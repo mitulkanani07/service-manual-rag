@@ -74,6 +74,12 @@ SELECTED = """The database selected these SOURCES for the airplane in the QUESTI
 applies to its model and serial number, also when the text does not repeat them. A document can
 still have different rules for groups of serial numbers. Use only the rule for this airplane."""
 
+# Added only when the question names an old or wrong number. The database knows this, Gemini
+# only repeats it.
+REPLACED = """Facts from the database about the notice numbers in the QUESTION:
+{facts}
+Say this first. Then answer from the valid notice."""
+
 ANSWER = """You explain official safety notices to airplane owners. Answer only from the SOURCES.
 
 Rules:

@@ -8,6 +8,8 @@ from pathlib import Path
 from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 
+from app.checks import DASHES
+
 SQL_DIR = Path(__file__).parent.parent / "db"
 BASIC_SQL = (SQL_DIR / "basic_search.sql").read_text()
 HYBRID_SQL = (SQL_DIR / "hybrid_search.sql").read_text()
@@ -135,7 +137,23 @@ async def my_airplane(conn: AsyncConnection, airplane: Airplane) -> list[dict]:
     return await _rows(conn, MY_AIRPLANE_SQL, airplane.params())
 
 
-async def newest_notices(conn: AsyncConnection, codes: list[str], as_of: date) -> dict[str, str]:
-    """{'2000-04-01': '2013-11-11'} for every asked number that is no longer the right one."""
-    rows = await _rows(conn, NEWEST_SQL, {"codes": codes, "as_of": as_of})
-    return {row["asked"]: row["newest"] for row in rows}
+async def newest_notices(conn: AsyncConnection, codes: list[str], as_of: date) -> list[dict]:
+    """[{asked: '2000-04-01', named: '2000-04-01', newest: '2013-11-11'}] for every asked number
+    that is no longer the right one."""
+    return await _rows(conn, NEWEST_SQL, {"codes": codes, "as_of": as_of})
+
+
+def notice_fact(row: dict) -> str:
+    """One sentence for the user. A printing mistake is not the same as a replaced notice."""
+    if row["named"] == row["newest"]:
+        return f"{row['asked']} is a wrong number that was printed for {row['newest']}."
+    wrong = f", printed by mistake as {row['asked']}," if row["asked"] != row["named"] else ""
+    return f"{row['named']}{wrong} was replaced by {row['newest']}."
+
+
+def use_newest(text: str, newest: list[dict]) -> str:
+    """Search for the valid notice, also when the question names an old one."""
+    for row in newest:
+        old = rf"(?<![\w-]){re.escape(row['asked'])}(?![\w-])"
+        text = re.sub(old, row["newest"], text.translate(DASHES))
+    return text

@@ -162,6 +162,27 @@ def test_hybrid_stops_at_a_wrong_serial_form(ask_hybrid):
         ask_hybrid(hybrid("172R0500"))
 
 
+def current(serial: str, question: str) -> Ask:
+    return Ask(question, "172R", serial, "current")
+
+
+def test_current_leaves_out_the_replaced_notice(ask_hybrid):
+    question = "My oil switch is an 83278. Do I have to do anything?"
+    steps, prompt = ask_hybrid(current("17280500", question))
+    assert "2000-04-01" in steps["filter"]["replaced"]
+    assert 'document="2013-11-11"' in prompt and "2000-04-01" not in prompt
+    assert "newest" not in steps
+    steps, prompt = ask_hybrid(hybrid("17280500", question))
+    assert 'document="2000-04-01"' in prompt
+
+
+def test_current_searches_for_the_new_number(ask_hybrid):
+    steps, prompt = ask_hybrid(current("17280500", "What does 2000-04-01 say?"))
+    assert "2013-11-11" in steps["embed"]["text"] and "2000-04-01" not in steps["embed"]["text"]
+    assert "2000-04-01 was replaced by 2013-11-11." in prompt
+    assert prompt.endswith("What does 2000-04-01 say?")  # Gemini sees the real question
+
+
 def test_other_pipelines_do_not_exist_yet():
     async def go():
         async for _ in run_pipeline(None, Ask("Why?", "172R", "17280500", "full")):

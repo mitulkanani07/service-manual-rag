@@ -1,4 +1,9 @@
-"""From a question to an answer. "basic" and "hybrid" are built, more follow."""
+"""From a question to an answer. "basic", "hybrid" and "current" are built, more follow.
+
+basic:   the closest meaning, from every document
+hybrid:  only documents for this airplane, found by meaning and by exact words
+current: hybrid without the notices that were replaced
+"""
 
 import re
 import time
@@ -21,9 +26,12 @@ from app.retrieval import (
     check_serial,
     full_texts,
     hybrid_search,
+    newest_notices,
+    notice_fact,
+    use_newest,
 )
 
-PIPELINES = ("basic", "hybrid")
+PIPELINES = ("basic", "hybrid", "current")
 NOT_FOUND = "NOT_FOUND"
 NOT_FOUND_TEXT = (
     "I found no answer in the 15 notices of this demo. That does not mean that no rule exists."
@@ -56,30 +64,49 @@ async def run_pipeline(
     # The search sees the same airplane as the better pipelines, so the comparison is fair.
     # The simple way for a follow-up: put the earlier questions in front of the new one.
     words = " ".join([*ask.history, ask.question])
-    question = f"Cessna {ask.model}, serial number {ask.serial}: {words}"
+    who = f"Cessna {ask.model}, serial number {ask.serial}"
+    question = f"{who}: {words}"
 
-    allowed, intro = [], ""
+    allowed, intro, search_words = [], "", words
+    current_only = ask.pipeline == "current"
     if ask.pipeline != "basic":
         since = time.perf_counter()
         airplane = Airplane(ask.model, ask.serial, role)
         await check_serial(conn, airplane)
-        # Replaced notices still count here. Leaving them out is a step of its own.
-        allowed = await allowed_documents(conn, airplane, current_only=False)
-        yield step("filter", since, {"allowed": [d["doc_code"] for d in allowed]})
+        allowed = await allowed_documents(conn, airplane, current_only)
+        detail = {"allowed": [d["doc_code"] for d in allowed]}
+        if current_only:
+            every = await allowed_documents(conn, airplane, current_only=False)
+            detail["replaced"] = [d["doc_code"] for d in every if d not in allowed]
+        yield step("filter", since, detail)
         intro = f"{prompts.SELECTED}\n\n"
 
+    if current_only:
+        since = time.perf_counter()
+        newest = await newest_notices(conn, find_codes(words), airplane.as_of)
+        if newest:
+            facts = [notice_fact(row) for row in newest]
+            yield step("newest", since, {"notices": newest, "facts": facts})
+            intro += f"{prompts.REPLACED.format(facts='\n'.join(facts))}\n\n"
+            search_words = use_newest(words, newest)
+
     since = time.perf_counter()
-    [vector] = await embed([as_query(question)])
-    yield step("embed", since, {"text": question})
+    search_text = f"{who}: {search_words}"
+    [vector] = await embed([as_query(search_text)])
+    yield step("embed", since, {"text": search_text})
 
     since = time.perf_counter()
     if ask.pipeline == "basic":
         chunks = await basic_search(conn, vector, ask.top_k)
         scores = [{"similarity": round(c["similarity"], 3)} for c in chunks]
     else:
-        codes = find_codes(words)
         chunks = await hybrid_search(
-            conn, airplane, question=words, embedding=vector, codes=codes, current_only=False
+            conn,
+            airplane,
+            question=search_words,
+            embedding=vector,
+            codes=find_codes(search_words),
+            current_only=current_only,
         )
         chunks = await best_sections(conn, chunks, allowed, ask.top_k)
         scores = [

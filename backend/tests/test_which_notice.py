@@ -10,7 +10,9 @@ from app.retrieval import (
     hybrid_search,
     my_airplane,
     newest_notices,
+    notice_fact,
     split_serial,
+    use_newest,
 )
 
 TODAY = date(2026, 12, 28)
@@ -90,11 +92,37 @@ def test_a_withdrawn_new_notice_does_not_bring_the_old_one_back(db):
 def test_old_and_wrong_numbers_lead_to_the_newest_notice(db):
     chain = REPLACE_NEW_SWITCH_NOTICE.format("2020-18-01")
     asked = ["2000-04-01", "2001-06-14", "2012-02-02"]
-    assert db(lambda c: newest_notices(c, asked, TODAY)) == {
+
+    def newest(*before: str) -> dict:
+        rows = db(lambda c: newest_notices(c, asked, TODAY), *before)
+        return {row["asked"]: row["newest"] for row in rows}
+
+    assert newest() == {
         "2000-04-01": "2013-11-11",
         "2001-06-14": "2001-06-17",
     }
-    assert db(lambda c: newest_notices(c, asked, TODAY), chain)["2000-04-01"] == "2020-18-01"
+    assert newest(chain)["2000-04-01"] == "2020-18-01"
+
+
+def test_the_day_decides_if_a_number_is_old(db):
+    for day, right in [(date(2013, 7, 31), []), (date(2013, 8, 1), ["2013-11-11"])]:
+        rows = db(lambda c, d=day: newest_notices(c, ["2000-04-01"], d))
+        assert [row["newest"] for row in rows] == right
+
+
+def test_a_number_without_its_revision_is_found(db):
+    [row] = db(lambda c: newest_notices(c, ["87-20-03"], TODAY))
+    assert row["newest"] == "2011-10-09"
+
+
+def test_a_printing_mistake_is_not_a_replaced_notice(db):
+    rows = db(lambda c: newest_notices(c, ["2000-04-01", "2001-06-14"], TODAY))
+    assert [notice_fact(row) for row in rows] == [
+        "2000-04-01 was replaced by 2013-11-11.",
+        "2001-06-14 is a wrong number that was printed for 2001-06-17.",
+    ]
+    text = "Compare 2000–04–01, 2001-06-14 and part 2000-04-01-9"
+    assert use_newest(text, rows) == "Compare 2013-11-11, 2001-06-17 and part 2000-04-01-9"
 
 
 def test_a_loop_does_not_hang(db):

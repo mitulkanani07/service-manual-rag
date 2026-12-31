@@ -3,6 +3,7 @@
 import asyncio
 import json
 from collections.abc import Coroutine
+from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Annotated
@@ -14,7 +15,9 @@ from psycopg.rows import dict_row
 from app.config import settings
 from app.costs import cost_usd
 from app.ingest import ingest_file
+from app.links import decide_link, load_links
 from app.pipeline import PIPELINES, Ask, run_pipeline
+from app.retrieval import Airplane, check_serial, my_airplane
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -138,11 +141,98 @@ def show(doc: dict) -> None:
 
 
 @app.command()
+def links(
+    codes: Annotated[
+        list[str] | None, typer.Argument(help="Notice numbers. Also shows decided links")
+    ] = None,
+    approve: Annotated[bool, typer.Option(help="Approve without a question")] = False,
+) -> None:
+    """Show which notice replaces which, and approve or reject each link."""
+
+    async def work() -> None:
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True
+        ) as conn:
+            found = await load_links(conn, codes)
+            waiting = [link for link in found if codes or link["review_status"] == "suggested"]
+            if not waiting:
+                typer.echo("No link waits for a decision.")
+            for link in waiting:
+                show_link(link)
+                if approve:
+                    answer = "skip" if link["problems"] else "approve"
+                else:
+                    choices = (
+                        ["reject", "skip"] if link["problems"] else ["approve", "reject", "skip"]
+                    )
+                    answer = ask_choice("  Decision", choices)
+                if answer != "skip":
+                    status = {"approve": "approved", "reject": "rejected"}[answer]
+                    await decide_link(conn, link, status)
+                    link["review_status"] = status
+                typer.secho(f"  This link is {link['review_status']}\n", bold=True)
+
+    run(work())
+
+
+def ask_choice(text: str, choices: list[str]) -> str:
+    """Ask again until the answer is one of the choices."""
+    while (answer := typer.prompt(f"{text} ({', '.join(choices)})").strip().lower()) not in choices:
+        typer.echo("  Please type one of the words.")
+    return answer
+
+
+def show_link(link: dict) -> None:
+    typer.secho(f"{link['new_code']} replaces {link['old_code']}", bold=True)
+    typer.echo(f"  topic: {link['title']}")
+    typer.echo(f"  old notice counts from: {link['old_effective_on'] or 'not loaded'}")
+    typer.echo(f"  new notice counts from: {link['effective_on']}")
+    typer.echo(f'  the new notice says: "{link["proof"]}"')
+    typer.echo(f"  what changed: {link['summary']}")
+    for problem in link["problems"]:
+        typer.secho(f"  check: {problem}", fg="red")
+
+
+@app.command()
+def airplane(
+    model: Annotated[str, typer.Argument(help="Airplane model, such as 172R")],
+    serial: Annotated[str, typer.Argument(help="Serial number, such as 17280500")],
+    on: Annotated[
+        datetime | None, typer.Option(formats=["%Y-%m-%d"], help="Another day. Empty: today")
+    ] = None,
+) -> None:
+    """List the notices that count for one airplane on one day. No AI, so it is free."""
+    day = on.date() if on else date.today()
+    plane = Airplane(model.upper(), serial.upper(), as_of=day)
+
+    async def work() -> list[dict]:
+        async with await psycopg.AsyncConnection.connect(settings.database_url) as conn:
+            await check_serial(conn, plane)
+            return await my_airplane(conn, plane)
+
+    try:
+        rows = asyncio.run(work())
+    except ValueError as error:
+        typer.secho(str(error), fg="red", err=True)
+        raise typer.Exit(1) from None
+    typer.secho(
+        f"{plane.model} {plane.serial} on {day}, only from the notices of this demo", bold=True
+    )
+    if not rows:
+        typer.echo("  No notice found. That does not mean that no rule exists.")
+    for row in rows:
+        old = f"  (replaces {', '.join(row['replaces'])})" if row["replaces"] else ""
+        typer.echo(f"  {row['doc_code']}  from {row['effective_on']}  {row['title']}{old}")
+        if row["only_if"]:
+            typer.echo(f"              only if: {row['only_if']}")
+
+
+@app.command()
 def ask(
     question: str,
     model: Annotated[str, typer.Option(help="Airplane model, such as 172R")],
     serial: Annotated[str, typer.Option(help="Serial number, such as 17280500")],
-    pipeline: Annotated[str, typer.Option(help="basic or hybrid")] = "basic",
+    pipeline: Annotated[str, typer.Option(help=f"One of: {', '.join(PIPELINES)}")] = "basic",
     top_k: Annotated[int, typer.Option(help="How many pieces of text Gemini may read")] = 5,
     role: Annotated[str, typer.Option(help="technician or manager")] = "technician",
 ) -> None:
@@ -158,7 +248,12 @@ def ask(
                     typer.echo(data["text"], nl=False)
                 elif name == "step" and data["name"] == "filter":
                     allowed = data["detail"]["allowed"]
-                    typer.echo(f"  Documents for this airplane: {', '.join(allowed) or 'none'}\n")
+                    typer.echo(f"  Documents for this airplane: {', '.join(allowed) or 'none'}")
+                    if replaced := data["detail"].get("replaced"):
+                        typer.echo(f"  Left out, replaced: {', '.join(replaced)}")
+                    typer.echo()
+                elif name == "step" and data["name"] == "newest":
+                    typer.echo(f"  {' '.join(data['detail']['facts'])}\n")
                 elif name == "step" and data["name"] == "search":
                     for hit in data["detail"]["found"]:
                         typer.echo(f"  {describe(hit)}")
@@ -191,7 +286,7 @@ def describe(hit: dict) -> str:
 @app.command("eval")
 def evaluate(
     split: Annotated[str, typer.Option(help="dev, or test only at the end")] = "dev",
-    pipeline: Annotated[str, typer.Option(help="basic or hybrid")] = "basic",
+    pipeline: Annotated[str, typer.Option(help=f"One of: {', '.join(PIPELINES)}")] = "basic",
     fresh: Annotated[bool, typer.Option(help="Ask Gemini again. This costs money")] = False,
 ) -> None:
     """Ask the test questions and show the score. Saved answers make a second run free."""
