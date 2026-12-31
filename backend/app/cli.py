@@ -16,7 +16,7 @@ from app.config import settings
 from app.costs import cost_usd
 from app.ingest import ingest_file
 from app.links import decide_link, load_links
-from app.pipeline import PIPELINES, Ask, run_pipeline
+from app.pipeline import PIPELINES, UNCONFIRMED_TEXT, Ask, run_pipeline
 from app.retrieval import Airplane, check_serial, my_airplane
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -235,6 +235,9 @@ def ask(
     pipeline: Annotated[str, typer.Option(help=f"One of: {', '.join(PIPELINES)}")] = "basic",
     top_k: Annotated[int, typer.Option(help="How many pieces of text Gemini may read")] = 5,
     role: Annotated[str, typer.Option(help="technician or manager")] = "technician",
+    before: Annotated[
+        list[str] | None, typer.Option(help="An earlier question of the chat. Can repeat.")
+    ] = None,
 ) -> None:
     """Ask one question. Shows the pieces that were found, then the answer."""
 
@@ -242,7 +245,9 @@ def ask(
         async with await psycopg.AsyncConnection.connect(
             settings.database_url, autocommit=True
         ) as conn:
-            request = Ask(question, model.upper(), serial.upper(), pipeline, top_k)
+            request = Ask(
+                question, model.upper(), serial.upper(), pipeline, top_k, tuple(before or ())
+            )
             async for name, data in run_pipeline(conn, request, role):
                 if name == "token":
                     typer.echo(data["text"], nl=False)
@@ -252,13 +257,25 @@ def ask(
                     if replaced := data["detail"].get("replaced"):
                         typer.echo(f"  Left out, replaced: {', '.join(replaced)}")
                     typer.echo()
+                elif name == "step" and data["name"] == "rewrite":
+                    typer.echo(f"  Question: {data['detail']['standalone_question']}")
+                    for n, text in enumerate(data["detail"]["search_queries"], 1):
+                        typer.echo(f"  Search {n}: {text}")
+                    typer.echo()
                 elif name == "step" and data["name"] == "newest":
                     typer.echo(f"  {' '.join(data['detail']['facts'])}\n")
-                elif name == "step" and data["name"] == "search":
+                elif name == "step" and data["name"] == "search" and pipeline in ("rerank", "full"):
+                    typer.echo(f"  Short list: {len(data['detail']['found'])} paragraphs\n")
+                elif name == "step" and data["name"] in ("search", "rerank"):
                     for hit in data["detail"]["found"]:
                         typer.echo(f"  {describe(hit)}")
                     typer.echo()
+                elif name == "step" and data["name"] == "check":
+                    problems = data["detail"]["problems"]
+                    typer.echo(f"\n\n  Check: {'; '.join(problems) or 'passed'}", nl=False)
                 elif name == "done":
+                    if data["answer"] == UNCONFIRMED_TEXT:
+                        typer.echo(f"\n\nDo not use the text above. {data['answer']}", nl=False)
                     typer.echo(f"\n\n{data['outcome']}, saved as run {data['run_id']}")
                     for source in data["citations"]:
                         typer.echo(
@@ -269,7 +286,7 @@ def ask(
         raise typer.BadParameter("use technician or manager")
     try:
         run(work())
-    except ValueError as error:  # a wrong serial number must not look like "no rules found"
+    except (ValueError, TimeoutError) as error:  # must not look like "no rules found"
         typer.secho(str(error), fg="red", err=True)
         raise typer.Exit(1) from None
 
@@ -279,6 +296,9 @@ def describe(hit: dict) -> str:
     place = f"{hit['document']}, page {hit['page']}"
     if "similarity" in hit:
         return f"{hit['similarity']:.3f}  {place}"
+    if "points" in hit:
+        before = f"place {hit['place_before']:>2} before"
+        return f"{hit['points']} points  ({before})  {place}, {hit['section'][:50]}"
     ranks = f"meaning {hit['by_meaning'] or '-':>2}, words {hit['by_words'] or '-':>2}"
     return f"{hit['score']:.4f}  ({ranks})  {place}, {hit['section'][:50]}"
 

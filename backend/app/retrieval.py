@@ -8,7 +8,7 @@ from pathlib import Path
 from psycopg import AsyncConnection
 from psycopg.rows import dict_row
 
-from app.checks import DASHES
+from app.checks import DASHES, find_codes
 
 SQL_DIR = Path(__file__).parent.parent / "db"
 BASIC_SQL = (SQL_DIR / "basic_search.sql").read_text()
@@ -71,6 +71,25 @@ async def check_serial(conn: AsyncConnection, airplane: Airplane) -> None:
         raise ValueError(f"Serial numbers of the {airplane.model} are written {example}.")
 
 
+async def check_model(conn: AsyncConnection, airplane: Airplane, question: str) -> None:
+    """Stop when the question is about another airplane than the selected one: 'And for my
+    172S?'. The rules of the wrong airplane would look like a normal answer."""
+    codes = find_codes(question)
+    if airplane.model in codes:
+        return
+    rows = await _rows(
+        conn,
+        "SELECT DISTINCT model FROM document_applicability WHERE model = ANY(%(codes)s)",
+        {"codes": codes},
+    )
+    if rows:
+        other = " and ".join(sorted(row["model"] for row in rows))
+        raise ValueError(
+            f"You selected a {airplane.model}, but your question names a {other}. Please change "
+            "the selected airplane, because its serial number is different too."
+        )
+
+
 async def allowed_documents(
     conn: AsyncConnection, airplane: Airplane, current_only: bool = True
 ) -> list[dict]:
@@ -121,7 +140,10 @@ async def full_texts(conn: AsyncConnection, chunk_ids: list[int]) -> dict[int, d
     rows = await _rows(
         conn,
         """
-        SELECT c.id, d.doc_code, d.effective_on, coalesce(s.heading, f.label, '') AS section,
+        SELECT c.id, d.doc_code, d.title, d.published_on, d.effective_on,
+               (SELECT array_agg(old_doc_code) FROM supersessions
+                WHERE new_document_id = d.id AND review_status = 'approved') AS replaces,
+               coalesce(s.heading, f.label, '') AS section,
                coalesce(s.content, f.ai_text, c.content) AS content
         FROM chunks c JOIN documents d ON d.id = c.document_id
         LEFT JOIN sections s ON s.id = c.section_id

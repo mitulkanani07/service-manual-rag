@@ -3,7 +3,7 @@
 import asyncio
 import base64
 import hashlib
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Awaitable
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 from typing import TypeVar
@@ -22,6 +22,17 @@ T = TypeVar("T", bound=BaseModel)
 def client() -> genai.Client:
     """Created on first use, so tests and demo mode work without an API key."""
     return genai.Client(api_key=settings.gemini_api_key)
+
+
+async def in_time(call: Awaitable):
+    """Never wait forever. Without a limit, a reached spending limit looks like a frozen app."""
+    try:
+        return await asyncio.wait_for(call, settings.gemini_timeout_seconds)
+    except TimeoutError:
+        raise TimeoutError(
+            f"Gemini did not answer within {settings.gemini_timeout_seconds:g} seconds. It may be "
+            "busy, or the spending limit of your Google project is reached. Please try again later."
+        ) from None
 
 
 @dataclass
@@ -68,17 +79,19 @@ async def generate_json(
             }
         )
     parts.append({"type": "text", "text": prompt})
-    result = await client().aio.interactions.create(
-        model=model,
-        system_instruction=system,
-        input=parts,
-        response_format={
-            "type": "text",
-            "mime_type": "application/json",
-            "schema": schema.model_json_schema(),
-        },
-        generation_config={"thinking_level": thinking},
-        store=False,
+    result = await in_time(
+        client().aio.interactions.create(
+            model=model,
+            system_instruction=system,
+            input=parts,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": schema.model_json_schema(),
+            },
+            generation_config={"thinking_level": thinking},
+            store=False,
+        )
     )
     value, usage = schema.model_validate_json(result.output_text), _usage(model, result.usage)
     cache.save(request, {"text": result.output_text, "usage": asdict(usage)})
@@ -101,15 +114,18 @@ async def stream_text(
         yield Usage(**saved["usage"])
         return
     text = ""
-    stream = await client().aio.interactions.create(
-        model=model,
-        system_instruction=system,
-        input=prompt,
-        generation_config={"thinking_level": thinking},
-        store=False,
-        stream=True,
+    stream = await in_time(
+        client().aio.interactions.create(
+            model=model,
+            system_instruction=system,
+            input=prompt,
+            generation_config={"thinking_level": thinking},
+            store=False,
+            stream=True,
+        )
     )
-    async for event in stream:
+    events = aiter(stream)
+    while (event := await in_time(anext(events, None))) is not None:
         if event.event_type == "step.start" and event.step.type == "model_output":
             # Usually empty, but the first words may arrive here. Never lose them.
             for part in event.step.content or []:
@@ -148,10 +164,12 @@ async def embed(texts: list[str]) -> list[list[float]]:
         if saved := cache.load(request):
             vectors.extend(saved["vectors"])
             continue
-        response = await client().aio.models.embed_content(
-            model=settings.embed_model,
-            contents=[types.Content(parts=[types.Part(text=t)]) for t in batch],
-            config=types.EmbedContentConfig(output_dimensionality=settings.embed_dim),
+        response = await in_time(
+            client().aio.models.embed_content(
+                model=settings.embed_model,
+                contents=[types.Content(parts=[types.Part(text=t)]) for t in batch],
+                config=types.EmbedContentConfig(output_dimensionality=settings.embed_dim),
+            )
         )
         got = [e.values for e in response.embeddings]
         if len(got) != len(batch):

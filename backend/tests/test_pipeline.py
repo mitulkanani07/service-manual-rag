@@ -183,10 +183,10 @@ def test_current_searches_for_the_new_number(ask_hybrid):
     assert prompt.endswith("What does 2000-04-01 say?")  # Gemini sees the real question
 
 
-def test_other_pipelines_do_not_exist_yet():
+def test_an_unknown_pipeline_gives_an_error():
     async def go():
-        async for _ in run_pipeline(None, Ask("Why?", "172R", "17280500", "full")):
+        async for _ in run_pipeline(None, Ask("Why?", "172R", "17280500", "magic")):
             pass
 
-    with pytest.raises(ValueError, match="not built yet"):
+    with pytest.raises(ValueError, match="There is no pipeline 'magic'"):
         asyncio.run(go())

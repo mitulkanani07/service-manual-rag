@@ -37,7 +37,7 @@ async def ask_one(conn: psycopg.AsyncConnection, question: Question, pipeline: s
     started = time.perf_counter()
     hits, done = [], {}
     async for name, data in run_pipeline(conn, request, question.role):
-        if name == "step" and data["name"] == "search":
+        if name == "step" and data["name"] in ("search", "rerank"):  # the last one counts
             hits = data["detail"]["found"]
         elif name == "done":
             done = data
@@ -162,6 +162,7 @@ async def run_all(pipeline: str, split: str, fresh: bool, log: Callable[[str], N
         "uncommitted_changes": bool(git("status", "--porcelain", "--", "../..", ":!.")),
         "models": {
             "answer": settings.answer_model,
+            "fast": settings.fast_model,
             "judge": settings.judge_model,
             "embedding": settings.embed_model,
         },

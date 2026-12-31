@@ -13,8 +13,8 @@ class Settings(BaseSettings):
     embed_model: str = "gemini-embedding-2"
     embed_dim: int = 768
     embed_pause_seconds: float = 0.0
+    gemini_timeout_seconds: float = 60
 
-    rerank_keep: int = 6
     min_rerank_score: int = 2
     demo_mode: bool = False
     frontend_origin: str = "http://localhost:3000"
