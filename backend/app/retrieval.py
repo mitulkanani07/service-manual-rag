@@ -75,6 +75,30 @@ async def check_serial(conn: AsyncConnection, airplane: Airplane) -> None:
         raise WrongInput(f"Serial numbers of the {airplane.model} are written {example}.")
 
 
+async def typing_hint(conn: AsyncConnection, airplane: Airplane) -> str | None:
+    """A mistyped number can have the right form, such as 99999999. Nobody can be sure, so this
+    is a hint and not an error: a newer airplane may really have a higher number."""
+    params = airplane.params()
+    rows = await _rows(
+        conn,
+        """SELECT min(serial_from) FILTER (WHERE serial_prefix = %(prefix)s) AS low,
+                  max(serial_to) FILTER (WHERE serial_prefix = %(prefix)s) AS high,
+                  count(*) AS ranges
+           FROM document_applicability WHERE model = %(model)s""",
+        params,
+    )
+    low, high = rows[0]["low"], rows[0]["high"]
+    if not rows[0]["ranges"]:
+        return f"None of the notices names a {airplane.model}. Please check the model."
+    if low is None or low <= params["number"] <= high:
+        return None
+    known = f"{params['prefix']}{low} to {params['prefix']}{high}"
+    return (
+        f"The notices name the {airplane.model} with the numbers {known}. Yours is not between "
+        "them. Please check it on the data plate."
+    )
+
+
 async def check_model(conn: AsyncConnection, airplane: Airplane, question: str) -> None:
     """Stop when the question is about another airplane than the selected one: 'And for my
     172S?'. The rules of the wrong airplane would look like a normal answer."""
@@ -151,7 +175,13 @@ async def full_texts(conn: AsyncConnection, chunk_ids: list[int]) -> dict[int, d
                (SELECT array_agg(old_doc_code) FROM supersessions
                 WHERE new_document_id = d.id AND review_status = 'approved') AS replaces,
                coalesce(s.heading, f.label, '') AS section,
-               coalesce(s.content, f.ai_text, c.content) AS content
+               coalesce(s.content, f.ai_text, c.content) AS content,
+               -- Gemini reads the whole paragraph, so the page must mark every piece of it.
+               (SELECT json_agg(json_build_object('page', o.page, 'bbox', o.bbox)
+                                ORDER BY o.chunk_index)
+                FROM chunks o
+                WHERE o.pipeline = 'full' AND o.bbox IS NOT NULL
+                  AND (o.id = c.id OR o.section_id = c.section_id)) AS boxes
         FROM chunks c JOIN documents d ON d.id = c.document_id
         LEFT JOIN sections s ON s.id = c.section_id
         LEFT JOIN figures f ON f.id = c.figure_id

@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "decoders": "node -e \"fs.cpSync('node_modules/pdfjs-dist/wasm', 'public/pdfjs', { recursive: true })\"",
+    "predev": "npm run decoders",
+    "prebuild": "npm run decoders",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -12,8 +15,7 @@
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-pdf": "^11.1.0",
-    "recharts": "^3.11.3"
+    "react-pdf": "^11.1.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

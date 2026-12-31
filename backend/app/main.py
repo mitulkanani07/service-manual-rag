@@ -29,12 +29,13 @@ from app.documents import (
 from app.ingest import BACKEND, MAX_BYTES, AccessLevel
 from app.links import decide_link, load_links
 from app.pipeline import Ask, run_pipeline
-from app.retrieval import Airplane, WrongInput, check_serial, my_airplane
+from app.retrieval import Airplane, WrongInput, check_serial, my_airplane, typing_hint
 
 log = logging.getLogger("uvicorn.error")
 EVAL_RESULTS = BACKEND / "evals" / "results"
 NOTE = "Only from the 15 notices of this demo. The list is not complete."
 GENERAL_ERROR = "Something went wrong. Please try again."
+TOO_SLOW = "The AI is very slow right now. Please try again in a few minutes."
 SAMPLE_AIRPLANES = [
     {"model": "172R", "serial": "17280500"},
     {"model": "172R", "serial": "17281450"},
@@ -64,6 +65,12 @@ app.add_middleware(
 @app.exception_handler(WrongInput)
 async def wrong_input(_: Request, error: WrongInput) -> JSONResponse:
     return JSONResponse({"detail": str(error)}, status_code=422)
+
+
+@app.exception_handler(TimeoutError)
+async def too_slow(_: Request, error: TimeoutError) -> JSONResponse:
+    log.error("%s", error)  # the reason is only for the owner of the app
+    return JSONResponse({"detail": TOO_SLOW}, status_code=504)
 
 
 # ---------- What a request may contain ----------
@@ -148,6 +155,9 @@ async def answer_events(pool: AsyncConnectionPool, question: Ask, role: str) -> 
                 yield as_event(name, data)
     except WrongInput as error:
         yield as_event("error", {"message": str(error)})
+    except TimeoutError as error:
+        log.error("%s", error)
+        yield as_event("error", {"message": TOO_SLOW})
     except Exception:
         log.exception("A question failed")  # the details stay on the server
         yield as_event("error", {"message": GENERAL_ERROR})
@@ -191,7 +201,11 @@ async def airplane_notices(model: Model, serial: Serial, conn: Db, role: Role) -
     """No AI. only_if means that a person must first check if this part is installed."""
     airplane = Airplane(model, serial, role)
     await check_serial(conn, airplane)
-    return {"note": NOTE, "notices": await my_airplane(conn, airplane)}
+    return {
+        "note": NOTE,
+        "hint": await typing_hint(conn, airplane),
+        "notices": await my_airplane(conn, airplane),
+    }
 
 
 @app.get("/api/notices/{code}/changes")

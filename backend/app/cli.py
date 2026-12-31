@@ -10,11 +10,12 @@ from typing import Annotated
 
 import psycopg
 import typer
+from psycopg.types.json import Jsonb
 
 from app.config import settings
 from app.costs import cost_usd
 from app.documents import decide_document, load_documents
-from app.ingest import ingest_file
+from app.ingest import ingest_file, write_short
 from app.links import decide_link, load_links
 from app.pipeline import PIPELINES, UNCONFIRMED_TEXT, Ask, run_pipeline
 from app.retrieval import Airplane, check_serial, my_airplane
@@ -110,6 +111,9 @@ def show(doc: dict) -> None:
         for line in doc[name] or []:
             typer.echo(f"  {name[:-1]}: {line}")
     if card := doc["card"]:
+        if short := card.get("short"):
+            typer.echo(f"  short: {short['name']} ({short['place']}), {short['how_often']}")
+            typer.echo(f"         {short['todo']} Why: {short['why']}")
         typer.echo(f"  danger: {card['danger']}")
         for action in card["actions"]:
             parts = f" Parts: {', '.join(action['parts'])}" if action["parts"] else ""
@@ -118,6 +122,36 @@ def show(doc: dict) -> None:
             )
     for problem in (doc["ingest_error"] or "").splitlines():
         typer.secho(f"  check: {problem}", fg="red")
+
+
+@app.command()
+def shorts(
+    codes: Annotated[
+        list[str] | None, typer.Argument(help="Numbers to write again. Empty: only missing texts")
+    ] = None,
+) -> None:
+    """Write the short text that the owner sees first. One small Gemini call for each notice."""
+
+    async def work() -> None:
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True
+        ) as conn:
+            docs = [
+                doc
+                for doc in await load_documents(conn, "manager", codes)
+                if doc["card"] and (codes or "short" not in doc["card"])
+            ]
+            texts = await asyncio.gather(*(write_short(d["title"], d["card"]) for d in docs))
+            for doc, (short, problems, _) in zip(docs, texts, strict=True):
+                doc["card"]["short"] = short.model_dump()
+                await conn.execute(
+                    "UPDATE documents SET card = %s WHERE id = %s", (Jsonb(doc["card"]), doc["id"])
+                )
+                show(doc | {"ingest_error": "\n".join(problems)})
+        total = sum((cost_usd(u) for _, _, usages in texts for u in usages), Decimal(0))
+        typer.echo(f"Cost of the Gemini calls: ${total:.4f}")
+
+    run(work())
 
 
 @app.command()

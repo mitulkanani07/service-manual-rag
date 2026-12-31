@@ -1,0 +1,89 @@
+/* Under the hood */
+.run {
+  display: grid;
+  gap: 48px;
+  padding: 34px var(--pad) 72px;
+}
+.labhead > .link {
+  min-height: 24px;
+  margin-bottom: 14px;
+}
+.run h2 + p {
+  margin-top: 4px;
+}
+.trace {
+  margin-top: 14px;
+  border-bottom: 2px solid var(--color-ink);
+}
+.trace li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 1.3fr) 60px;
+  gap: 4px 28px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 2px solid var(--color-ink);
+}
+.trace b {
+  text-align: right;
+}
+.trace p {
+  color: var(--color-quiet);
+  font-size: 15px;
+}
+.bar {
+  position: relative;
+  height: 24px;
+  background: var(--color-tint);
+}
+.bar i {
+  position: absolute;
+  inset-block: 0;
+  max-width: 100%;
+  background: var(--color-ink);
+}
+.pieces {
+  width: 100%;
+  margin-top: 14px;
+  border-collapse: collapse;
+}
+.pieces tr {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) repeat(4, 118px);
+  gap: 0 16px;
+  padding: 11px 0;
+  border-top: 2px solid var(--color-ink);
+}
+.pieces tbody tr:last-child {
+  border-bottom: 2px solid var(--color-ink);
+}
+.pieces thead tr {
+  border: 0;
+  color: var(--color-quiet);
+  font-size: 14px;
+}
+.pieces th {
+  text-align: left;
+}
+.pieces thead th {
+  font-weight: 400;
+}
+.pieces small {
+  display: block;
+  color: var(--color-quiet);
+  font-size: 14px;
+  font-weight: 400;
+}
+.left-out {
+  margin-top: 14px;
+  border-bottom: 2px solid var(--color-ink);
+}
+.left-out li {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 2px 28px;
+  padding: 12px 0;
+  border-top: 2px solid var(--color-ink);
+}
+.run .answer {
+  margin: 12px 0 20px;
+}

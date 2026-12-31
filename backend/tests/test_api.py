@@ -10,7 +10,7 @@ from app import documents, main, pipeline
 from app.config import settings
 from app.gemini import Usage
 from app.ingest import Result
-from app.main import GENERAL_ERROR, app
+from app.main import GENERAL_ERROR, TOO_SLOW, app
 
 MANAGER = {"X-Demo-Role": "manager"}
 OIL = {"question": "Must I replace my switch 83278?", "model": "172R", "serial": "17280500"}
@@ -94,15 +94,18 @@ def test_a_wrong_serial_gives_a_helpful_event(api, fake_gemini):
     assert name == "error" and "are written without letters" in data["message"]
 
 
-@pytest.mark.parametrize("error", [RuntimeError, ValueError, TimeoutError])
-def test_a_crash_does_not_show_its_details(api, monkeypatch, error):
+@pytest.mark.parametrize(
+    ("error", "message"),
+    [(RuntimeError, GENERAL_ERROR), (ValueError, GENERAL_ERROR), (TimeoutError, TOO_SLOW)],
+)
+def test_a_crash_does_not_show_its_details(api, monkeypatch, error, message):
     async def broken(*_):
         yield "token", {"text": "Yes"}
         raise error("secret details")
 
     monkeypatch.setattr(main, "run_pipeline", broken)
     events = events_of(api.post("/api/ask", json=OIL))
-    assert events == [("token", {"text": "Yes"}), ("error", {"message": GENERAL_ERROR})]
+    assert events == [("token", {"text": "Yes"}), ("error", {"message": message})]
 
 
 @pytest.mark.parametrize(
@@ -209,6 +212,57 @@ def test_the_notices_of_ravis_airplane(api):
 
     wrong = api.get("/api/airplanes/172R/172S9500/notices")
     assert wrong.status_code == 422 and "without letters" in wrong.json()["detail"]
+
+
+def test_a_mistyped_serial_number_gets_a_hint(api):
+    """The number may also belong to a newer airplane, so it is a hint and not an error."""
+
+    def hint(model, serial):
+        return api.get(f"/api/airplanes/{model}/{serial}/notices").json()["hint"]
+
+    assert hint("172R", "17280500") is None
+    assert "17280001 to 17281618" in hint("172R", "99999999")
+    assert "172S8001 to 172S" in hint("172S", "172S1")
+    assert "names a 999X" in hint("999X", "123")
+
+
+def test_the_page_place_of_a_rule_and_of_an_answer(api, fake_gemini):
+    """A paragraph is stored in pieces. The reader must see all of them marked."""
+    document = id_of(api, "2013-11-11")
+    api.db.execute(
+        "UPDATE documents SET card = %s WHERE id = %s",
+        (json.dumps({"danger": "", "actions": [{"section_ref": "(g)(1)"}]}), document),
+    )
+    [section] = api.db.execute(
+        """INSERT INTO sections (document_id, section_ref, heading, content, page_from, page_to)
+           VALUES (%s, '(g)', 'Actions', 'Replace switch 83278.', 1, 2) RETURNING id""",
+        (document,),
+    ).fetchone()
+    api.db.execute(
+        "UPDATE chunks SET section_id = %s, bbox = '{1,2,3,4}' WHERE document_id = %s",
+        (section, document),
+    )
+    api.db.execute(
+        """INSERT INTO chunks (document_id, section_id, pipeline, chunk_index, content, page, bbox,
+               content_hash, embed_model, embedding)
+           SELECT document_id, section_id, 'full', 1, 'more', 2, '{5,6,7,8}', '', 'test', embedding
+           FROM chunks WHERE document_id = %s""",
+        (document,),
+    )
+    both = [{"page": 1, "bbox": [1, 2, 3, 4]}, {"page": 2, "bbox": [5, 6, 7, 8]}]
+
+    notices = api.get("/api/airplanes/172R/17280500/notices").json()["notices"]
+    places = {n["doc_code"]: n["rule_boxes"] for n in notices}
+    assert places["2013-11-11"] == both and places["2001-06-17"] is None
+
+    found = events_of(api.post("/api/ask", json=OIL | {"pipeline": "current"}))[-1][1]
+    [citation] = [c for c in found["citations"] if c["document"] == "2013-11-11"]
+    assert citation["boxes"] == both
+
+
+def test_the_list_names_the_newer_notice(api):
+    replaced = {d["doc_code"]: d["replaced_by"] for d in api.get("/api/documents").json()}
+    assert replaced["2000-04-01"] == "2013-11-11" and replaced["2013-11-11"] is None
 
 
 def test_old_and_new_notice_side_by_side(api):

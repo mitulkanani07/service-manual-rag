@@ -1,0 +1,420 @@
+/* My airplane */
+.hero {
+  position: relative;
+  margin-top: -1px;
+  background: var(--color-field);
+  overflow-x: clip;
+}
+.say {
+  position: absolute;
+  z-index: 1;
+  left: var(--pad);
+  top: 22px;
+  width: min(560px, 42vw);
+}
+.say p {
+  margin-top: 12px;
+  font-size: 18px;
+  width: fit-content;
+}
+.legend {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  justify-items: start;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pick {
+  position: absolute;
+  z-index: 6;
+  right: var(--pad);
+  top: 20px;
+  width: 330px;
+}
+.pick.flow {
+  position: relative;
+  inset: auto;
+  margin: 0;
+}
+.pick > p {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+.pick .chosen {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 6px 14px;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--r);
+  width: 100%;
+  line-height: 1.3;
+}
+.pick .chosen u {
+  margin-left: auto;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.pick svg {
+  width: 32px;
+  height: 28px;
+  flex: none;
+}
+.pick small {
+  display: block;
+  font-size: 14px;
+}
+.pick .menu {
+  position: absolute;
+  inset: auto 0 auto 0;
+  margin-top: 4px;
+  background: #fff;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--r);
+}
+.pick li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 50px;
+  padding: 4px 14px;
+  line-height: 1.3;
+}
+.pick li button:hover {
+  background: var(--color-tint);
+}
+.pick li [aria-pressed=true] {
+  background: var(--color-field);
+}
+.pick li {
+  border-top: 1px solid var(--color-line);
+}
+.pick form {
+  padding: 12px 14px 14px;
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 10px;
+  border-bottom: 2px solid var(--color-ink);
+}
+.pick h3 {
+  font-size: 16px;
+}
+.pick form > * {
+  grid-column: 1/-1;
+}
+.pick form label {
+  grid-column: auto;
+  font-size: 14px;
+}
+.pick .menu > h3 {
+  padding: 10px 14px 6px;
+}
+.pick .hint {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--color-quiet);
+}
+.pick .err {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--color-must);
+}
+.pick .err:empty {
+  display: none;
+}
+.pick input {
+  display: block;
+  margin-top: 3px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--r);
+  font-size: 16px;
+  width: 100%;
+  background: #fff;
+  text-transform: none;
+}
+.plane {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.plane .part {
+  fill: var(--color-inside-5);
+}
+.plane .hole {
+  fill: var(--color-inside-1);
+}
+.plane .cut {
+  stroke: var(--color-inside-1);
+  stroke-width: 3;
+  fill: none;
+}
+.plane .line path {
+  fill: none;
+  stroke: var(--color-inside-5);
+  stroke-width: 6;
+}
+.plane .solid {
+  fill: var(--color-inside-5);
+}
+.plane .skin {
+  fill: #f4f4ee;
+}
+.plane .fit {
+  fill: #cfd2c4;
+}
+.plane .on.must,
+.plane .on.must .solid,
+.plane .on.must .fit {
+  fill: #f0391f;
+}
+.plane .on.must .skin {
+  fill: #f4f4ee;
+}
+.plane .on.must.line path {
+  stroke: #f0391f;
+  stroke-width: 9;
+}
+.plane .on.maybe {
+  fill: #fff;
+}
+.plane .on.maybe.line path {
+  stroke: #fff;
+  stroke-width: 9;
+}
+.lab {
+  cursor: pointer;
+}
+.lab line {
+  stroke: #fff;
+  stroke-width: 3.5;
+}
+.lab rect {
+  fill: var(--color-must);
+  stroke: #fff;
+  stroke-width: 3;
+}
+.lab text {
+  fill: #fff;
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+.lab.maybe rect {
+  fill: #fff;
+  stroke: var(--color-ink);
+  stroke-dasharray: 7 5;
+}
+.lab.maybe text {
+  fill: var(--color-ink);
+}
+.lab:hover rect,
+.lab.now rect {
+  stroke-width: 7;
+}
+.lab:focus-visible {
+  outline: none;
+}
+.lab:focus-visible rect {
+  stroke: var(--color-ink);
+  stroke-width: 8;
+  stroke-dasharray: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taxi {
+    animation: taxi .9s cubic-bezier(.16, .8, .3, 1);
+  }
+
+  @keyframes taxi {
+    from {
+      transform: translateX(105%);
+    }
+  }
+  .sheet {
+    animation: in .22s ease-out;
+  }
+
+  @keyframes in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+.apron {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 22px;
+  padding: 16px var(--pad);
+  background: var(--color-ink);
+  color: #fff;
+}
+.apron label {
+  font-weight: 700;
+  font-size: 18px;
+}
+.apron input {
+  min-height: 52px;
+  width: 100%;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--r);
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 17px;
+}
+.apron .btn {
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--color-field);
+  color: var(--color-ink);
+}
+.apron .btn:hover {
+  background: #d6da80;
+}
+.apron :focus-visible {
+  outline-color: var(--color-field);
+}
+.rules {
+  padding: 34px var(--pad) 72px;
+}
+.rules h2 + .rule {
+  margin-top: 14px;
+}
+.group-of-rules + .group-of-rules {
+  margin-top: 44px;
+}
+.rule {
+  border-top: 2px solid var(--color-ink);
+}
+.rule:last-child {
+  border-bottom: 2px solid var(--color-ink);
+}
+.rule > button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, .8fr) minmax(0, 1.9fr) minmax(0, 1fr) 78px;
+  gap: 4px 18px;
+  align-items: start;
+  width: 100%;
+  padding: 18px 0;
+}
+.rule > button:hover {
+  background: var(--color-tint);
+  box-shadow: -12px 0 var(--color-tint), 12px 0 var(--color-tint);
+}
+.rule .sw {
+  margin-top: 2px;
+}
+.rule small {
+  display: block;
+  font-size: 14px;
+  color: var(--color-quiet);
+}
+.rule .when b {
+  display: block;
+}
+.rule u {
+  font-weight: 700;
+  text-align: right;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, .62fr);
+  gap: 20px clamp(28px, 5vw, 84px);
+  padding: 4px 0 38px 38px;
+}
+.why {
+  font-size: 18px;
+  max-width: 38em;
+}
+.why + h3 {
+  margin-top: 24px;
+}
+.steps {
+  counter-reset: s;
+  margin-top: 4px;
+}
+.steps li {
+  counter-increment: s;
+  padding: 12px 0 12px 32px;
+  border-top: 1px solid var(--color-line);
+  position: relative;
+}
+.steps li:first-child {
+  border: 0;
+}
+.steps li::before {
+  content: counter(s);
+  position: absolute;
+  left: 0;
+  font-weight: 700;
+}
+.steps small {
+  margin-top: 3px;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 18px;
+}
+.crop {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+}
+figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+}
+.diff {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.diff > p {
+  grid-column: 1/-1;
+  padding-bottom: 12px;
+  font-size: 18px;
+  max-width: 46em;
+}
+.diff > div {
+  padding: 20px 24px;
+  background: var(--color-tint);
+}
+.diff > div + div {
+  background: var(--color-field);
+}
+.diff li {
+  padding: 9px 0;
+  border-top: 1px solid rgb(27 36 24/.25);
+}
+.diff h3 {
+  margin-bottom: 8px;
+}
+.diff ol {
+  margin-top: 12px;
+}
+/* A number that looks mistyped. Must not be overlooked. */
+.say .hint {
+  max-width: 25em;
+  padding: 8px 12px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--r);
+  background: var(--color-paper);
+  font-size: 15px;
+}

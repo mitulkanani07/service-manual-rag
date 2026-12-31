@@ -19,7 +19,7 @@ from app.checks import check_answer, find_codes
 from app.config import settings
 from app.gemini import Usage, as_document, embed, generate_json
 from app.parse import Box, Picture, Section, chunk_section, join_lines, parse_pdf
-from app.prompts import READ_DETAILS, READ_PICTURE, WRITE_CARD
+from app.prompts import READ_DETAILS, READ_PICTURE, WRITE_CARD, WRITE_SHORT
 from app.retrieval import WrongInput, split_serial
 
 BACKEND = Path(__file__).parent.parent
@@ -89,6 +89,27 @@ class CardAction(BaseModel):
 class Card(BaseModel):
     danger: str = Field(description="What can go wrong, one simple sentence")
     actions: list[CardAction]
+
+
+class Short(BaseModel):
+    """What the owner sees first. The complete card is one click away."""
+
+    name: str
+    todo: str
+    how_often: str
+    why: str
+    place: Literal[
+        "oil pressure switch",
+        "fuel servo or mixture control",
+        "autopilot",
+        "circuit breakers",
+        "fuel pipe",
+        "fuel hoses in the engine space",
+        "wing strut or door post",
+        "seat rails",
+        "map light switch",
+        "other",
+    ]
 
 
 # ---------- What we save ----------
@@ -358,6 +379,21 @@ async def write_card(title: str, rule: str) -> tuple[Card, list[str], list[Usage
     return card, [f"card: {p}" for p in problems], usages
 
 
+async def write_short(title: str, card: dict) -> tuple[Short, list[str], list[Usage]]:
+    """Like write_card, but written from the card. So its numbers were checked two times."""
+    text = json.dumps({"danger": card["danger"], "actions": card["actions"]}, ensure_ascii=False)
+    prompt, usages, problems = f"Topic: {title}\n\n<card>\n{text}\n</card>", [], []
+    for _ in range(2):
+        hint = f"\n\nYour last text had mistakes: {'; '.join(problems)}." if problems else ""
+        short, usage = await generate_json(settings.answer_model, WRITE_SHORT, prompt + hint, Short)
+        usages.append(usage)
+        words = " ".join([short.name, short.todo, short.how_often, short.why])
+        problems = check_answer(f"{words} [S1]", {1: text}, known_text=title)
+        if not problems:
+            break
+    return short, [f"short text: {p}" for p in problems], usages
+
+
 # ---------- The whole flow ----------
 
 
@@ -399,9 +435,12 @@ async def ingest_file(
     card = None
     if details.doc_type == "directive":
         rule = rule_text(sections, figures)
-        card, card_problems, card_usages = await write_card(details.title, rule)
-        problems += card_problems
-        usages += card_usages
+        written, card_problems, card_usages = await write_card(details.title, rule)
+        card = written.model_dump()
+        short, short_problems, short_usages = await write_short(details.title, card)
+        card["short"] = short.model_dump()
+        problems += card_problems + short_problems
+        usages += card_usages + short_usages
 
     chunks = full_chunks(details.doc_code, details.title, sections, figures) + basic_chunks(pages)
     vectors, embedded = await vectors_for(conn, chunks)
@@ -461,7 +500,7 @@ async def save_document(
     page_count: int,
     details: DocumentDetails,
     others: list[str],
-    card: Card | None,
+    card: dict | None,
     access: str,
     status: str,
 ) -> int:
@@ -481,7 +520,7 @@ async def save_document(
                 details.doc_type,
                 details.published_on,
                 details.effective_on,
-                card.model_dump_json() if card else None,
+                json.dumps(card) if card else None,
                 status,
                 access,
                 str(full_path.relative_to(BACKEND) if inside else full_path),

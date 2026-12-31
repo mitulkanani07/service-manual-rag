@@ -36,7 +36,11 @@ async def load_documents(
                         '| only if: ' || a.only_if) ORDER BY a.id)
                  FROM document_applicability a WHERE a.document_id = d.id) AS airplanes,
                 (SELECT array_agg(s.old_doc_code || ' (' || s.review_status || '): ' || s.summary)
-                 FROM supersessions s WHERE s.new_document_id = d.id) AS links
+                 FROM supersessions s WHERE s.new_document_id = d.id) AS links,
+                (SELECT max(n.doc_code)
+                 FROM supersessions s JOIN documents n ON n.id = s.new_document_id
+                 WHERE s.old_doc_code = d.doc_code AND s.review_status = 'approved'
+                   AND n.ingest_status = 'ready' AND n.effective_on <= current_date) AS replaced_by
             FROM documents d
             WHERE {MAY_READ} AND (%(codes)s::text[] IS NULL OR d.doc_code = ANY(%(codes)s))
             ORDER BY d.doc_code""",

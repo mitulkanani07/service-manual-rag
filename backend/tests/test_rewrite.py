@@ -94,7 +94,10 @@ def test_the_rewrite_is_searched_but_the_typed_words_are_answered(ask_rewrite):
         "And how long may I use it?"
     )
     assert [text.rsplit(": ", 1)[1] for text in embedded] == ["oil switch", "hours limit"]
-    assert prompts[1].endswith("I have a new switch And how long may I use it?")
+    # The typed question is asked. The earlier one stands apart, so it is not answered again.
+    last, earlier = prompts[1].split("QUESTION\n")[1].split("\n\n", 1)
+    assert last == "Cessna 172R, serial number 17280500: And how long may I use it?"
+    assert earlier.startswith("EARLIER QUESTIONS") and earlier.endswith("- I have a new switch")
     assert full not in prompts[1]
     # Both calls are counted, each with the price of its own model.
     assert (row["input_tokens"], row["output_tokens"]) == (1300, 150)

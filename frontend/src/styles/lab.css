@@ -1,0 +1,161 @@
+/* Test results */
+.labhead {
+  margin-top: -1px;
+  background: var(--color-field);
+  padding: 26px var(--pad) 8px;
+}
+.labhead h1 {
+  max-width: 20em;
+}
+.labhead p {
+  margin-top: 12px;
+  font-size: 18px;
+  max-width: 44em;
+}
+.board {
+  margin-top: -1px;
+  background: var(--color-field);
+  padding: 14px var(--pad) 22px;
+}
+.row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) 62px;
+  gap: 0 22px;
+  align-items: center;
+  padding: 8px 0;
+}
+.row h2 {
+  font-size: 19px;
+}
+.row p {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.row .score {
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 700;
+  text-align: right;
+}
+.kinds {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 10px;
+}
+.kinds span {
+  font-size: 13px;
+  line-height: 1.25;
+}
+.names {
+  align-items: end;
+  padding-bottom: 0;
+}
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+  gap: 2px;
+}
+.kind > span {
+  display: none;
+}
+.cell {
+  position: relative;
+  display: block;
+  height: clamp(52px, 6vw, 88px);
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+.cell.no {
+  background: #fff;
+  box-shadow: inset 0 0 0 3px var(--color-must);
+}
+.cell.no::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--color-must) 0, var(--color-must) calc(50% + 1.5px), transparent 0);
+}
+.cell.sel {
+  outline: 4px solid var(--color-ink);
+  outline-offset: 2px;
+  z-index: 1;
+}
+button.cell:hover {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  z-index: 1;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  margin: 8px 0 0 212px;
+  font-size: 15px;
+}
+.key > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.key .cell {
+  width: 14px;
+  height: 22px;
+}
+.compare {
+  padding: 32px var(--pad) 20px;
+}
+.compare > p {
+  margin-top: 8px;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 20px;
+  border: 2px solid var(--color-ink);
+}
+.pair > div {
+  padding: 22px 26px;
+}
+.pair > div + div {
+  border-left: 2px solid var(--color-ink);
+  background: var(--color-tint);
+}
+.pair p {
+  margin-top: 10px;
+  white-space: pre-line;
+}
+.pair h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pair .cell {
+  width: 14px;
+  height: 22px;
+}
+.cell.faded {
+  opacity: .22;
+  cursor: default;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0 212px;
+}
+.filters button {
+  min-height: 44px;
+  padding: 4px 14px;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--r);
+}
+.filters [aria-pressed="true"] {
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+}
+.about {
+  max-width: 70em;
+  padding: 0 var(--pad) 56px;
+}

@@ -1,26 +1,37 @@
 @import "tailwindcss";
+@import "../styles/base.css" layer(components);
+@import "../styles/airplane.css" layer(components);
+@import "../styles/ask.css" layer(components);
+@import "../styles/runs.css" layer(components);
+@import "../styles/lab.css" layer(components);
+@import "../styles/documents.css" layer(components);
+@import "../styles/widths.css" layer(components);
+
+/* Zinc chromate (the primer inside airplane skins), green-black ink, white, and one red that only
+   means "you must do this" or "wrong". See DESIGN.md for the rules. */
+@theme static {
+  --color-field: #c3c862;
+  --color-field-dark: #b4b953;
+  --color-ink: #1b2418;
+  --color-quiet: #4c5644;
+  --color-paper: #fff;
+  --color-tint: #f1f3e0;
+  --color-line: #cfd3bd;
+  --color-must: #c4200f;
+
+  /* The inside of the airplane, from dark to light. */
+  --color-inside-1: #1d2719;
+  --color-inside-2: #2b3823;
+  --color-inside-3: #5b6a43;
+  --color-inside-4: #8d9a5a;
+  --color-inside-5: #d5daa4;
+
+  --font-sans: var(--font-b612), Verdana, sans-serif;
+  --font-mono: var(--font-b612-mono), ui-monospace, monospace;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color-scheme: light;
+  --r: 4px;
+  --pad: clamp(16px, 3.4vw, 52px);
 }

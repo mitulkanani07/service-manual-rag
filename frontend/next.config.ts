@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // The badge of the dev server covers the question bar in a demo.
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": {

@@ -80,7 +80,12 @@ async def run_pipeline(
     # The simple way for a follow-up: put the earlier questions in front of the new one.
     words = " ".join([*ask.history, ask.question])
     who = f"Cessna {ask.model}, serial number {ask.serial}"
-    question = f"{who}: {words}"
+    question = asked = f"{who}: {words}"
+    # The better way: Gemini answers the last question only. Joined in one line, it answered
+    # both, and the new one got lost between the old answers.
+    if ask.history and has("rewrite"):
+        earlier = "\n".join(f"- {q}" for q in ask.history)
+        asked = f"{who}: {ask.question}\n\n{prompts.EARLIER}\n{earlier}"
 
     airplane, allowed, newest, facts, intro = None, [], [], [], ""
     if has("hybrid"):
@@ -167,7 +172,7 @@ async def run_pipeline(
         chunks.sort(key=lambda c: c["effective_on"], reverse=True)  # newest first
         since = time.perf_counter()
         usage, answer, sent = Usage(settings.answer_model), "", 0
-        prompt = f"{intro}SOURCES\n{format_sources(chunks)}\n\nQUESTION\n{question}"
+        prompt = f"{intro}SOURCES\n{format_sources(chunks)}\n\nQUESTION\n{asked}"
         async for part in stream_text(settings.answer_model, prompts.ANSWER, prompt):
             if isinstance(part, Usage):
                 usage = part
@@ -291,6 +296,7 @@ def cited_sources(answer: str, chunks: list[dict]) -> list[dict]:
             "chunk_id": c["id"],
             "page": c["page"],
             "bbox": c["bbox"],
+            "boxes": c.get("boxes") or [],  # every piece of the paragraph, also on the next page
             "condition": c.get("condition"),
         }
         for n, c in enumerate(chunks, 1)
