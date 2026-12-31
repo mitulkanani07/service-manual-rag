@@ -20,7 +20,7 @@ from app.config import settings
 from app.gemini import Usage, as_document, embed, generate_json
 from app.parse import Box, Picture, Section, chunk_section, join_lines, parse_pdf
 from app.prompts import READ_DETAILS, READ_PICTURE, WRITE_CARD
-from app.retrieval import split_serial
+from app.retrieval import WrongInput, split_serial
 
 BACKEND = Path(__file__).parent.parent
 FIGURE_DIR = BACKEND / "uploads" / "figures"
@@ -140,10 +140,14 @@ class Result:
 def read_pages(path: Path) -> list[str]:
     """Check the file, then return the plain text of each page, exactly as a simple app sees it."""
     if path.stat().st_size > MAX_BYTES or not path.read_bytes().startswith(b"%PDF"):
-        raise ValueError("The file is not a PDF or is larger than 20 MB")
-    with pdfium.PdfDocument(path) as pdf:
+        raise WrongInput("The file is not a PDF or is larger than 20 MB")
+    try:
+        opened = pdfium.PdfDocument(path)
+    except pdfium.PdfiumError:
+        raise WrongInput("The PDF is damaged or has a password") from None
+    with opened as pdf:
         if len(pdf) > MAX_PAGES:
-            raise ValueError(f"The PDF has more than {MAX_PAGES} pages")
+            raise WrongInput(f"The PDF has more than {MAX_PAGES} pages")
         return [re.sub(r"[\x00\x02\ufffe]", "", p.get_textpage().get_text_bounded()) for p in pdf]
 
 

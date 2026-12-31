@@ -17,11 +17,15 @@ MY_AIRPLANE_SQL = (SQL_DIR / "my_airplane.sql").read_text()
 NEWEST_SQL = (SQL_DIR / "newest_notice.sql").read_text()
 
 
+class WrongInput(ValueError):
+    """A mistake that the user can correct. The text is safe to show to everyone."""
+
+
 def split_serial(serial: str) -> tuple[str, int]:
     """'172S9491' -> ('172S', 9491) and '17281450' -> ('', 17281450)"""
     match = re.fullmatch(r"(.*?[A-Z])?(\d{1,9})", serial.strip().upper())
     if not match:
-        raise ValueError("This does not look like a serial number.")
+        raise WrongInput("This does not look like a serial number.")
     return match[1] or "", int(match[2])
 
 
@@ -68,7 +72,7 @@ async def check_serial(conn: AsyncConnection, airplane: Airplane) -> None:
     known = {row["serial_prefix"] for row in rows}
     if known and prefix not in known:
         example = " or ".join(f"with {p}" if p else "without letters" for p in sorted(known))
-        raise ValueError(f"Serial numbers of the {airplane.model} are written {example}.")
+        raise WrongInput(f"Serial numbers of the {airplane.model} are written {example}.")
 
 
 async def check_model(conn: AsyncConnection, airplane: Airplane, question: str) -> None:
@@ -84,7 +88,7 @@ async def check_model(conn: AsyncConnection, airplane: Airplane, question: str) 
     )
     if rows:
         other = " and ".join(sorted(row["model"] for row in rows))
-        raise ValueError(
+        raise WrongInput(
             f"You selected a {airplane.model}, but your question names a {other}. Please change "
             "the selected airplane, because its serial number is different too."
         )
@@ -106,9 +110,12 @@ async def allowed_documents(
     )
 
 
-async def basic_search(conn: AsyncConnection, embedding: list[float], top_k: int = 5) -> list[dict]:
-    """The chunks with the closest meaning, from every document. No filter for the airplane."""
-    return await _rows(conn, BASIC_SQL, {"embedding": str(embedding), "top_k": top_k})
+async def basic_search(
+    conn: AsyncConnection, embedding: list[float], top_k: int = 5, role: str | None = None
+) -> list[dict]:
+    """The chunks with the closest meaning. No filter for the airplane, and without a role also
+    none for private documents."""
+    return await _rows(conn, BASIC_SQL, {"embedding": str(embedding), "top_k": top_k, "role": role})
 
 
 async def hybrid_search(

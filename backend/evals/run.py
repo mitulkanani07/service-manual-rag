@@ -33,6 +33,7 @@ async def ask_one(conn: psycopg.AsyncConnection, question: Question, pipeline: s
         question.serial,
         pipeline,
         history=tuple(question.history),
+        basic_ignores_role=True,  # the baseline knows no roles, and the score must show it
     )
     started = time.perf_counter()
     hits, done = [], {}

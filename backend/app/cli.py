@@ -10,10 +10,10 @@ from typing import Annotated
 
 import psycopg
 import typer
-from psycopg.rows import dict_row
 
 from app.config import settings
 from app.costs import cost_usd
+from app.documents import decide_document, load_documents
 from app.ingest import ingest_file
 from app.links import decide_link, load_links
 from app.pipeline import PIPELINES, UNCONFIRMED_TEXT, Ask, run_pipeline
@@ -84,40 +84,20 @@ def review(
 
     async def work() -> None:
         async with await psycopg.AsyncConnection.connect(
-            settings.database_url, autocommit=True, row_factory=dict_row
+            settings.database_url, autocommit=True
         ) as conn:
-            documents = await (
-                await conn.execute(
-                    """SELECT d.*,
-                           (SELECT array_agg(concat_ws(' ', coalesce(a.model, 'every model'),
-                                   CASE WHEN a.serial_from IS NULL THEN 'all serial numbers'
-                                        ELSE a.serial_prefix || a.serial_from || ' to '
-                                             || a.serial_prefix || a.serial_to END,
-                                   '| only if: ' || a.only_if) ORDER BY a.id)
-                            FROM document_applicability a WHERE a.document_id = d.id) AS airplanes,
-                           (SELECT array_agg(s.old_doc_code || ' (' || s.review_status || '): '
-                                   || s.summary)
-                            FROM supersessions s WHERE s.new_document_id = d.id) AS links
-                       FROM documents d
-                       WHERE d.ingest_status = 'needs_review'
-                         AND (%(codes)s::text[] IS NULL OR d.doc_code = ANY(%(codes)s))
-                       ORDER BY d.doc_code""",
-                    {"codes": codes or None},
-                )
-            ).fetchall()
+            documents = [
+                doc
+                for doc in await load_documents(conn, "manager", codes)
+                if doc["ingest_status"] == "needs_review"
+            ]
             if not documents:
                 typer.echo("No document waits for review.")
             for doc in documents:
                 show(doc)
-                if approve or typer.confirm("Is this correct?"):
-                    new = ("ready", None)
-                else:
-                    new = ("failed", "rejected in the review")
-                await conn.execute(
-                    "UPDATE documents SET ingest_status = %s, ingest_error = %s WHERE id = %s",
-                    (*new, doc["id"]),
-                )
-                typer.secho(f"{doc['doc_code']} is now {new[0]}\n", bold=True)
+                correct = approve or typer.confirm("Is this correct?")
+                status = await decide_document(conn, doc["id"], correct)
+                typer.secho(f"{doc['doc_code']} is now {status}\n", bold=True)
 
     run(work())
 
@@ -246,7 +226,13 @@ def ask(
             settings.database_url, autocommit=True
         ) as conn:
             request = Ask(
-                question, model.upper(), serial.upper(), pipeline, top_k, tuple(before or ())
+                question,
+                model.upper(),
+                serial.upper(),
+                pipeline,
+                top_k,
+                tuple(before or ()),
+                basic_ignores_role=True,  # shows the weakness of the simple way
             )
             async for name, data in run_pipeline(conn, request, role):
                 if name == "token":

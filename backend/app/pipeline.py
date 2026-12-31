@@ -54,6 +54,7 @@ class Ask:
     pipeline: str = "basic"
     top_k: int = 5
     history: tuple[str, ...] = ()  # earlier questions of the same chat
+    basic_ignores_role: bool = False  # only to measure the simple way, never for the web
 
 
 async def run_pipeline(
@@ -140,7 +141,8 @@ async def run_pipeline(
             keep = SHORT_LIST if has("rerank") else ask.top_k
             chunks = await best_sections(conn, join_results(results), allowed, keep)
         else:
-            chunks = await basic_search(conn, vectors[0], ask.top_k)
+            reader = None if ask.basic_ignores_role else role
+            chunks = await basic_search(conn, vectors[0], ask.top_k, reader)
         found = [describe_hit(c) for c in chunks]
         yield step("search", since, {"found": found})
 
