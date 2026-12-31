@@ -1,6 +1,7 @@
 """All commands. Run them from the backend folder: uv run python -m app.cli --help"""
 
 import asyncio
+import json
 from collections.abc import Coroutine
 from decimal import Decimal
 from pathlib import Path
@@ -168,6 +169,26 @@ def ask(
                         )
 
     run(work())
+
+
+@app.command("eval")
+def evaluate(
+    split: Annotated[str, typer.Option(help="dev, or test only at the end")] = "dev",
+    pipeline: Annotated[str, typer.Option(help="Only basic for now")] = "basic",
+    fresh: Annotated[bool, typer.Option(help="Ask Gemini again. This costs money")] = False,
+) -> None:
+    """Ask the test questions and show the score. Saved answers make a second run free."""
+    # Imported here, so the app itself never loads the correct answers.
+    from evals.run import run_all, table
+
+    if split not in ("dev", "test"):
+        raise typer.BadParameter("use dev or test")
+    if pipeline != "basic":
+        raise typer.BadParameter("only basic is built")
+    file = asyncio.run(run_all(pipeline, split, fresh, typer.echo))
+    typer.echo(
+        f"\n{table(json.loads(file.read_text()))}\n  Saved in {file.relative_to(Path.cwd())}"
+    )
 
 
 if __name__ == "__main__":

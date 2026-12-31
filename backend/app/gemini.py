@@ -2,8 +2,9 @@
 
 import asyncio
 import base64
+import hashlib
 from collections.abc import AsyncIterator
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from functools import lru_cache
 from typing import TypeVar
 
@@ -11,6 +12,7 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel
 
+from app import cache
 from app.config import settings
 
 T = TypeVar("T", bound=BaseModel)
@@ -45,6 +47,17 @@ async def generate_json(
     image_png: bytes | None = None,
 ) -> tuple[T, Usage]:
     """Ask Gemini for an answer that matches a Pydantic schema."""
+    request = {
+        "call": "json",
+        "model": model,
+        "system": system,
+        "prompt": prompt,
+        "schema": schema.model_json_schema(),
+        "thinking": thinking,
+        "image": hashlib.sha256(image_png).hexdigest() if image_png else None,
+    }
+    if saved := cache.load(request):
+        return schema.model_validate_json(saved["text"]), Usage(**saved["usage"])
     parts: list[dict] = []
     if image_png:
         parts.append(
@@ -67,13 +80,27 @@ async def generate_json(
         generation_config={"thinking_level": thinking},
         store=False,
     )
-    return schema.model_validate_json(result.output_text), _usage(model, result.usage)
+    value, usage = schema.model_validate_json(result.output_text), _usage(model, result.usage)
+    cache.save(request, {"text": result.output_text, "usage": asdict(usage)})
+    return value, usage
 
 
 async def stream_text(
     model: str, system: str, prompt: str, thinking: str = "low"
 ) -> AsyncIterator[str | Usage]:
     """Yield text pieces, then one final Usage object."""
+    request = {
+        "call": "stream",
+        "model": model,
+        "system": system,
+        "prompt": prompt,
+        "thinking": thinking,
+    }
+    if saved := cache.load(request):
+        yield saved["text"]
+        yield Usage(**saved["usage"])
+        return
+    text = ""
     stream = await client().aio.interactions.create(
         model=model,
         system_instruction=system,
@@ -83,10 +110,19 @@ async def stream_text(
         stream=True,
     )
     async for event in stream:
-        if event.event_type == "step.delta" and event.delta.type == "text":
+        if event.event_type == "step.start" and event.step.type == "model_output":
+            # Usually empty, but the first words may arrive here. Never lose them.
+            for part in event.step.content or []:
+                if part.type == "text" and part.text:
+                    text += part.text
+                    yield part.text
+        elif event.event_type == "step.delta" and event.delta.type == "text":
+            text += event.delta.text
             yield event.delta.text
         elif event.event_type == "interaction.completed":
-            yield _usage(model, event.interaction.usage)
+            usage = _usage(model, event.interaction.usage)
+            cache.save(request, {"text": text, "usage": asdict(usage)})
+            yield usage
 
 
 def as_query(text: str) -> str:
@@ -103,6 +139,15 @@ async def embed(texts: list[str]) -> list[list[float]]:
     vectors: list[list[float]] = []
     for start in range(0, len(texts), 50):
         batch = texts[start : start + 50]
+        request = {
+            "call": "embed",
+            "model": settings.embed_model,
+            "dim": settings.embed_dim,
+            "texts": batch,
+        }
+        if saved := cache.load(request):
+            vectors.extend(saved["vectors"])
+            continue
         response = await client().aio.models.embed_content(
             model=settings.embed_model,
             contents=[types.Content(parts=[types.Part(text=t)]) for t in batch],
@@ -111,6 +156,7 @@ async def embed(texts: list[str]) -> list[list[float]]:
         got = [e.values for e in response.embeddings]
         if len(got) != len(batch):
             raise RuntimeError(f"Sent {len(batch)} texts but got {len(got)} vectors")
+        cache.save(request, {"vectors": got})
         vectors.extend(got)
         await asyncio.sleep(settings.embed_pause_seconds)
     return vectors

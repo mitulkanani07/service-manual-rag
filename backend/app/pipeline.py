@@ -29,6 +29,7 @@ class Ask:
     serial: str
     pipeline: str = "basic"
     top_k: int = 5
+    history: tuple[str, ...] = ()  # earlier questions of the same chat
 
 
 async def run_pipeline(
@@ -45,7 +46,9 @@ async def run_pipeline(
         return "step", steps[-1]
 
     # The search sees the same airplane as the better pipelines, so the comparison is fair.
-    question = f"Cessna {ask.model}, serial number {ask.serial}: {ask.question}"
+    # The simple way for a follow-up: put the earlier questions in front of the new one.
+    question = " ".join([*ask.history, ask.question])
+    question = f"Cessna {ask.model}, serial number {ask.serial}: {question}"
 
     since = time.perf_counter()
     [vector] = await embed([as_query(question)])
