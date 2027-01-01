@@ -118,19 +118,19 @@ export type Run = {
 
 export type EvalQuestion = {
   id: string;
+  run?: number; // older files have only one run, without a number
   type: string;
   question: string;
   model: string;
   serial: string;
   score: { correct: boolean };
-  answer: string;
+  answer?: string; // missing when the question stopped with an error
 };
 export type EvalResult = {
   pipeline: string;
   split: string;
   date: string;
   models: Record<string, string>;
-  summary: { correct: { yes: number; of: number } };
   questions: EvalQuestion[];
 };
 

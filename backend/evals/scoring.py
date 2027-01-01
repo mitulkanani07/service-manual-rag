@@ -2,7 +2,7 @@
 
 import re
 import statistics
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Literal
 
@@ -160,4 +160,20 @@ def summary(results: list[dict]) -> dict:
             kind: share([r["score"]["correct"] for r in results if r["type"] == kind])
             for kind in Counter(r["type"] for r in results)
         },
+    }
+
+
+def compare_runs(results: list[dict]) -> dict:
+    """Gemini can answer the same question differently, so one run can be luck.
+    Each result has the number of its run. Files from before this had only one run."""
+    runs, questions = defaultdict(list), defaultdict(set)
+    for r in results:
+        runs[r.get("run", 1)].append(r["score"]["correct"])
+        questions[r["id"]].add(r["score"]["correct"])
+    correct = [sum(runs[number]) for number in sorted(runs)]
+    return {
+        "correct": correct,
+        "of": len(questions),
+        "average": round(sum(correct) / len(correct), 1),
+        "sometimes_right": sum(len(seen) > 1 for seen in questions.values()),
     }

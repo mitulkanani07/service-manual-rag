@@ -290,10 +290,10 @@ async def review_link(link_id: int, body: Decision, conn: Db) -> dict:
 
 @app.get("/api/evals")
 async def evals() -> list[dict]:
-    """The newest saved result of each pipeline. The names of the files start with the date."""
+    """The newest saved result of each pipeline."""
     newest = {}
-    for file in sorted(EVAL_RESULTS.glob("*.json")):
-        result = json.loads(file.read_text())
+    results = [json.loads(file.read_text()) for file in EVAL_RESULTS.glob("*.json")]
+    for result in sorted(results, key=lambda r: r["date"]):
         newest[result["pipeline"], result["split"]] = result
     return list(newest.values())
 

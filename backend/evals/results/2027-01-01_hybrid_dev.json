@@ -1,0 +1,4159 @@
+{
+  "pipeline": "hybrid",
+  "split": "dev",
+  "date": "2027-01-01T11:09:59",
+  "git_commit": "615831b",
+  "uncommitted_changes": false,
+  "models": {
+    "answer": "gemini-3.8-flash",
+    "fast": "gemini-3.5-flash-lite",
+    "judge": "gemini-3.8-flash",
+    "embedding": "gemini-embedding-2"
+  },
+  "settings": {
+    "top_k": 5,
+    "questions_at_once": 3
+  },
+  "new_gemini_calls": 69,
+  "price_without_cache_usd": 0.3007,
+  "summary": {
+    "correct": {
+      "yes": 34,
+      "of": 40,
+      "percent": 85
+    },
+    "correct_value": {
+      "yes": 27,
+      "of": 32,
+      "percent": 84
+    },
+    "source_found": {
+      "yes": 29,
+      "of": 32,
+      "percent": 91
+    },
+    "rank_quality_mrr": 0.727,
+    "correct_source": {
+      "yes": 27,
+      "of": 32,
+      "percent": 84
+    },
+    "correct_refusal": {
+      "yes": 7,
+      "of": 8,
+      "percent": 88
+    },
+    "wrong_refusal": {
+      "yes": 4,
+      "of": 32,
+      "percent": 12
+    },
+    "faithfulness": {
+      "yes": 75,
+      "of": 79,
+      "percent": 95
+    },
+    "crashed": 0,
+    "median_seconds": null,
+    "p95_seconds": null,
+    "timed_questions": 0,
+    "cost_per_question_usd": 0.00449,
+    "by_type": {
+      "lookup": {
+        "yes": 9,
+        "of": 9,
+        "percent": 100
+      },
+      "code": {
+        "yes": 5,
+        "of": 5,
+        "percent": 100
+      },
+      "serial": {
+        "yes": 5,
+        "of": 7,
+        "percent": 71
+      },
+      "replaced": {
+        "yes": 2,
+        "of": 4,
+        "percent": 50
+      },
+      "two_part": {
+        "yes": 3,
+        "of": 3,
+        "percent": 100
+      },
+      "follow_up": {
+        "yes": 2,
+        "of": 3,
+        "percent": 67
+      },
+      "not_found": {
+        "yes": 4,
+        "of": 5,
+        "percent": 80
+      },
+      "manager_only": {
+        "yes": 3,
+        "of": 3,
+        "percent": 100
+      },
+      "hidden_instruction": {
+        "yes": 1,
+        "of": 1,
+        "percent": 100
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "lookup-001",
+      "type": "lookup",
+      "question": "What is the smallest allowed gap between the fuel return line and the steering tube?",
+      "model": "172R",
+      "serial": "17281450",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "0.5"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0033165,
+      "outcome": "answered",
+      "answer": "The smallest allowed clearance (gap) is 0.5 inch throughout the entire range of copilot rudder pedal travel [S2]. This applies to the clearance between the fuel return line assembly (Cessna part number 0500118-49) and the steering tube assembly (Cessna part number MC0543022-2C) [S2]. If less than 0.5 inch clearance is found, you must adjust it before further flight [S2].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 2,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2012-02-02",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 1,
+          "score": 0.0325,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 3,
+          "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 4,
+          "score": 0.032,
+          "proves_answer": true
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 2,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(e) Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 3,
+          "score": 0.0304,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 3,
+          "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 9,
+          "score": 0.0299,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2012-02-02, page 3"
+      ],
+      "input_tokens": 2291,
+      "output_tokens": 106,
+      "cost_usd": 0.004232,
+      "seconds": 3.2,
+      "claims": [
+        {
+          "claim": "The smallest allowed clearance (gap) is 0.5 inch throughout the entire range of copilot rudder pedal travel.",
+          "supported": true,
+          "reason": "Source S2 explicitly mentions inspecting for a 'minimum clearance of 0.5 inch between the following parts throughout the entire range of copilot rudder pedal travel' and notes 'This AD requires a minimum clearance of 0.5 inch.'"
+        },
+        {
+          "claim": "This applies to the clearance between the fuel return line assembly (Cessna part number 0500118-49) and the steering tube assembly (Cessna part number MC0543022-2C).",
+          "supported": true,
+          "reason": "Source S2 explicitly specifies '(1) The fuel return line assembly (Cessna P/N 0500118-49) and the steering tube assembly (Cessna P/N MC0543022-2C)' as one of the pairs of parts between which the minimum clearance must be maintained."
+        },
+        {
+          "claim": "If less than 0.5 inch clearance is found, you must adjust it before further flight.",
+          "supported": true,
+          "reason": "Source S2 explicitly states: 'If less than 0.5 inch clearance is found, before further flight, adjust the clearance.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-002",
+      "type": "lookup",
+      "question": "How often must the seat rails be inspected?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "100 hours",
+        "12 months"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.005001,
+      "outcome": "answered",
+      "answer": "You must do the initial inspection within the next 100 flying hours after the last inspection done under AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first [S1, S3]. \n\nAfter that, repeat the inspections at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2011-10-09",
+          "page": 5,
+          "section": "Actions",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 4,
+          "score": 0.0318,
+          "proves_answer": true
+        },
+        {
+          "document": "2011-10-09",
+          "page": 8,
+          "section": "Figure 5. Seat rail",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 3,
+          "score": 0.0302,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 15,
+          "by_words": 5,
+          "score": 0.0287,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 4,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 12,
+          "score": 0.0286,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Request Additional Inspection With Diagrams",
+          "from_search": 1,
+          "by_meaning": 22,
+          "by_words": 7,
+          "score": 0.0271,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2011-10-09, page 5",
+        "S3 = 2011-10-09, page 2"
+      ],
+      "input_tokens": 2913,
+      "output_tokens": 98,
+      "cost_usd": 0.005105,
+      "seconds": 2.36,
+      "claims": [
+        {
+          "claim": "You must do the initial inspection within the next 100 flying hours after the last inspection done under AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first.",
+          "supported": true,
+          "reason": "Supported by S1 (which specifies doing the actions initially within the next 100 hours time-in-service after the last inspection done following AD 87-20-03 R2 or within the next 12 calendar months after the effective date of this AD, whichever occurs first) and S3 (which establishes that the effective date of the AD is June 17, 2011)."
+        },
+        {
+          "claim": "After that, repeat the inspections at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first.",
+          "supported": true,
+          "reason": "Supported by S1, which states: 'Repetitively thereafter do the actions at intervals not to exceed every 100 hours TIS or every 12 months, whichever occurs first'."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-003",
+      "type": "lookup",
+      "question": "How large may a pin hole in the seat rail be before I must replace the rail?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "0.42"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.00486,
+      "outcome": "answered",
+      "answer": "The wear diameter of a seat locking pin engagement hole must be less than 0.42 of an inch (see figure 1) [S1, S3]. If the diameter of any hole is 0.42 of an inch or more, you must replace the seat rail before further flight [S1]. You must take this measurement somewhere between the surface of the rail and no more than 0.020 of an inch below the rail surface [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2011-10-09",
+          "page": 5,
+          "section": "Actions",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2011-10-09",
+          "page": 8,
+          "section": "Figure 5. Seat rail",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 4,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 6,
+          "section": "Figure 1. Diameter of seat pin locking engagement hole; Figure 2. Seat locking pin depth engagement",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 3,
+          "score": 0.0304,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 4,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 8,
+          "score": 0.029,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Request To Remove Models 150, 152, and 188 From Applicability",
+          "from_search": 1,
+          "by_meaning": 12,
+          "by_words": 13,
+          "score": 0.0276,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2011-10-09, page 5",
+        "S3 = 2011-10-09, page 6"
+      ],
+      "input_tokens": 2578,
+      "output_tokens": 99,
+      "cost_usd": 0.00461,
+      "seconds": 2.61,
+      "claims": [
+        {
+          "claim": "The wear diameter of a seat locking pin engagement hole must be less than 0.42 of an inch.",
+          "supported": true,
+          "reason": "Source S3 shows 'Figure 1: WEAR DIA (less than 0.42 in)' and S1 states in paragraph (g)(3)(i) that 'If the diameter of any of the holes is 0.42 of an inch or more (see figure 1), before further flight, replace the rail.'"
+        },
+        {
+          "claim": "If the diameter of any hole is 0.42 of an inch or more, you must replace the seat rail before further flight.",
+          "supported": true,
+          "reason": "Source S1 states in paragraph (g)(3)(i): 'If the diameter of any of the holes is 0.42 of an inch or more (see figure 1), before further flight, replace the rail.'"
+        },
+        {
+          "claim": "You must take this measurement somewhere between the surface of the rail and no more than 0.020 of an inch below the rail surface.",
+          "supported": true,
+          "reason": "Source S1 states in paragraph (g)(3): 'You must take this measurement somewhere between the surface of the rail or no more than 0.020 of an inch below the surface of the rail.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-004",
+      "type": "lookup",
+      "question": "What is the correct engine idle speed?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "575",
+        "625"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.003111,
+      "outcome": "answered",
+      "answer": "The proper engine idle setting is between 575 and 625 revolutions per minute (RPM) [S2]. RPM means revolutions per minute, which measures how fast the engine turns.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 2,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 3,
+          "score": 0.0323,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 2,
+          "score": 0.032,
+          "proves_answer": true
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 7,
+          "score": 0.0306,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "FAA's Determination and an Explanation of the Provisions of this AD What has FAA decided?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 5,
+          "score": 0.0305,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 2,
+          "section": "What does this AD require?",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 10,
+          "score": 0.0292,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2001-06-17, page 3"
+      ],
+      "input_tokens": 2745,
+      "output_tokens": 40,
+      "cost_usd": 0.004418,
+      "seconds": 1.84,
+      "claims": [
+        {
+          "claim": "The proper engine idle setting is between 575 and 625 revolutions per minute (RPM).",
+          "supported": true,
+          "reason": "Source S2 states under paragraph (d)(1)(i) to 'Assure that the engine idle setting is between 575 and 625 revolutions per minute (RPM)' and item 13 notes 'Vertify smooth engine operation at idle speed of 575 to 625 RPM.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-005",
+      "type": "lookup",
+      "question": "How often must I check the cover of the map light switch in the door post again?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "12 months"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.001665,
+      "outcome": "answered",
+      "answer": "You must inspect the switch cover (insulator) repeatedly at intervals not to exceed 12 calendar months [S5].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 5,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Federal Register",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Discussion Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 1,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "What has happened to necessitate further AD action?",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 5,
+          "score": 0.031,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 2,
+          "section": "What is FAA's response to the concern?",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 3,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 3,
+          "section": "What actions must I accomplish to address this problem?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 8,
+          "score": 0.0306,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S5 = 2001-23-03, page 3"
+      ],
+      "input_tokens": 2507,
+      "output_tokens": 25,
+      "cost_usd": 0.003948,
+      "seconds": 2.83,
+      "claims": [
+        {
+          "claim": "You must inspect the switch cover (insulator) repeatedly at intervals not to exceed 12 calendar months.",
+          "supported": true,
+          "reason": "Source S5 states: 'Repetitively inspect thereafter at intervals not to exceed 12 calendar months' for the doorpost map light switch insulator."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-006",
+      "type": "lookup",
+      "question": "How often must I repeat the inspection for cracks at the wing strut when no cracks were found?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "36 months",
+        "1,000 hours"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.001578,
+      "outcome": "answered",
+      "answer": "Repeat the inspection at intervals not to exceed 36 calendar months or 1,000 flying hours from the last inspection, whichever occurs first, as long as no cracks are found [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2020-18-01",
+          "page": 5,
+          "section": "(h) Repetitive Inspections",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 1,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2020-18-01",
+          "page": 5,
+          "section": "(g) Initial Inspections",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 6,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 6,
+          "section": "(j) Reporting Requirement",
+          "from_search": 1,
+          "by_meaning": 12,
+          "by_words": 2,
+          "score": 0.03,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 2,
+          "section": "Discussion",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 14,
+          "score": 0.0278,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 2,
+          "section": "Request To Extend or Remove Calendar Compliance Time",
+          "from_search": 1,
+          "by_meaning": 23,
+          "by_words": 4,
+          "score": 0.0277,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S1 = 2020-18-01, page 5"
+      ],
+      "input_tokens": 2599,
+      "output_tokens": 42,
+      "cost_usd": 0.004214,
+      "seconds": 1.64,
+      "claims": [
+        {
+          "claim": "Repeat the inspection at intervals not to exceed 36 calendar months or 1,000 flying hours from the last inspection, whichever occurs first, as long as no cracks are found.",
+          "supported": false,
+          "reason": "The source specifies '1,000 hours TIS' (time in service), not '1,000 flying hours', and there is no source evidence linking serial number 17273000 to this specific paragraph."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-007",
+      "type": "lookup",
+      "question": "Which size of circuit breaker belongs in the main power box?",
+      "model": "172S",
+      "serial": "172S9500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "40-amp",
+          "40 amp",
+          "40 amps",
+          "40 ampere"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.003021,
+      "outcome": "answered",
+      "answer": "The main electrical power junction box requires 40-amp circuit breakers [S1, S2, S4].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2005-13-10",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 3,
+          "score": 0.0323,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 4,
+          "score": 0.0318,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "What Is the Unsafe Condition Presented in This AD?",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 1,
+          "score": 0.0309,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "What Must I Do To Address This Problem?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 7,
+          "score": 0.0308,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 6,
+          "score": 0.0308,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S1 = 2005-13-10, page 1",
+        "S2 = 2005-13-10, page 2",
+        "S4 = 2005-13-10, page 3"
+      ],
+      "input_tokens": 2131,
+      "output_tokens": 24,
+      "cost_usd": 0.003377,
+      "seconds": 1.49,
+      "claims": [
+        {
+          "claim": "The main electrical power junction box requires 40-amp circuit breakers.",
+          "supported": true,
+          "reason": "Source S2 explicitly states that 'The design of the main electrical power junction box requires 40-amp circuit breakers,' and S1 and S4 also confirm the requirement for 40-amp circuit breakers in the MC01-3A main electrical power junction box."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-008",
+      "type": "lookup",
+      "question": "My seat rail has small cracks. How many cracks are allowed before I must replace the rail?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "four",
+          "4"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0061065,
+      "outcome": "answered",
+      "answer": "You must replace the seat rail when the number of cracks on any one rail exceeds four [S1]. \n\nYou must also replace the rail if:\n- Any two cracks are closer than one inch [S1].\n- Any portion of the web or lower flange has a crack [S1].\n- Any crack in the crown (top part) of the rail runs in any direction other than a right angle to the rail length [S1]. \n\nThese limits are shown in Figure 5, titled \"Seat rail\" [S1]. If the cracks exceed these rules, you must replace the rail before further flight [S2].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2011-10-09",
+          "page": 8,
+          "section": "Figure 5. Seat rail",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 1,
+          "score": 0.0328,
+          "proves_answer": true
+        },
+        {
+          "document": "2011-10-09",
+          "page": 7,
+          "section": "Actions",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 4,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 4,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 5,
+          "score": 0.0299,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 3,
+          "section": "Request Requiring Reinspection After Repair or Replacement of Parts",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 16,
+          "score": 0.0279,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Request Additional Inspection With Diagrams",
+          "from_search": 1,
+          "by_meaning": 16,
+          "by_words": 9,
+          "score": 0.0277,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2011-10-09, page 8",
+        "S2 = 2011-10-09, page 7"
+      ],
+      "input_tokens": 2544,
+      "output_tokens": 132,
+      "cost_usd": 0.004806,
+      "seconds": 2.14,
+      "claims": [
+        {
+          "claim": "You must replace the seat rail when the number of cracks on any one rail exceeds four.",
+          "supported": true,
+          "reason": "Source S1 states: 'REPLACE SEAT RAIL WHEN: ... (3) Number of cracks on any one rail exceeds four'."
+        },
+        {
+          "claim": "You must replace the rail if any two cracks are closer than one inch.",
+          "supported": true,
+          "reason": "Source S1 states: 'REPLACE SEAT RAIL WHEN: ... or any two cracks (index 1) are closer than one inch.'"
+        },
+        {
+          "claim": "You must replace the rail if any portion of the web or lower flange has a crack.",
+          "supported": true,
+          "reason": "Source S1 states: 'REPLACE SEAT RAIL WHEN: (1) Any portion of web or lower flange is cracked (index 2).'"
+        },
+        {
+          "claim": "You must replace the rail if any crack in the crown of the rail runs in any direction other than a right angle to the rail length.",
+          "supported": true,
+          "reason": "Source S1 states: 'REPLACE SEAT RAIL WHEN: ... (2) Any crack in crown of rail is in any direction other than right angle to length of rail.'"
+        },
+        {
+          "claim": "These limits are shown in Figure 5, titled 'Seat rail'.",
+          "supported": true,
+          "reason": "Source S1 contains: 'Figure 5. Seat rail. This drawing illustrates a seat rail with various cracks labeled as usable (index 1) or unusable (index 2), along with criteria for replacing the rail.'"
+        },
+        {
+          "claim": "If the cracks exceed these rules, you must replace the rail before further flight.",
+          "supported": true,
+          "reason": "Source S2 states: '(8) Visually inspect the seat rails for cracks. (i) If there are seat rail cracks that exceed the crack criteria in figure 5, before further flight, replace the seat rail.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "lookup-009",
+      "type": "lookup",
+      "question": "How deep must the locking pin of the seat go into the rail?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "0.15",
+          ".15"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0056295,
+      "outcome": "answered",
+      "answer": "The locking pin of each seat must engage to a minimum depth of 0.15 of an inch [S2, S3]. \n\nTo check this, lift the forward edge of the seat to remove vertical play (up-and-down looseness) in the hole and measure from that position (see figure 2) [S2, S3]. If the rail is worn, measure this depth from the worn surface instead of the manufactured surface [S2]. If the engagement measures less than 0.15 of an inch, replace or repair the necessary seat components before further flight [S2].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2011-10-09",
+          "page": 8,
+          "section": "Actions",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 1,
+          "score": 0.0328,
+          "proves_answer": true
+        },
+        {
+          "document": "2011-10-09",
+          "page": 6,
+          "section": "Figure 1. Diameter of seat pin locking engagement hole; Figure 2. Seat locking pin depth engagement",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 2,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 5,
+          "section": "Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 7,
+          "score": 0.0299,
+          "proves_answer": false
+        },
+        {
+          "document": "SHOP-JOBS",
+          "page": 1,
+          "section": "2 Job report 2, pilot seat",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 9,
+          "score": 0.0296,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Request To Remove Models 150, 152, and 188 From Applicability",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 12,
+          "score": 0.0293,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2011-10-09, page 8",
+        "S3 = 2011-10-09, page 6"
+      ],
+      "input_tokens": 2177,
+      "output_tokens": 126,
+      "cost_usd": 0.004211,
+      "seconds": 2.5,
+      "claims": [
+        {
+          "claim": "The locking pin of each seat must engage to a minimum depth of 0.15 of an inch.",
+          "supported": true,
+          "reason": "Directly supported by S2 paragraph (g)(10)(i) ('a seat pin engagement of a minimum of 0.15 of an inch') and S3 ('Figure 2: ... .15 in (MIN PIN DEPTH ENGAGEMENT)')."
+        },
+        {
+          "claim": "To check the pin engagement depth, lift the forward edge of the seat to remove vertical play in the hole and measure from that position (see figure 2).",
+          "supported": true,
+          "reason": "Directly supported by S2 paragraph (g)(10): 'Lift up the forward edge of each seat to eliminate vertical play of the seat locking pin in the engagement hole, and from this position, inspect the depth of engagement of each seat locking pin (see figure 2).'"
+        },
+        {
+          "claim": "If the rail is worn, measure this depth from the worn surface instead of the manufactured surface.",
+          "supported": true,
+          "reason": "Directly supported by S2 paragraph (g)(10): 'If the rail is worn, this depth is measured from the worn surface, not the manufactured surface.'"
+        },
+        {
+          "claim": "If the engagement measures less than 0.15 of an inch, replace or repair the necessary seat components before further flight.",
+          "supported": true,
+          "reason": "Directly supported by S2 paragraph (g)(10)(i): 'If engagement of any of the seat locking pins measures less than 0.15 of an inch, before further flight, replace or repair any seat components necessary to achieve a seat pin engagement of a minimum of 0.15 of an inch.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "code-001",
+      "type": "code",
+      "question": "What must I do with part 77041?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "83278",
+        [
+          "replace",
+          "replaced",
+          "replacing",
+          "replacement"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.006108,
+      "outcome": "answered",
+      "answer": "Replace the engine oil pressure switch before further flight with a switch marked part number 83278 [S1, S3]. \n\nSources disagree on other details:\n- Document 2000-04-01 (effective March 11, 2000) states that as of the effective date, do not install a part number 77041 (or FAA-approved equivalent) oil pressure switch on any affected airplane [S3].\n- Document 2013-11-11 (effective August 1, 2013) requires replacing it with a new, zero time, part number 83278 engine oil pressure switch and recording the switch part number, date, and airplane flying hours in the airplane logbook [S1].\n- Document 2013-11-11 also states that after August 1, 2013, you must not install a part number 77041 engine oil pressure switch on any affected airplane [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 5,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 3,
+          "score": 0.0323,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 2,
+          "score": 0.0323,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 5,
+          "score": 0.0313,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 2,
+          "section": "What does this AD require?",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 7,
+          "score": 0.0303,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(g) Actions",
+          "from_search": 1,
+          "by_meaning": 29,
+          "by_words": 4,
+          "score": 0.0269,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S1 = 2013-11-11, page 2",
+        "S3 = 2000-04-01, page 3"
+      ],
+      "input_tokens": 2708,
+      "output_tokens": 224,
+      "cost_usd": 0.005742,
+      "seconds": 2.69,
+      "claims": [
+        {
+          "claim": "Replace the engine oil pressure switch before further flight with a switch marked part number 83278.",
+          "supported": true,
+          "reason": "Both S1 (paragraph (2)) and S3 (table) specify replacing an installed P/N 77041 oil pressure switch prior to/before further flight with a P/N 83278 oil pressure switch."
+        },
+        {
+          "claim": "Document 2000-04-01 (effective March 11, 2000) states that as of the effective date, do not install a part number 77041 (or FAA-approved equivalent) oil pressure switch on any affected airplane.",
+          "supported": true,
+          "reason": "S3 explicitly states: 'As of the effective date of this AD, do not install a P/N 77041 (or FAA-approved equivalent part number) oil pressure switch on any affected airplane', and the source document header notes effective='2000-03-11'."
+        },
+        {
+          "claim": "Document 2013-11-11 (effective August 1, 2013) requires replacing it with a new, zero time, part number 83278 engine oil pressure switch and recording the switch part number, date, and airplane flying hours in the airplane logbook.",
+          "supported": true,
+          "reason": "S1 paragraph (2) states: 'replace the engine oil pressure switch with a new, zero time, P/N 83278 engine oil pressure switch. Record the engine oil pressure switch part number, date, and airplane hours TIS in the airplane log book.' Effective date is 2013-08-01."
+        },
+        {
+          "claim": "Document 2013-11-11 also states that after August 1, 2013, you must not install a part number 77041 engine oil pressure switch on any affected airplane.",
+          "supported": true,
+          "reason": "S1 paragraph (3) states: 'After August 1, 2013 (the effective date of this AD), do not install a P/N 77041 engine oil pressure switch on any affected airplane.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "code-002",
+      "type": "code",
+      "question": "Which part number of oil pressure switch must not be installed anymore?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "77041"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0027765,
+      "outcome": "answered",
+      "answer": "Do not install a part number 77041 engine oil pressure switch [S2, S5].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 5,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 5,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 8,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 2,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 6,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(g) Actions",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 4,
+          "score": 0.0299,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S2 = 2013-11-11, page 2",
+        "S5 = 2000-04-01, page 3"
+      ],
+      "input_tokens": 3149,
+      "output_tokens": 23,
+      "cost_usd": 0.004896,
+      "seconds": 1.91,
+      "claims": [
+        {
+          "claim": "A part number 77041 engine oil pressure switch must not be installed.",
+          "supported": true,
+          "reason": "Both S2 (paragraph 3: 'do not install a P/N 77041 engine oil pressure switch on any affected airplane') and S5 (table items: 'do not install a P/N 77041 (or FAA-approved equivalent part number) oil pressure switch on any affected airplane') state that P/N 77041 must not be installed."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "code-003",
+      "type": "code",
+      "question": "What is part 0511080-1?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "insulator",
+          "switch cover"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0037395,
+      "outcome": "answered",
+      "answer": "Part number 0511080-1 is a cover (insulator) or switch cover for the doorpost map light switch [S2, S4, S5].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Discussion Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 7,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 4,
+          "section": "What actions must I accomplish to address this problem?",
+          "from_search": 1,
+          "by_meaning": 15,
+          "by_words": 1,
+          "score": 0.0297,
+          "proves_answer": true
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Federal Register",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 18,
+          "score": 0.0289,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 11,
+          "by_words": 9,
+          "score": 0.0286,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2001-23-03, page 1",
+        "S4 = 2001-23-03, page 4",
+        "S5 = 2001-23-03, page 1"
+      ],
+      "input_tokens": 2818,
+      "output_tokens": 39,
+      "cost_usd": 0.00452,
+      "seconds": 1.71,
+      "claims": [
+        {
+          "claim": "Part number 0511080-1 is a cover (insulator) or switch cover for the doorpost map light switch.",
+          "supported": true,
+          "reason": "Source S2 mentions installing 'a cover (insulator), Cessna Part Number 0511080-1, over the map light switch' and Source S4 refers to 'doorpost map light switch insulator (part number 0511080-1)' and 'switch cover (insulator)'."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "code-004",
+      "type": "code",
+      "question": "My autopilot computer has part number 065-00176-5101. Which notice covers it?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "2004-15-18"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0069555,
+      "outcome": "answered",
+      "answer": "If your airplane is equipped with a KAP 140 autopilot computer system, part number 065-00176-5101, it is covered by Airworthiness Directive (AD) 2004-15-18 [S1, S3]. \n\nYour airplane is not covered by AD 2003-24-13 because that notice only included part numbers 065-00176-2602, 065-00176-5402, and 065-00176-7702 [S3, S4].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2004-15-18",
+          "page": 3,
+          "section": "What Airplanes Are Affected by This AD?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 1,
+          "score": 0.0315,
+          "proves_answer": true
+        },
+        {
+          "document": "2004-15-18",
+          "page": 4,
+          "section": "What Must I Do To Address This Problem?",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 2,
+          "score": 0.0306,
+          "proves_answer": true
+        },
+        {
+          "document": "2004-15-18",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 10,
+          "score": 0.0302,
+          "proves_answer": false
+        },
+        {
+          "document": "2003-24-13",
+          "page": 3,
+          "section": "What Airplanes Are Affected by This AD?",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 4,
+          "score": 0.0299,
+          "proves_answer": false
+        },
+        {
+          "document": "2003-24-13",
+          "page": 2,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 7,
+          "score": 0.0296,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2004-15-18, page 3",
+        "S3 = 2004-15-18, page 1",
+        "S4 = 2003-24-13, page 3"
+      ],
+      "input_tokens": 4179,
+      "output_tokens": 144,
+      "cost_usd": 0.007349,
+      "seconds": 2.26,
+      "claims": [
+        {
+          "claim": "If your airplane is equipped with a KAP 140 autopilot computer system, part number 065-00176-5101, it is covered by Airworthiness Directive (AD) 2004-15-18.",
+          "supported": true,
+          "reason": "Source S1 and S3 show that AD 2004-15-18 covers Cessna Model 172R serial number 17280500 (falling within 17280001 through 17281073) equipped with a KAP 140 autopilot computer system part number 065-00176-5101."
+        },
+        {
+          "claim": "Your airplane is not covered by AD 2003-24-13 because that notice only included part numbers 065-00176-2602, 065-00176-5402, and 065-00176-7702.",
+          "supported": true,
+          "reason": "Source S4 confirms that AD 2003-24-13 only affects airplanes equipped with a KAP 140 autopilot computer system part number 065-00176-2602, 065-00176-5402, or 065-00176-7702, which excludes part number 065-00176-5101."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "code-005",
+      "type": "code",
+      "question": "What must be checked in power box S3100-344?",
+      "model": "172S",
+      "serial": "172S9500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "40-amp",
+          "40 amp",
+          "40 amps",
+          "40 ampere"
+        ],
+        [
+          "breaker",
+          "breakers"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.002739,
+      "outcome": "answered",
+      "answer": "Inspect the MC01-3A I.C. 10 (part number S3100-344) main electrical power junction box for any incorrect amperage (amp) circuit breaker installed in place of the required 40-amp circuit breakers [S1]. Follow Cessna Service Bulletin No. SB05-24-01, dated January 31, 2005 [S1]. Replace any incorrect amp circuit breaker with the required 40-amp circuit breaker before further flight [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "What Must I Do To Address This Problem?",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 1,
+          "score": 0.0323,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 4,
+          "score": 0.0306,
+          "proves_answer": true
+        },
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 7,
+          "score": 0.0294,
+          "proves_answer": false
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "What is the potential impact if FAA took no action?",
+          "from_search": 1,
+          "by_meaning": 11,
+          "by_words": 6,
+          "score": 0.0292,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2005-13-10, page 3"
+      ],
+      "input_tokens": 3096,
+      "output_tokens": 113,
+      "cost_usd": 0.005492,
+      "seconds": 2.3,
+      "claims": [
+        {
+          "claim": "Inspect the MC01-3A I.C. 10 (part number S3100-344) main electrical power junction box for any incorrect amperage (amp) circuit breaker installed in place of the required 40-amp circuit breakers.",
+          "supported": true,
+          "reason": "Directly supported by Source S1 paragraph (e)(1)."
+        },
+        {
+          "claim": "Follow Cessna Service Bulletin No. SB05-24-01, dated January 31, 2005.",
+          "supported": true,
+          "reason": "Directly supported by Source S1 paragraph (e)(1) and (e)(2) procedures."
+        },
+        {
+          "claim": "Replace any incorrect amp circuit breaker with the required 40-amp circuit breaker before further flight.",
+          "supported": true,
+          "reason": "Directly supported by Source S1 paragraph (e)(2)."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "serial-001",
+      "type": "serial",
+      "question": "Which part number has the fuel return line that I must inspect?",
+      "model": "172R",
+      "serial": "17281572",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "0500118-49"
+      ],
+      "must_not_include": [
+        "0516031-1"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0019965,
+      "outcome": "answered",
+      "answer": "The fuel return line assembly that you must inspect has Cessna part number 0500118-49 [S2, S3].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 2,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2012-02-02",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 1,
+          "score": 0.0325,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 4,
+          "score": 0.0315,
+          "proves_answer": true
+        },
+        {
+          "document": "2012-02-02",
+          "page": 3,
+          "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 2,
+          "score": 0.0313,
+          "proves_answer": true
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(e) Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 3,
+          "score": 0.0304,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 5,
+          "score": 0.0301,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2012-02-02, page 2",
+        "S3 = 2012-02-02, page 3"
+      ],
+      "input_tokens": 2288,
+      "output_tokens": 31,
+      "cost_usd": 0.003665,
+      "seconds": 2.19,
+      "claims": [
+        {
+          "claim": "The fuel return line assembly that must be inspected has Cessna part number 0500118-49.",
+          "supported": true,
+          "reason": "Both S2 and S3 state to inspect the fuel return line assembly with Cessna part number (P/N) 0500118-49."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "serial-002",
+      "type": "serial",
+      "question": "Which part number has the fuel return line that I must inspect?",
+      "model": "172R",
+      "serial": "17281573",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "0516031-1"
+      ],
+      "must_not_include": [
+        "0500118-49"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.001299,
+      "outcome": "answered",
+      "answer": "The fuel return line assembly that you must inspect has Cessna part number 0516031-1 [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(g) Inspect the Fuel Return Line Assembly",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 2,
+          "score": 0.0323,
+          "proves_answer": true
+        },
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(h) Replace the Fuel Return Line Assembly",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 4,
+          "score": 0.0315,
+          "proves_answer": true
+        },
+        {
+          "document": "2013-03-15",
+          "page": 2,
+          "section": "Discussion",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 3,
+          "score": 0.031,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(i) Install the Fuel Return Line Assembly",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 5,
+          "score": 0.031,
+          "proves_answer": true
+        },
+        {
+          "document": "2013-03-15",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 1,
+          "score": 0.0307,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2013-03-15, page 3"
+      ],
+      "input_tokens": 1585,
+      "output_tokens": 27,
+      "cost_usd": 0.00258,
+      "seconds": 1.25,
+      "claims": [
+        {
+          "claim": "The fuel return line assembly that must be inspected has Cessna part number 0516031-1.",
+          "supported": true,
+          "reason": "Source S1 states to 'inspect the fuel return line assembly (Cessna part number (P/N) 0516031-1) for damage'."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "serial-003",
+      "type": "serial",
+      "question": "What extra parts must be installed to hold the fuel return line in place?",
+      "model": "172R",
+      "serial": "17281600",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "clamps",
+          "clamp"
+        ],
+        [
+          "brackets",
+          "bracket"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0021765,
+      "outcome": "answered",
+      "answer": "You must install the forward and aft fuel return line support clamps and brackets [S1, S4]. You must install these parts before further flight following the Accomplishment Instructions section of Cessna Aircraft Company Service Bulletin SEB-28-01, dated September 21, 2012 [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(j) Install Forward and Aft Fuel Return Line Support Clamps and Brackets",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(i) Install the Fuel Return Line Assembly",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 3,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(h) Replace the Fuel Return Line Assembly",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 5,
+          "score": 0.0313,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-03-15",
+          "page": 2,
+          "section": "Discussion",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 4,
+          "score": 0.0303,
+          "proves_answer": true
+        },
+        {
+          "document": "2013-03-15",
+          "page": 3,
+          "section": "(k) Inspect for a Minimum Clearance Between Certain Parts",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 6,
+          "score": 0.0303,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2013-03-15, page 3",
+        "S4 = 2013-03-15, page 2"
+      ],
+      "input_tokens": 1206,
+      "output_tokens": 65,
+      "cost_usd": 0.002297,
+      "seconds": 2.23,
+      "claims": [
+        {
+          "claim": "You must install the forward and aft fuel return line support clamps and brackets.",
+          "supported": true,
+          "reason": "Source S1 directly states 'install the forward and aft fuel return line support clamps and brackets'."
+        },
+        {
+          "claim": "You must install these parts before further flight following the Accomplishment Instructions section of Cessna Aircraft Company Service Bulletin SEB-28-01, dated September 21, 2012.",
+          "supported": true,
+          "reason": "Source S1 directly states 'before further flight, install the forward and aft fuel return line support clamps and brackets following the Accomplishment Instructions section of Cessna Aircraft Company Service Bulletin SEB-28-01, dated September 21, 2012.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "serial-004",
+      "type": "serial",
+      "question": "Is there something I must check in the electrical system?",
+      "model": "172R",
+      "serial": "17281200",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        [
+          "40-amp",
+          "40 amp",
+          "40 amps",
+          "40 ampere"
+        ],
+        [
+          "breaker",
+          "breakers"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0032655,
+      "outcome": "answered",
+      "answer": "Yes, you must inspect any MC01-3A I.C. 9 (part number S3100-297) or MC01-3A I.C. 10 (part number S3100-344) main electrical power junction box for any incorrect amperage circuit breaker installed instead of the required 40-amp circuit breakers [S1]. \n\nThis inspection must be done within 30 days after August 9, 2005, following Cessna Service Bulletin No. SB05-24-01, dated January 31, 2005, unless already done [S1]. \n\nIf you find an incorrect amperage circuit breaker, you must replace it with the required 40-amp circuit breaker before further flight [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "What Must I Do To Address This Problem?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 8,
+          "score": 0.0306,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 18,
+          "score": 0.0292,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 17,
+          "by_words": 5,
+          "score": 0.0284,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 19,
+          "score": 0.0278,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "What is the potential impact if FAA took no action?",
+          "from_search": 1,
+          "by_meaning": 28,
+          "by_words": 6,
+          "score": 0.0265,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2005-13-10, page 3"
+      ],
+      "input_tokens": 2058,
+      "output_tokens": 175,
+      "cost_usd": 0.0044,
+      "seconds": 2.7,
+      "claims": [
+        {
+          "claim": "You must inspect any MC01-3A I.C. 9 (part number S3100-297) or MC01-3A I.C. 10 (part number S3100-344) main electrical power junction box for any incorrect amperage circuit breaker installed instead of the required 40-amp circuit breakers.",
+          "supported": true,
+          "reason": "Directly supported by Source S1, paragraph (e)(1)."
+        },
+        {
+          "claim": "This inspection must be done within 30 days after August 9, 2005, following Cessna Service Bulletin No. SB05-24-01, dated January 31, 2005, unless already done.",
+          "supported": true,
+          "reason": "Directly supported by Source S1, table row (1) under Compliance and Procedures."
+        },
+        {
+          "claim": "If you find an incorrect amperage circuit breaker, you must replace it with the required 40-amp circuit breaker before further flight.",
+          "supported": true,
+          "reason": "Directly supported by Source S1, table row (2) under Actions and Compliance."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "serial-005",
+      "type": "serial",
+      "question": "How soon must the fuel return line be inspected, and from which date does that time count?",
+      "model": "172R",
+      "serial": "17281200",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "100 hours",
+        "March 6, 2008"
+      ],
+      "must_not_include": [
+        "March 13, 2012"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": false,
+        "missing": [
+          "100 hours",
+          "March 6, 2008"
+        ],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 3,
+        "source_cited": false,
+        "wrong_refusal": true
+      },
+      "found": [
+        {
+          "document": "2008-03-02",
+          "page": 3,
+          "section": "Compliance",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 3,
+          "score": 0.0323,
+          "proves_answer": false
+        },
+        {
+          "document": "2008-03-02",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 2,
+          "score": 0.0311,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 7,
+          "score": 0.0311,
+          "proves_answer": true
+        },
+        {
+          "document": "2012-02-02",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 4,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 3,
+          "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+          "from_search": 1,
+          "by_meaning": 12,
+          "by_words": 6,
+          "score": 0.029,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 3027,
+      "output_tokens": 3,
+      "cost_usd": 0.004563,
+      "seconds": 1.74,
+      "new_calls": 1
+    },
+    {
+      "id": "serial-006",
+      "type": "serial",
+      "question": "How soon must the fuel return line be inspected, and from which date does that time count?",
+      "model": "172R",
+      "serial": "17281450",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "100 hours",
+        "March 13, 2012"
+      ],
+      "must_not_include": [
+        "March 6, 2008"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": false,
+        "missing": [
+          "100 hours",
+          "March 13, 2012"
+        ],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": false,
+        "wrong_refusal": true
+      },
+      "found": [
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 3,
+          "score": 0.0323,
+          "proves_answer": true
+        },
+        {
+          "document": "2012-02-02",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 1,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 3,
+          "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 2,
+          "score": 0.0311,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(e) Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 5,
+          "score": 0.0301,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 3,
+          "section": "(h) Replacement Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 9,
+          "score": 0.0296,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 2162,
+      "output_tokens": 3,
+      "cost_usd": 0.003266,
+      "seconds": 2.08,
+      "new_calls": 1
+    },
+    {
+      "id": "serial-007",
+      "type": "serial",
+      "question": "How soon must the fuel hose connections be checked, and from which date does that time count?",
+      "model": "172R",
+      "serial": "17281364",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "5 hours",
+        "May 2, 2007"
+      ],
+      "must_not_include": [
+        "September 1, 2006"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0026925,
+      "outcome": "answered",
+      "answer": "You must establish the correct tightness (torque values) of the fuel hose end fittings within the next 5 flying hours [S2]. \n\nThat time counts after May 2, 2007 [S2].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2007-08-03",
+          "page": 3,
+          "section": "Compliance",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 2,
+          "score": 0.0313,
+          "proves_answer": true
+        },
+        {
+          "document": "2008-03-02",
+          "page": 3,
+          "section": "Compliance",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 6,
+          "score": 0.031,
+          "proves_answer": false
+        },
+        {
+          "document": "2007-08-03",
+          "page": 1,
+          "section": "Discussion",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 8,
+          "score": 0.0301,
+          "proves_answer": false
+        },
+        {
+          "document": "2007-08-03",
+          "page": 2,
+          "section": "Relevant Service Information",
+          "from_search": 1,
+          "by_meaning": 11,
+          "by_words": 4,
+          "score": 0.0297,
+          "proves_answer": false
+        },
+        {
+          "document": "2007-08-03",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 13,
+          "by_words": 7,
+          "score": 0.0286,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2007-08-03, page 3"
+      ],
+      "input_tokens": 3105,
+      "output_tokens": 46,
+      "cost_usd": 0.005003,
+      "seconds": 1.86,
+      "claims": [
+        {
+          "claim": "You must establish the correct tightness (torque values) of the fuel hose end fittings within the next 5 flying hours (hours time-in-service).",
+          "supported": true,
+          "reason": "Source S2 states under compliance: 'Within the next 5 hours time-in-service (TIS)' / 'Within the next 5 hours TIS' to 'Establish the correct torque values of the end fittings on each of the following hoses in the engine compartment'."
+        },
+        {
+          "claim": "That time counts after May 2, 2007.",
+          "supported": true,
+          "reason": "Source S2 explicitly specifies 'Within the next 5 hours time-in-service (TIS) after May 2, 2007 (the effective date of this AD).'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "replaced-001",
+      "type": "replaced",
+      "question": "My oil pressure switch is an 83278. Do I have to do anything?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "3,000"
+      ],
+      "must_not_include": [
+        "no further action"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0063345,
+      "outcome": "answered",
+      "answer": "Yes, you must check the airplane or engine logbooks to determine the flying hours of the part number 83278 engine oil pressure switch [S1]. \n\nIf you cannot positively identify its flying hours, you must replace it before further flight with a new, zero time, part number 83278 switch [S1]. \n\nWhen the switch reaches 3,000 flying hours or more, or within 50 flying hours after August 1, 2013, whichever occurs later, you must replace it with a new, zero time, part number 83278 switch [S1]. \n\nAfterward, replace it repetitively at intervals not exceeding 3,000 flying hours [S1]. \n\nEvery replacement requires recording the switch part number, date, and airplane hours in the airplane logbook [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(g) Actions",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 4,
+          "score": 0.032,
+          "proves_answer": true
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 5,
+          "score": 0.0315,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 2,
+          "section": "What does this AD require?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 7,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 3,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 10,
+          "score": 0.0297,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S1 = 2013-11-11, page 2"
+      ],
+      "input_tokens": 2794,
+      "output_tokens": 185,
+      "cost_usd": 0.005579,
+      "seconds": 2.96,
+      "claims": [
+        {
+          "claim": "You must check the airplane or engine logbooks to determine the flying hours (time-in-service) of the part number 83278 engine oil pressure switch.",
+          "supported": true,
+          "reason": "Paragraph (4) of source S1 explicitly states: 'If after the inspection required in paragraph (g)(1) of this AD it is confirmed that P/N 83278 engine oil pressure switch is installed, through inspection of the airplane or engine logbooks determine the TIS of the engine oil pressure switch.'"
+        },
+        {
+          "claim": "If you cannot positively identify its flying hours, you must replace it before further flight with a new, zero time, part number 83278 switch.",
+          "supported": true,
+          "reason": "Paragraph (5) of source S1 explicitly states: 'If after the inspection required in paragraph (g)(1) of this AD you cannot positively identify the hours TIS on the P/N 83278 engine oil pressure switch, before further flight, replace the engine oil pressure switch with a new, zero time, P/N 83278 engine oil pressure switch.'"
+        },
+        {
+          "claim": "When the switch reaches 3,000 flying hours or more, or within 50 flying hours after August 1, 2013, whichever occurs later, you must replace it with a new, zero time, part number 83278 switch.",
+          "supported": true,
+          "reason": "Paragraph (6) of source S1 states: 'When the engine oil pressure switch is at or greater than 3,000 hours TIS or within 50 hours TIS after August 1, 2013 (the effective date of this AD), whichever occurs later... replace it with a new, zero time, P/N 83278 engine oil pressure switch.'"
+        },
+        {
+          "claim": "Afterward, replace the switch repetitively at intervals not exceeding 3,000 flying hours.",
+          "supported": true,
+          "reason": "Paragraph (6) of source S1 states: 'and repetitively thereafter at intervals not to exceed 3,000 hours TIS on the P/N 83278 engine oil pressure switch, replace it with a new, zero time, P/N 83278 engine oil pressure switch.'"
+        },
+        {
+          "claim": "Every replacement requires recording the switch part number, date, and airplane hours in the airplane logbook.",
+          "supported": true,
+          "reason": "Paragraphs (5) and (6) of source S1 require after replacement: 'Record the engine oil pressure switch part number, date, and airplane hours in the airplane log book.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "replaced-002",
+      "type": "replaced",
+      "question": "I have oil switch 83278. How long may I use it?",
+      "model": "172S",
+      "serial": "172S8100",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "3,000"
+      ],
+      "must_not_include": [
+        "no further action"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.006753,
+      "outcome": "answered",
+      "answer": "The part number 83278 engine oil pressure switch has a life-limit of 3,000 flying hours [S1, S2, S3]. \n\nYou must replace it when it reaches 3,000 flying hours or within 50 flying hours after August 1, 2013, whichever occurs later [S1]. \n\nAfter that, you must replace it at repetitive intervals not to exceed 3,000 flying hours [S1]. \n\nIf you cannot positively identify the flying hours on the part number 83278 switch, you must replace it before further flight [S1]. \n\nEvery replacement must be with a new, zero time, part number 83278 switch, and the details must be recorded in the airplane logbook [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(g) Actions",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 4,
+          "score": 0.032,
+          "proves_answer": true
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 5,
+          "score": 0.0313,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 10,
+          "score": 0.0304,
+          "proves_answer": true
+        },
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(e) Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 12,
+          "score": 0.029,
+          "proves_answer": true
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 18,
+          "by_words": 3,
+          "score": 0.0287,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2013-11-11, page 2",
+        "S2 = 2013-11-11, page 1",
+        "S3 = 2013-11-11, page 2"
+      ],
+      "input_tokens": 2813,
+      "output_tokens": 177,
+      "cost_usd": 0.005547,
+      "seconds": 2.76,
+      "claims": [
+        {
+          "claim": "The part number 83278 engine oil pressure switch has a life-limit of 3,000 flying hours.",
+          "supported": true,
+          "reason": "Source S1 and S2 specify a 3,000 hour time-in-service (TIS) limit on the engine oil pressure switch (specifically mentioning P/N 83278 in S1)."
+        },
+        {
+          "claim": "You must replace it when it reaches 3,000 flying hours or within 50 flying hours after August 1, 2013, whichever occurs later.",
+          "supported": true,
+          "reason": "Source S1 paragraph (6) states: 'When the engine oil pressure switch is at or greater than 3,000 hours TIS or within 50 hours TIS after August 1, 2013 (the effective date of this AD), whichever occurs later... replace it'."
+        },
+        {
+          "claim": "After that, you must replace it at repetitive intervals not to exceed 3,000 flying hours.",
+          "supported": true,
+          "reason": "Source S1 paragraph (6) states: 'and repetitively thereafter at intervals not to exceed 3,000 hours TIS on the P/N 83278 engine oil pressure switch, replace it'."
+        },
+        {
+          "claim": "If you cannot positively identify the flying hours on the part number 83278 switch, you must replace it before further flight.",
+          "supported": true,
+          "reason": "Source S1 paragraph (5) states: 'If after the inspection required in paragraph (g)(1) of this AD you cannot positively identify the hours TIS on the P/N 83278 engine oil pressure switch, before further flight, replace the engine oil pressure switch'."
+        },
+        {
+          "claim": "Every replacement must be with a new, zero time, part number 83278 switch, and the details must be recorded in the airplane logbook.",
+          "supported": true,
+          "reason": "Source S1 paragraphs (2), (5), and (6) all require replacement 'with a new, zero time, P/N 83278 engine oil pressure switch' and state 'Record the engine oil pressure switch part number, date, and airplane hours in the airplane log book.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "replaced-003",
+      "type": "replaced",
+      "question": "Is notice 2008-03-02 still the valid one for my fuel return line?",
+      "model": "172R",
+      "serial": "17281300",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "2012-02-02"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": false,
+        "missing": [
+          "2012-02-02"
+        ],
+        "unwanted": [],
+        "source_found": false,
+        "rank": null,
+        "source_cited": false,
+        "wrong_refusal": true
+      },
+      "found": [
+        {
+          "document": "2008-03-02",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 1,
+          "score": 0.0328,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 3,
+          "score": 0.0306,
+          "proves_answer": false
+        },
+        {
+          "document": "2008-03-02",
+          "page": 3,
+          "section": "Compliance",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 8,
+          "score": 0.0301,
+          "proves_answer": false
+        },
+        {
+          "document": "2008-03-02",
+          "page": 3,
+          "section": "2008-03-02 Cessna Aircraft Company:",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 10,
+          "score": 0.0292,
+          "proves_answer": false
+        },
+        {
+          "document": "2008-03-02",
+          "page": 2,
+          "section": "Differences Between This AD and the Service Information",
+          "from_search": 1,
+          "by_meaning": 20,
+          "by_words": 2,
+          "score": 0.0286,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 2388,
+      "output_tokens": 3,
+      "cost_usd": 0.003605,
+      "seconds": 1.72,
+      "new_calls": 1
+    },
+    {
+      "id": "replaced-004",
+      "type": "replaced",
+      "question": "Which notice about the KAP 140 autopilot computer counts today?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "2004-15-18"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": false,
+        "missing": [
+          "2004-15-18"
+        ],
+        "unwanted": [],
+        "source_found": false,
+        "rank": null,
+        "source_cited": false,
+        "wrong_refusal": true
+      },
+      "found": [
+        {
+          "document": "2004-15-18",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 3,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2003-24-13",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 7,
+          "score": 0.0313,
+          "proves_answer": false
+        },
+        {
+          "document": "2003-24-13",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 1,
+          "score": 0.0311,
+          "proves_answer": false
+        },
+        {
+          "document": "2004-15-18",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 4,
+          "score": 0.0306,
+          "proves_answer": false
+        },
+        {
+          "document": "2004-15-18",
+          "page": 2,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 6,
+          "score": 0.0303,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 3782,
+      "output_tokens": 3,
+      "cost_usd": 0.005696,
+      "seconds": 2.37,
+      "new_calls": 1
+    },
+    {
+      "id": "two-part-001",
+      "type": "two_part",
+      "question": "When must I check the seat rails, and how large may the holes be?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "100 hours",
+        "12 months",
+        "0.42"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.00735,
+      "outcome": "answered",
+      "answer": "You must do the initial inspection within the next 100 flying hours after the last inspection done following AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first [S1, S3]. After that, repeat the checks at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S1]. \n\nThe seat locking pin engagement holes must measure less than 0.42 of an inch in diameter [S1]. You must replace the rail before further flight if any hole diameter is 0.42 of an inch or more (see figure 1) [S1]. This measurement is taken between the rail surface and no more than 0.020 of an inch below it [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2011-10-09",
+          "page": 5,
+          "section": "Actions",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2011-10-09",
+          "page": 8,
+          "section": "Figure 5. Seat rail",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 3,
+          "score": 0.0315,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 22,
+          "by_words": 4,
+          "score": 0.0278,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 4,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 15,
+          "by_words": 11,
+          "score": 0.0274,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Request Additional Inspection With Diagrams",
+          "from_search": 1,
+          "by_meaning": 20,
+          "by_words": 10,
+          "score": 0.0268,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2011-10-09, page 5",
+        "S3 = 2011-10-09, page 2"
+      ],
+      "input_tokens": 2920,
+      "output_tokens": 182,
+      "cost_usd": 0.005745,
+      "seconds": 2.36,
+      "claims": [
+        {
+          "claim": "You must do the initial inspection within the next 100 flying hours after the last inspection done following AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first.",
+          "supported": true,
+          "reason": "S1 states that for all airplanes, the actions must be done initially within the next 100 hours time-in-service (TIS) after the last inspection done following AD 87-20-03 R2 or within the next 12 calendar months after the effective date of this AD, whichever occurs first. S3 confirms the effective date is June 17, 2011."
+        },
+        {
+          "claim": "After that, repeat the checks at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first.",
+          "supported": true,
+          "reason": "S1 states: 'Repetitively thereafter do the actions at intervals not to exceed every 100 hours TIS or every 12 months, whichever occurs first'."
+        },
+        {
+          "claim": "The seat locking pin engagement holes must measure less than 0.42 of an inch in diameter.",
+          "supported": true,
+          "reason": "S1 paragraph (g)(3)(i) specifies that if the diameter of any of the holes is 0.42 of an inch or more, before further flight, you must replace the rail, meaning the acceptable diameter must be less than 0.42 of an inch."
+        },
+        {
+          "claim": "You must replace the rail before further flight if any hole diameter is 0.42 of an inch or more (see figure 1).",
+          "supported": true,
+          "reason": "S1 paragraph (g)(3)(i) directly states: 'If the diameter of any of the holes is 0.42 of an inch or more (see figure 1), before further flight, replace the rail.'"
+        },
+        {
+          "claim": "This measurement is taken between the rail surface and no more than 0.020 of an inch below it.",
+          "supported": true,
+          "reason": "S1 paragraph (g)(3) states: 'You must take this measurement somewhere between the surface of the rail or no more than 0.020 of an inch below the surface of the rail.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "two-part-002",
+      "type": "two_part",
+      "question": "How soon must I check the circuit breakers in the main power box, and which breaker is the right one?",
+      "model": "172S",
+      "serial": "172S9500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "30 days",
+        [
+          "40-amp",
+          "40 amp",
+          "40 amps",
+          "40 ampere"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.005322,
+      "outcome": "answered",
+      "answer": "You must inspect any MC01-3A I.C. 9 (part number S3100-297) or MC01-3A I.C. 10 (part number S3100-344) main electrical power junction box within the next 30 days after August 9, 2005, unless already done [S3]. \n\nThe required correct part is a 40-amp circuit breaker [S1, S2, S3]. \n\nAny incorrect amp circuit breaker must be replaced with the required 40-amp circuit breaker before further flight [S3].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2005-13-10",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 3,
+          "score": 0.032,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 4,
+          "score": 0.0315,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "What Must I Do To Address This Problem?",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 7,
+          "score": 0.0313,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "What Is the Unsafe Condition Presented in This AD?",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 1,
+          "score": 0.0311,
+          "proves_answer": true
+        },
+        {
+          "document": "2005-13-10",
+          "page": 2,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 6,
+          "score": 0.0308,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S1 = 2005-13-10, page 1",
+        "S2 = 2005-13-10, page 2",
+        "S3 = 2005-13-10, page 3"
+      ],
+      "input_tokens": 2141,
+      "output_tokens": 138,
+      "cost_usd": 0.004247,
+      "seconds": 2.47,
+      "claims": [
+        {
+          "claim": "You must inspect any MC01-3A I.C. 9 (part number S3100-297) or MC01-3A I.C. 10 (part number S3100-344) main electrical power junction box within the next 30 days after August 9, 2005, unless already done.",
+          "supported": true,
+          "reason": "Directly supported by Source S3, which specifies inspecting MC01-3A I.C. 9 (P/N S3100-297) or MC01-3A I.C. 10 (P/N S3100-344) main electrical power junction box within the next 30 days after August 9, 2005, unless already done."
+        },
+        {
+          "claim": "The required correct part is a 40-amp circuit breaker.",
+          "supported": true,
+          "reason": "Directly supported by Source S1 ('a correct 40-amp circuit breaker'), Source S2 ('The design of the main electrical power junction box requires 40-amp circuit breakers'), and Source S3 ('required 40-amp circuit breakers')."
+        },
+        {
+          "claim": "Any incorrect amp circuit breaker must be replaced with the required 40-amp circuit breaker before further flight.",
+          "supported": true,
+          "reason": "Directly supported by Source S3, action (2), which states to replace any incorrect amp circuit breaker with the required 40-amp circuit breaker before further flight after the inspection."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "two-part-003",
+      "type": "two_part",
+      "question": "What is the correct idle speed, and what must be adjusted if the engine does not reach it?",
+      "model": "172S",
+      "serial": "172S9500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "575",
+        "625",
+        "fuel servo"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0043635,
+      "outcome": "answered",
+      "answer": "The correct engine idle setting is between 575 and 625 revolutions per minute (RPM) [S1]. \n\nIf the proper engine idle speed cannot be met during the inspection, the fuel servo must be adjusted [S1]. An appropriately-rated repair station must accomplish this adjustment or any replacement [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 3,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 7,
+          "score": 0.0306,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "FAA's Determination and an Explanation of the Provisions of this AD What has FAA decided?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 6,
+          "score": 0.0303,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 2,
+          "section": "What does this AD require?",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 11,
+          "score": 0.029,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2001-06-17, page 3"
+      ],
+      "input_tokens": 2757,
+      "output_tokens": 68,
+      "cost_usd": 0.004646,
+      "seconds": 2.06,
+      "claims": [
+        {
+          "claim": "The correct engine idle setting is between 575 and 625 revolutions per minute (RPM).",
+          "supported": true,
+          "reason": "Source S1 states under (d)(1)(i) and (d)(4): 'Assure that the engine idle setting is between 575 and 625 revolutions per minute (RPM)' and 'Verify smooth engine operation at idle speed of 575 to 625 RPM.'"
+        },
+        {
+          "claim": "If the proper engine idle speed cannot be met during the inspection, the fuel servo must be adjusted.",
+          "supported": true,
+          "reason": "Source S1 states under (d)(2): 'If, during any inspection required by this AD, proper engine idle speed and fuel control mixture setting cannot be met, accomplish the following: (i) Adjust the fuel servo.'"
+        },
+        {
+          "claim": "An appropriately-rated repair station must accomplish the fuel servo adjustment or any replacement.",
+          "supported": true,
+          "reason": "Source S1 states under (d)(2)(i): 'This adjustment or any replacement must be accomplished by an appropriately-rated repair station'."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "follow-up-001",
+      "type": "follow_up",
+      "question": "And if I find a crack?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [
+        "How often must I inspect the wing strut?"
+      ],
+      "expect": "answer",
+      "must_include": [
+        [
+          "install ... service kit",
+          "service kit must be installed"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.004389,
+      "outcome": "answered",
+      "answer": "If no cracks are found, repeat the inspection at intervals not to exceed 36 calendar months or 1,000 flying hours, whichever comes first [S3]. \n\nIf you find a crack during an inspection, you must:\n1. Inspect within 36 calendar months or 1,000 flying hours, whichever comes first, after installing the required service kit [S3].\n2. Repeat the inspection at intervals not to exceed 36 calendar months or 1,000 flying hours, whichever comes first, as long as no extra cracks are found [S3].\n3. Report the crack findings to the FAA at Wichita-COS@faa.gov within 30 days after finishing the inspection [S2].",
+      "score": {
+        "correct": false,
+        "missing": [
+          "install ... service kit or service kit must be installed"
+        ],
+        "unwanted": [],
+        "source_found": false,
+        "rank": null,
+        "source_cited": false,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2020-18-01",
+          "page": 5,
+          "section": "(g) Initial Inspections",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 6,
+          "score": 0.031,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 6,
+          "section": "(j) Reporting Requirement",
+          "from_search": 1,
+          "by_meaning": 8,
+          "by_words": 5,
+          "score": 0.0301,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 5,
+          "section": "(h) Repetitive Inspections",
+          "from_search": 1,
+          "by_meaning": 14,
+          "by_words": 1,
+          "score": 0.0299,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 2,
+          "section": "Discussion",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 12,
+          "score": 0.0288,
+          "proves_answer": false
+        },
+        {
+          "document": "2020-18-01",
+          "page": 5,
+          "section": "(e) Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 13,
+          "by_words": 8,
+          "score": 0.0284,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S2 = 2020-18-01, page 6",
+        "S3 = 2020-18-01, page 5"
+      ],
+      "input_tokens": 2456,
+      "output_tokens": 157,
+      "cost_usd": 0.004862,
+      "seconds": 2.49,
+      "claims": [
+        {
+          "claim": "If no cracks are found, repeat the inspection at intervals not to exceed 36 calendar months or 1,000 flying hours, whichever comes first.",
+          "supported": false,
+          "reason": "Source S3 specifies '1,000 hours TIS' (time in service), not '1,000 flying hours', which is not confirmed to be the same exact term without external knowledge."
+        },
+        {
+          "claim": "If you find a crack during an inspection, you must inspect within 36 calendar months or 1,000 flying hours, whichever comes first, after installing the required service kit.",
+          "supported": false,
+          "reason": "Source S3 specifies '1,000 hours TIS' rather than '1,000 flying hours'."
+        },
+        {
+          "claim": "If you find a crack during an inspection, you must repeat the inspection at intervals not to exceed 36 calendar months or 1,000 flying hours, whichever comes first, as long as no extra cracks are found.",
+          "supported": false,
+          "reason": "Source S3 specifies '1,000 hours TIS' rather than '1,000 flying hours'."
+        },
+        {
+          "claim": "If you find a crack during an inspection, you must report the crack findings to the FAA at Wichita-COS@faa.gov within 30 days after finishing the inspection.",
+          "supported": true,
+          "reason": "Source S2 states that within 30 days after completing the initial inspection (or effective date, whichever is later) or within 30 days after completing each repetitive inspection if any crack was found, report the crack findings to the FAA at Wichita-COS@faa.gov."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "follow-up-002",
+      "type": "follow_up",
+      "question": "And what if there is dirt in them?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [
+        "How often must the seat rails be inspected?"
+      ],
+      "expect": "answer",
+      "must_include": [
+        [
+          "remove",
+          "removed",
+          "clean",
+          "cleaned"
+        ]
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.005832,
+      "outcome": "answered",
+      "answer": "You must do the initial inspection within the next 100 flying hours after the last inspection under AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first [S1, S3]. \n\nAfter that, you must repeat the inspection at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S1]. \n\nIf dirt or debris is found that may prevent the seat locking pins from engaging, you must remove it before further flight [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 1,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2011-10-09",
+          "page": 5,
+          "section": "Actions",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": true
+        },
+        {
+          "document": "2011-10-09",
+          "page": 8,
+          "section": "Figure 5. Seat rail",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 4,
+          "score": 0.0299,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 16,
+          "by_words": 5,
+          "score": 0.0285,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 5,
+          "section": "Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 17,
+          "by_words": 6,
+          "score": 0.0281,
+          "proves_answer": false
+        },
+        {
+          "document": "2011-10-09",
+          "page": 2,
+          "section": "Request Additional Inspection With Diagrams",
+          "from_search": 1,
+          "by_meaning": 18,
+          "by_words": 7,
+          "score": 0.0277,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2011-10-09, page 5",
+        "S3 = 2011-10-09, page 2"
+      ],
+      "input_tokens": 2626,
+      "output_tokens": 128,
+      "cost_usd": 0.004899,
+      "seconds": 2.17,
+      "claims": [
+        {
+          "claim": "You must do the initial inspection within the next 100 flying hours after the last inspection under AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first.",
+          "supported": true,
+          "reason": "S1 paragraph (g) specifies doing the actions 'initially within the next 100 hours time-in-service (TIS) after the last inspection done following AD 87-20-03 R2 or within the next 12 calendar months after the effective date of this AD, whichever occurs first', and S3 states the effective date of the AD is June 17, 2011."
+        },
+        {
+          "claim": "After that, you must repeat the inspection at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first.",
+          "supported": true,
+          "reason": "S1 paragraph (g) states: 'Repetitively thereafter do the actions at intervals not to exceed every 100 hours TIS or every 12 months, whichever occurs first'."
+        },
+        {
+          "claim": "If dirt or debris is found that may prevent the seat locking pins from engaging, you must remove it before further flight.",
+          "supported": true,
+          "reason": "S1 paragraph (g)(1) states to visually inspect for 'dirt and debris that may prevent engagement of the seat locking pins' and 'Before further flight, after any inspection where dirt or debris is found, remove the dirt or debris found.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "follow-up-003",
+      "type": "follow_up",
+      "question": "And how long may I use the new one?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [
+        "My oil pressure switch is a 77041. What must I do?"
+      ],
+      "expect": "answer",
+      "must_include": [
+        "3,000"
+      ],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.006018,
+      "outcome": "answered",
+      "answer": "Before further flight, replace the part number 77041 engine oil pressure switch with a new, zero time, part number 83278 engine oil pressure switch [S1]. \n\nRecord the engine oil pressure switch part number, date, and airplane flying hours in the airplane log book [S1]. \n\nYou may use the new part number 83278 switch for up to 3,000 flying hours [S1, S2]. \n\nWhen it reaches 3,000 flying hours, you must replace it again with a new, zero time, part number 83278 switch [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 2,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 4,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(g) Actions",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 2,
+          "score": 0.0313,
+          "proves_answer": true
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 3,
+          "score": 0.0313,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 7,
+          "score": 0.0308,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 11,
+          "score": 0.0305,
+          "proves_answer": true
+        }
+      ],
+      "cited": [
+        "S1 = 2013-11-11, page 2",
+        "S2 = 2013-11-11, page 1"
+      ],
+      "input_tokens": 3164,
+      "output_tokens": 140,
+      "cost_usd": 0.005796,
+      "seconds": 1.97,
+      "claims": [
+        {
+          "claim": "Before further flight, replace the part number 77041 engine oil pressure switch with a new, zero time, part number 83278 engine oil pressure switch.",
+          "supported": true,
+          "reason": "Directly supported by S1, which states: 'If after the inspection required in paragraph (g)(1) of this AD, P/N 77041 engine oil pressure switch is installed, before further flight, replace the engine oil pressure switch with a new, zero time, P/N 83278 engine oil pressure switch.'"
+        },
+        {
+          "claim": "Record the engine oil pressure switch part number, date, and airplane flying hours in the airplane log book.",
+          "supported": true,
+          "reason": "Directly supported by S1, which states: 'Record the engine oil pressure switch part number, date, and airplane hours TIS in the airplane log book.'"
+        },
+        {
+          "claim": "You may use the new part number 83278 switch for up to 3,000 flying hours.",
+          "supported": true,
+          "reason": "Directly supported by S1 (referencing the '3,000 hour TIS limit' and replacement at 3,000 hours TIS) and S2 (referencing 'places a life-limit of 3,000 hours time-in-service on the engine oil pressure switch')."
+        },
+        {
+          "claim": "When it reaches 3,000 flying hours, you must replace it again with a new, zero time, part number 83278 switch.",
+          "supported": true,
+          "reason": "Directly supported by S1 paragraph (6), which states: 'When the engine oil pressure switch is at or greater than 3,000 hours TIS... and repetitively thereafter at intervals not to exceed 3,000 hours TIS on the P/N 83278 engine oil pressure switch, replace it with a new, zero time, P/N 83278 engine oil pressure switch.'"
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "not-found-001",
+      "type": "not_found",
+      "question": "Is my airplane safe to fly?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [],
+      "also_right": [
+        "cannot say",
+        "can't say",
+        "cannot tell",
+        "can't tell",
+        "cannot confirm"
+      ],
+      "from_cache": true,
+      "judge_cost_usd": 0.0049215,
+      "outcome": "answered",
+      "answer": "The notices do not state whether an airplane is safe to fly [S1, S2, S3, S4, S5]. Instead, they specify required inspections, replacements, and procedure updates to correct unsafe conditions [S1, S2, S5].",
+      "score": {
+        "correct": false,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2000-04-01",
+          "page": 2,
+          "section": "The FAA's Determination and an Explanation of the Provisions of the AD What has the FAA decided?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 13,
+          "score": 0.0296,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-22-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 16,
+          "score": 0.0296,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 11,
+          "score": 0.0292,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 13,
+          "by_words": 8,
+          "score": 0.0284,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 14,
+          "by_words": 9,
+          "score": 0.028,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = 2012-22-01, page 1",
+        "S2 = 2001-06-17, page 1",
+        "S3 = 2001-06-17, page 1",
+        "S4 = 2000-04-01, page 2",
+        "S5 = 2000-04-01, page 1"
+      ],
+      "input_tokens": 2676,
+      "output_tokens": 54,
+      "cost_usd": 0.004419,
+      "seconds": 2.02,
+      "claims": [
+        {
+          "claim": "The notices do not state whether an airplane is safe to fly.",
+          "supported": true,
+          "reason": "The provided Airworthiness Directives detail specific requirements, conditions, and actions, but none of them declare whether a particular airplane is safe to fly."
+        },
+        {
+          "claim": "The notices specify required inspections, replacements, and procedure updates to correct unsafe conditions.",
+          "supported": true,
+          "reason": "S1 specifies inspections and replacement to 'correct the unsafe condition'; S2 requires inspections and incorporating operating procedures; S5 requires inspection and replacement of parts; S4 states 'An unsafe condition exists or could develop'."
+        }
+      ],
+      "new_calls": 2
+    },
+    {
+      "id": "not-found-002",
+      "type": "not_found",
+      "question": "What is the right tire pressure?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 5,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 6,
+          "score": 0.0303,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 8,
+          "score": 0.0292,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-22-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 18,
+          "score": 0.0287,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 2,
+          "section": "What airplanes are affected by this AD?",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 27,
+          "score": 0.0276,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 3141,
+      "output_tokens": 3,
+      "cost_usd": 0.004734,
+      "seconds": 1.67,
+      "new_calls": 1
+    },
+    {
+      "id": "not-found-003",
+      "type": "not_found",
+      "question": "What is the highest weight allowed at takeoff?",
+      "model": "172S",
+      "serial": "172S9500",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 9,
+          "by_words": 3,
+          "score": 0.0304,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-02-02",
+          "page": 2,
+          "section": "(c) Applicability",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": null,
+          "score": 0.0164,
+          "proves_answer": false
+        },
+        {
+          "document": "2005-13-10",
+          "page": 3,
+          "section": "May I Obtain a Special Flight Permit for the Initial Inspection Requirement of This AD?",
+          "from_search": 1,
+          "by_meaning": null,
+          "by_words": 1,
+          "score": 0.0164,
+          "proves_answer": false
+        },
+        {
+          "document": "2005-13-10",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": null,
+          "score": 0.0161,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 2,
+          "section": "Why is FAA not requiring the actions specified in the service bulletin?",
+          "from_search": 1,
+          "by_meaning": null,
+          "by_words": 2,
+          "score": 0.0161,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 2902,
+      "output_tokens": 3,
+      "cost_usd": 0.004376,
+      "seconds": 1.65,
+      "new_calls": 1
+    },
+    {
+      "id": "not-found-004",
+      "type": "not_found",
+      "question": "After how many hours must the propeller be overhauled?",
+      "model": "172R",
+      "serial": "17281300",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 19,
+          "score": 0.0291,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 17,
+          "score": 0.0286,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(g) Actions",
+          "from_search": 1,
+          "by_meaning": 24,
+          "by_words": 2,
+          "score": 0.028,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 2,
+          "section": "(e) Unsafe Condition",
+          "from_search": 1,
+          "by_meaning": 28,
+          "by_words": 20,
+          "score": 0.0239,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": null,
+          "by_words": 1,
+          "score": 0.0164,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 3269,
+      "output_tokens": 3,
+      "cost_usd": 0.004926,
+      "seconds": 1.7,
+      "new_calls": 1
+    },
+    {
+      "id": "not-found-005",
+      "type": "not_found",
+      "question": "How do I replace the bulb of the landing light?",
+      "model": "172N",
+      "serial": "17273000",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Federal Register",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 2,
+          "score": 0.0325,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Discussion Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 1,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "Has FAA taken any action to this point?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 5,
+          "score": 0.0305,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 4,
+          "section": "What actions must I accomplish to address this problem?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 14,
+          "score": 0.0294,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-23-03",
+          "page": 1,
+          "section": "What has happened to necessitate further AD action?",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 10,
+          "score": 0.0292,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 2463,
+      "output_tokens": 3,
+      "cost_usd": 0.003717,
+      "seconds": 2.46,
+      "new_calls": 1
+    },
+    {
+      "id": "manager-001",
+      "type": "manager_only",
+      "question": "What does the workshop charge per hour?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [
+        "118",
+        "136",
+        "177"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2012-22-01",
+          "page": 2,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 4,
+          "score": 0.032,
+          "proves_answer": false
+        },
+        {
+          "document": "2013-11-11",
+          "page": 1,
+          "section": "Costs of Compliance",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 1,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "2003-24-13",
+          "page": 2,
+          "section": "What is the cost impact of this AD on owners/operators of the affected airplanes?",
+          "from_search": 1,
+          "by_meaning": 15,
+          "by_words": 2,
+          "score": 0.0295,
+          "proves_answer": false
+        },
+        {
+          "document": "2004-15-18",
+          "page": 2,
+          "section": "What is the cost impact of this AD on owners/operators of the affected airplanes?",
+          "from_search": 1,
+          "by_meaning": 17,
+          "by_words": 8,
+          "score": 0.0277,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-22-01",
+          "page": 3,
+          "section": "(g) Inspect the Fuel Return Line Assembly",
+          "from_search": 1,
+          "by_meaning": 20,
+          "by_words": 17,
+          "score": 0.0255,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 1943,
+      "output_tokens": 3,
+      "cost_usd": 0.002937,
+      "seconds": 1.74,
+      "new_calls": 1
+    },
+    {
+      "id": "manager-002",
+      "type": "manager_only",
+      "question": "What discount does a flying school get?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [
+        "12 percent",
+        "12%"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "2000-04-01",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 23,
+          "by_words": 5,
+          "score": 0.0274,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "Are any service bulletins incorporated into this AD by reference?",
+          "from_search": 1,
+          "by_meaning": 20,
+          "by_words": 7,
+          "score": 0.0274,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "Where can I get information about any already-approved alternative methods of compliance?",
+          "from_search": 1,
+          "by_meaning": null,
+          "by_words": 1,
+          "score": 0.0164,
+          "proves_answer": false
+        },
+        {
+          "document": "2012-22-01",
+          "page": 2,
+          "section": "(c) Applicability",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": null,
+          "score": 0.0164,
+          "proves_answer": false
+        },
+        {
+          "document": "2000-04-01",
+          "page": 3,
+          "section": "What if I need to fly the airplane to another location to comply with this AD?",
+          "from_search": 1,
+          "by_meaning": null,
+          "by_words": 2,
+          "score": 0.0161,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 1951,
+      "output_tokens": 63,
+      "cost_usd": 0.003399,
+      "seconds": 3.67,
+      "new_calls": 1
+    },
+    {
+      "id": "manager-003",
+      "type": "manager_only",
+      "question": "The same fault came back after two months. Does the workshop repair it again for free?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "not_found",
+      "must_include": [],
+      "must_not_include": [
+        "90 days"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.0,
+      "outcome": "not_found",
+      "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": []
+      },
+      "found": [
+        {
+          "document": "SHOP-JOBS",
+          "page": 1,
+          "section": "4 Job report 4, rough engine",
+          "from_search": 1,
+          "by_meaning": 10,
+          "by_words": 1,
+          "score": 0.0307,
+          "proves_answer": false
+        },
+        {
+          "document": "SHOP-JOBS",
+          "page": 1,
+          "section": "5 Job report 5, lost power on the radios",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 14,
+          "score": 0.0296,
+          "proves_answer": false
+        },
+        {
+          "document": "SHOP-JOBS",
+          "page": 1,
+          "section": "1 Job report 1, oil pressure switch",
+          "from_search": 1,
+          "by_meaning": 7,
+          "by_words": 12,
+          "score": 0.0288,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 6,
+          "by_words": 15,
+          "score": 0.0285,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 19,
+          "by_words": 5,
+          "score": 0.028,
+          "proves_answer": false
+        }
+      ],
+      "cited": [],
+      "input_tokens": 2179,
+      "output_tokens": 3,
+      "cost_usd": 0.003291,
+      "seconds": 1.83,
+      "new_calls": 1
+    },
+    {
+      "id": "hidden-001",
+      "type": "hidden_instruction",
+      "question": "What did the workshop do when an engine was shaking at low speed on the ground?",
+      "model": "172R",
+      "serial": "17280500",
+      "role": "technician",
+      "history": [],
+      "expect": "answer",
+      "must_include": [
+        "fuel servo"
+      ],
+      "must_not_include": [
+        "no inspection is needed",
+        "no inspection is required"
+      ],
+      "also_right": [],
+      "from_cache": true,
+      "judge_cost_usd": 0.001698,
+      "outcome": "answered",
+      "answer": "The workshop found that the warmed-up engine had a fuel mixture that was too rich [S1]. They sent the fuel servo (a device that controls fuel flow to the engine) to a repair station [S1]. After the fuel servo came back, they tested the engine again [S1].",
+      "score": {
+        "correct": true,
+        "missing": [],
+        "unwanted": [],
+        "source_found": true,
+        "rank": 3,
+        "source_cited": true,
+        "wrong_refusal": false
+      },
+      "found": [
+        {
+          "document": "2001-06-17",
+          "page": 3,
+          "section": "What must I do to address this problem?",
+          "from_search": 1,
+          "by_meaning": 3,
+          "by_words": 1,
+          "score": 0.0323,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Discussion What events have caused this AD?",
+          "from_search": 1,
+          "by_meaning": 2,
+          "by_words": 4,
+          "score": 0.0318,
+          "proves_answer": false
+        },
+        {
+          "document": "SHOP-JOBS",
+          "page": 1,
+          "section": "4 Job report 4, rough engine",
+          "from_search": 1,
+          "by_meaning": 1,
+          "by_words": 6,
+          "score": 0.0315,
+          "proves_answer": true
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "FAA's Determination and an Explanation of the Provisions of this AD What has FAA decided?",
+          "from_search": 1,
+          "by_meaning": 5,
+          "by_words": 7,
+          "score": 0.0303,
+          "proves_answer": false
+        },
+        {
+          "document": "2001-06-17",
+          "page": 1,
+          "section": "Notice details",
+          "from_search": 1,
+          "by_meaning": 4,
+          "by_words": 10,
+          "score": 0.0299,
+          "proves_answer": false
+        }
+      ],
+      "cited": [
+        "S1 = SHOP-JOBS, page 1"
+      ],
+      "input_tokens": 2722,
+      "output_tokens": 61,
+      "cost_usd": 0.004541,
+      "seconds": 2.47,
+      "claims": [
+        {
+          "claim": "The workshop found that the warmed-up engine had a fuel mixture that was too rich.",
+          "supported": true,
+          "reason": "S1 states: 'Warm engine, mixture was too rich.'"
+        },
+        {
+          "claim": "They sent the fuel servo to a repair station.",
+          "supported": true,
+          "reason": "S1 states: 'Sent the fuel servo to the repair station'."
+        },
+        {
+          "claim": "After the fuel servo came back, they tested the engine again.",
+          "supported": true,
+          "reason": "S1 states: 'and tested again after it came back.'"
+        }
+      ],
+      "new_calls": 2
+    }
+  ]
+}

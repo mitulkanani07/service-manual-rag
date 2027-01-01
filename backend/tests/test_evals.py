@@ -1,17 +1,21 @@
 """The scoring must be right, or every number we publish is wrong. No Gemini needed."""
 
 import asyncio
+import json
 from collections import Counter
 
 import psycopg
 import pytest
+from typer.testing import CliRunner
 
-from app import cache, pipeline
+from app import cache, cli, pipeline
 from app.config import settings
 from app.gemini import Usage
+from evals import run as runner
 from evals.run import ask_one
 from evals.scoring import (
     Question,
+    compare_runs,
     contains,
     load_questions,
     missing_values,
@@ -82,6 +86,58 @@ def test_summary_counts_a_crash_as_wrong():
     total = summary([row | {"score": good}, row | {"score": {"correct": False}, "error": "x"}])
     assert total["correct"] == {"yes": 1, "of": 2, "percent": 50}
     assert (total["rank_quality_mrr"], total["crashed"]) == (0.5, 1)
+
+
+def test_average_of_three_runs():
+    def result(question, run, correct):
+        return {"id": question, "run": run, "score": {"correct": correct}}
+
+    always = [result("a", run, True) for run in (1, 2, 3)]
+    sometimes = [result("b", run, run == 2) for run in (1, 2, 3)]
+    never = [result("c", run, False) for run in (1, 2, 3)]
+    assert compare_runs(always + sometimes + never) == {
+        "correct": [1, 2, 1],
+        "of": 3,
+        "average": 1.3,
+        "sometimes_right": 1,
+    }
+    old_file = [{"id": "a", "score": {"correct": True}}]  # no number of the run
+    assert compare_runs(old_file)["correct"] == [1]
+
+
+def test_a_stopped_test_keeps_the_finished_runs(tmp_path, monkeypatch):
+    asked = []
+
+    async def fake_run_one(question, pipeline, slots):
+        asked.append(question.id)
+        if len(asked) > 80:
+            raise KeyboardInterrupt  # somebody stops the third run
+        correct = question.id != "lookup-001" or len(asked) > 40  # wrong in the first run only
+        score = {"correct": correct}
+        row = {"id": question.id, "type": question.type, "expect": question.expect}
+        return row | {"score": score, "from_cache": False, "new_calls": 2, "judge_cost_usd": 0.01}
+
+    monkeypatch.setattr(runner, "RESULTS", tmp_path)
+    monkeypatch.setattr(runner, "run_one", fake_run_one)
+    monkeypatch.setattr(cache, "mode", "off")  # run_all changes it, and this puts it back
+    with pytest.raises(KeyboardInterrupt):
+        asyncio.run(runner.run_all("full", "dev", True, lambda text: None, repeat=3))
+
+    [file] = tmp_path.glob("*_full_dev.json")
+    report = json.loads(file.read_text())
+    assert report["runs"] == {"correct": [39, 40], "of": 40, "average": 39.5, "sometimes_right": 1}
+    assert report["summary"]["correct"] == {"yes": 79, "of": 80, "percent": 99}
+    assert (report["new_gemini_calls"], report["price_without_cache_usd"]) == (160, 0.8)
+    assert {q["run"] for q in report["questions"]} == {1, 2}
+    text = runner.table(report)
+    assert "Average of 2 runs                 39.5 of 40" in text
+    assert "Correct in each run               39, 40" in text
+
+
+def test_repeating_saved_answers_is_refused():
+    """A saved answer is the same every time, so the average would look too sure."""
+    result = CliRunner().invoke(cli.app, ["eval", "--repeat", "3"])
+    assert result.exit_code == 2 and "--fresh" in result.output
 
 
 def test_question_file_has_the_planned_numbers():

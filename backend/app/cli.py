@@ -328,6 +328,9 @@ def evaluate(
     split: Annotated[str, typer.Option(help="dev, or test only at the end")] = "dev",
     pipeline: Annotated[str, typer.Option(help=f"One of: {', '.join(PIPELINES)}")] = "basic",
     fresh: Annotated[bool, typer.Option(help="Ask Gemini again. This costs money")] = False,
+    repeat: Annotated[
+        int, typer.Option(min=1, max=10, help="Ask each question so often and show the average")
+    ] = 1,
 ) -> None:
     """Ask the test questions and show the score. Saved answers make a second run free."""
     # Imported here, so the app itself never loads the correct answers.
@@ -337,7 +340,9 @@ def evaluate(
         raise typer.BadParameter("use dev or test")
     if pipeline not in PIPELINES:
         raise typer.BadParameter(f"use one of these: {', '.join(PIPELINES)}")
-    file = asyncio.run(run_all(pipeline, split, fresh, typer.echo))
+    if repeat > 1 and not fresh:
+        raise typer.BadParameter("add --fresh, because a saved answer is the same every time")
+    file = asyncio.run(run_all(pipeline, split, fresh, typer.echo, repeat))
     typer.echo(
         f"\n{table(json.loads(file.read_text()))}\n  Saved in {file.relative_to(Path.cwd())}"
     )

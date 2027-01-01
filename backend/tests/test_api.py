@@ -349,3 +349,14 @@ def test_scores_and_health(api):
     assert {r["pipeline"] for r in results} >= {"basic", "full"}
     assert len(results) == len({(r["pipeline"], r["split"]) for r in results})
     assert api.get("/api/health").json() == {"database": "ok"}
+
+
+def test_the_newest_result_counts_not_the_last_file_name(api, tmp_path, monkeypatch):
+    for name, date in (
+        ("2027-01-02", "2027-01-02T09:00:00"),
+        ("2027-01-02-1830", "2027-01-02T18:30:00"),
+    ):
+        result = {"pipeline": "full", "split": "test", "date": date}
+        (tmp_path / f"{name}_full_test.json").write_text(json.dumps(result))
+    monkeypatch.setattr(main, "EVAL_RESULTS", tmp_path)
+    assert [r["date"] for r in api.get("/api/evals").json()] == ["2027-01-02T18:30:00"]

@@ -17,7 +17,14 @@ from app.config import settings
 from app.costs import cost_usd
 from app.pipeline import Ask, run_pipeline
 from evals.judge import judge
-from evals.scoring import Question, load_questions, proves, score_one, summary
+from evals.scoring import (
+    Question,
+    compare_runs,
+    load_questions,
+    proves,
+    score_one,
+    summary,
+)
 
 RESULTS = Path(__file__).parent / "results"
 AT_ONCE = 3
@@ -140,22 +147,16 @@ def git(*args: str) -> str:
     return done.stdout.strip()
 
 
-async def run_all(pipeline: str, split: str, fresh: bool, log: Callable[[str], None]) -> Path:
+async def run_all(
+    pipeline: str, split: str, fresh: bool, log: Callable[[str], None], repeat: int = 1
+) -> Path:
+    """Ask all questions, `repeat` times. The file is written after each run, so a test that
+    stops in the middle keeps the runs that are already paid."""
     cache.mode = "fresh" if fresh else "on"
     started, slots, results = datetime.now(), asyncio.Semaphore(AT_ONCE), []
-
-    async def one(question: Question) -> dict:
-        result = await run_one(question, pipeline, slots)
-        mark = "crash" if "error" in result else "ok" if result["score"]["correct"] else "WRONG"
-        log(f"  {mark:<6}{question.id:<15}{question.question[:70]}")
-        return result
-
-    async with asyncio.TaskGroup() as group:
-        tasks = [group.create_task(one(q)) for q in load_questions(split)]
-    results = [task.result() for task in tasks]
-
-    paid = sum(Decimal(str(r.get("cost_usd", 0) + r["judge_cost_usd"])) for r in results)
-    report = {
+    day = started.strftime("%Y-%m-%d-%H%M" if fresh else "%Y-%m-%d")
+    file = RESULTS / f"{day}_{pipeline}_{split}.json"
+    about = {
         "pipeline": pipeline,
         "split": split,
         "date": started.isoformat(timespec="seconds"),
@@ -167,17 +168,40 @@ async def run_all(pipeline: str, split: str, fresh: bool, log: Callable[[str], N
             "judge": settings.judge_model,
             "embedding": settings.embed_model,
         },
-        "settings": {"top_k": Ask("", "", "").top_k, "questions_at_once": AT_ONCE},
+        "settings": {
+            "top_k": Ask("", "", "").top_k,
+            "questions_at_once": AT_ONCE,
+            "repeat": repeat,
+        },
+    }
+
+    async def one(question: Question, run: int) -> dict:
+        result = {"run": run} | await run_one(question, pipeline, slots)
+        mark = "crash" if "error" in result else "ok" if result["score"]["correct"] else "WRONG"
+        log(f"  {mark:<6}{question.id:<15}{question.question[:70]}")
+        return result
+
+    for run in range(1, repeat + 1):
+        if repeat > 1:
+            log(f"\nRun {run} of {repeat}")
+        async with asyncio.TaskGroup() as group:
+            tasks = [group.create_task(one(q, run)) for q in load_questions(split)]
+        results += [task.result() for task in tasks]
+        save(file, about, results)
+    return file
+
+
+def save(file: Path, about: dict, results: list[dict]) -> None:
+    paid = sum(Decimal(str(r.get("cost_usd", 0) + r["judge_cost_usd"])) for r in results)
+    report = about | {
         "new_gemini_calls": sum(r["new_calls"] for r in results),
         "price_without_cache_usd": float(round(paid, 4)),
+        "runs": compare_runs(results),
         "summary": summary(results),
         "questions": results,
     }
-    day = started.strftime("%Y-%m-%d-%H%M" if fresh else "%Y-%m-%d")
-    file = RESULTS / f"{day}_{pipeline}_{split}.json"
-    RESULTS.mkdir(exist_ok=True)
+    file.parent.mkdir(exist_ok=True)
     file.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    return file
 
 
 def table(report: dict) -> str:
@@ -193,6 +217,7 @@ def table(report: dict) -> str:
     if s["median_seconds"]:
         speed = f"{s['median_seconds']} s median, {s['p95_seconds']} s for the slowest 5%"
     lines = [
+        *several_runs(report.get("runs")),
         line("Correct, all questions", s["correct"]),
         "",
         "Search",
@@ -214,3 +239,18 @@ def table(report: dict) -> str:
         f"  New Gemini calls: {report['new_gemini_calls']}. Crashed: {s['crashed']}",
     ]
     return "\n".join(lines)
+
+
+def several_runs(runs: dict | None) -> list[str]:
+    """The average and the result of each run. Nothing for a single run."""
+    if not runs or len(runs["correct"]) == 1:
+        return []
+    times, of = len(runs["correct"]), runs["of"]
+    return [
+        f"  {'Average of ' + str(times) + ' runs':<34}{runs['average']:g} of {of}",
+        f"  {'Correct in each run':<34}{', '.join(map(str, runs['correct']))}",
+        f"  {'Not the same in every run':<34}{runs['sometimes_right']} of {of} questions",
+        "",
+        f"All numbers below count {times * of} answers: {of} questions, {times} times each.",
+        "",
+    ]

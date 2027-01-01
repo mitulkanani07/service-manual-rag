@@ -65,6 +65,8 @@ numbers. Titles 29 to 46 px, text 16 to 17 px, nothing under 13 px. Sentence cas
   right after the answer.
 - **Results grid:** two rows at the start, basic RAG and this system. One block for each question. A
   wrong answer has a diagonal line, so it is clear without color.
+  When each question was asked several times, a block works like a fuel gauge: the dark part shows how
+  often it was right. The title says "On average", and the result of each run stands under the score.
   Three buttons show only the interesting questions. The other blocks fade, they do not disappear, so
   the total stays visible.
 - **Role switch:** Technician or Manager, on "Ask" and "Documents". It shows what this person may read.

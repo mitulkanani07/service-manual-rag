@@ -54,6 +54,7 @@
     gap: 3px;
   }
   .row .cell {
+    --edge: 2px;
     height: 38px;
   }
   .key {
@@ -125,6 +126,13 @@
 }
 
 @media (max-width: 720px) {
+  .pair > div {
+    padding: 18px 16px;
+  }
+  .runs button {
+    flex: 1 0 auto;
+    padding: 2px 6px;
+  }
   .tries button {
     grid-template-columns: 1fr;
   }

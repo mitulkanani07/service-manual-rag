@@ -59,11 +59,30 @@ const KINDS = [
 ];
 
 type Filter = "all" | "better" | "wrong";
-const FILTERS: [Filter, string][] = [
-  ["all", "All questions"],
-  ["better", "Basic RAG wrong, this system right"],
-  ["wrong", "This system wrong"],
-];
+
+/** A file holds every question once for each run. */
+const answersTo = (result: EvalResult, id: string) => result.questions.filter((q) => q.id === id);
+const timesRight = (answers: EvalQuestion[]) => answers.filter((a) => a.score.correct).length;
+const shareRight = (answers: EvalQuestion[]) => timesRight(answers) / answers.length;
+
+/** "right", "wrong", or "right 2 of 3 times" */
+function verdict(answers: EvalQuestion[]) {
+  const right = timesRight(answers);
+  if (right === answers.length) return "right";
+  return right ? `right ${right} of ${answers.length} times` : "wrong";
+}
+
+/** How many questions were right in each run, such as [17, 18, 17]. */
+function rightInEachRun({ questions }: EvalResult) {
+  const runs = [...new Set(questions.map((q) => q.run ?? 1))].sort((a, b) => a - b);
+  return runs.map((run) => timesRight(questions.filter((q) => (q.run ?? 1) === run)));
+}
+
+/** 17.33 -> "17.3", 18 -> "18" */
+function average(numbers: number[]) {
+  const sum = numbers.reduce((total, n) => total + n, 0);
+  return String(Math.round((10 * sum) / numbers.length) / 10);
+}
 
 export function Lab() {
   const { data, error, reload } = useApi<EvalResult[]>("/api/evals", "technician");
@@ -107,17 +126,24 @@ function Results({ results, split }: { results: EvalResult[]; split: string }) {
   const full = of("full")!;
   const [filter, setFilter] = useState<Filter>("all");
   const [between, setBetween] = useState(false);
-  const pair = (id: string) => [
-    basic.questions.find((q) => q.id === id)!,
-    full.questions.find((q) => q.id === id)!,
-  ];
+  const runs = rightInEachRun(full).length;
+  const repeated = runs > 1;
+  const sameRuns = rightInEachRun(basic).length === runs;
   const fits = (id: string, wanted: Filter) => {
-    const [simple, ours] = pair(id);
-    if (wanted === "better") return !simple.score.correct && ours.score.correct;
-    if (wanted === "wrong") return !ours.score.correct;
+    const ours = shareRight(answersTo(full, id));
+    if (wanted === "better") return ours > shareRight(answersTo(basic, id));
+    if (wanted === "wrong") return ours < 1;
     return true;
   };
-  const ids = full.questions.map((question) => question.id);
+  const filters: [Filter, string][] = [
+    ["all", "All questions"],
+    [
+      "better",
+      repeated ? "This system better than basic RAG" : "Basic RAG wrong, this system right",
+    ],
+    ["wrong", repeated ? "This system wrong at least once" : "This system wrong"],
+  ];
+  const ids = [...new Set(full.questions.map((question) => question.id))];
   // Starts with the story of the old and the new notice, because it is the clearest one.
   const story = ids.find((id) => id.startsWith("replaced") && fits(id, "better"));
   const [selected, setSelected] = useState(story ?? ids[0]);
@@ -136,29 +162,32 @@ function Results({ results, split }: { results: EvalResult[]; split: string }) {
 
   const kinds = KINDS.map((kind) => ({
     ...kind,
-    ids: full.questions.filter((q) => kind.types.includes(q.type)).map((q) => q.id),
+    ids: ids.filter((id) => kind.types.includes(answersTo(full, id)[0].type)),
   })).filter((kind) => kind.ids.length);
   const columns = {
     "--cols": kinds.map((kind) => `minmax(0, ${kind.ids.length}fr)`).join(" "),
   } as CSSProperties;
   const rows = ROWS.filter((row) => of(row.id) && (between || !row.between));
-  const [simple, ours] = pair(selected);
+  const [ours] = answersTo(full, selected);
   const kind = kinds.find(({ ids }) => ids.includes(selected));
-  const { yes, of: all } = full.summary.correct;
+  const all = ids.length;
 
   return (
     <main>
       <section className="labhead">
         <h1>
-          Basic RAG got {basic.summary.correct.yes} of {all} questions right. This system got {yes}.
+          {repeated ? "On average, basic" : "Basic"} RAG got {average(rightInEachRun(basic))} of{" "}
+          {all} questions right. This system got {average(rightInEachRun(full))}.
         </h1>
         <p>
-          We asked both systems the same {all} questions. Each block is one question. Click a block
-          to compare the two answers.
+          {repeated && sameRuns
+            ? `We asked both systems the same ${all} questions ${runs} times, because an AI does not always give the same answer.`
+            : `We asked both systems the same ${all} questions.`}{" "}
+          Each block is one question. Click a block to compare the two answers.
         </p>
       </section>
 
-      <section className="board" aria-label="Results">
+      <section className={`board ${repeated ? "repeated" : ""}`} aria-label="Results">
         <div className="row names" style={columns}>
           <span />
           <div className="kinds">
@@ -170,6 +199,7 @@ function Results({ results, split }: { results: EvalResult[]; split: string }) {
         </div>
         {rows.map((row) => {
           const result = of(row.id)!;
+          const each = rightInEachRun(result);
           return (
             <div className="row" style={columns} key={row.id}>
               <div>
@@ -185,7 +215,7 @@ function Results({ results, split }: { results: EvalResult[]; split: string }) {
                         <Block
                           key={id}
                           system={row.name}
-                          question={result.questions.find((q) => q.id === id)}
+                          answers={answersTo(result, id)}
                           selected={id === selected}
                           faded={!fits(id, filter)}
                           onClick={() => choose(id)}
@@ -195,25 +225,34 @@ function Results({ results, split }: { results: EvalResult[]; split: string }) {
                   </div>
                 ))}
               </div>
-              <p className="score">{result.summary.correct.yes}</p>
+              <p className="score">
+                {average(each)}
+                {each.length > 1 && <small>Runs: {each.join(", ")}</small>}
+              </p>
             </div>
           );
         })}
         <div className="key">
           <span>
             <i className="cell" />
-            Right
+            {repeated ? "Right every time" : "Right"}
           </span>
+          {repeated && (
+            <span>
+              <i className="cell no" style={{ "--share": "50%" } as CSSProperties} />
+              Right sometimes
+            </span>
+          )}
           <span>
             <i className="cell no" />
-            Wrong
+            {repeated ? "Wrong every time" : "Wrong"}
           </span>
           <button className="link" aria-expanded={between} onClick={() => setBetween(!between)}>
             {between ? "Hide the steps in between" : "Show the steps in between"}
           </button>
         </div>
         <div className="filters" role="group" aria-label="Which questions">
-          {FILTERS.map(([id, name]) => (
+          {filters.map(([id, name]) => (
             <button key={id} aria-pressed={filter === id} onClick={() => chooseFilter(id)}>
               {name} ({ids.filter((question) => fits(question, id)).length})
             </button>
@@ -227,35 +266,59 @@ function Results({ results, split }: { results: EvalResult[]; split: string }) {
           {kind?.text} Asked for a Cessna {ours.model}, serial number {ours.serial}.
         </p>
         <div className="pair">
-          <Answer system="Basic RAG" question={simple} />
-          <Answer system="This system" question={ours} />
+          <Answers
+            key={`basic ${selected}`}
+            system="Basic RAG"
+            answers={answersTo(basic, selected)}
+          />
+          <Answers
+            key={`full ${selected}`}
+            system="This system"
+            answers={answersTo(full, selected)}
+          />
         </div>
       </section>
       <p className="quiet about">
-        {all} {split === "dev" ? "practice" : "hidden"} questions, {day(full.date)}. The answers and
-        the scores come from {full.models.answer}. One question is {100 / all} points, so a
-        difference of one question means little.
+        {all} {split === "dev" ? "practice" : "hidden"} questions
+        {repeated && sameRuns && `, ${runs} times each`}, {day(full.date)}. The answers come from{" "}
+        {full.models.answer}. Fixed rules decide what is right, not an AI. One question is{" "}
+        {100 / all} points, so a difference of one question means little.
         {split === "dev" && " The final test with hidden questions comes later."}
       </p>
     </main>
   );
 }
 
+/** Dark is right and crossed out is wrong. Right 2 of 3 times: two thirds are dark, as on a fuel
+ * gauge. */
+function Gauge({ answers }: { answers: EvalQuestion[] }) {
+  return <i {...gauge(answers)} />;
+}
+
+function gauge(answers: EvalQuestion[]) {
+  const share = shareRight(answers);
+  return {
+    className: `cell ${share === 1 ? "" : "no"}`,
+    style: { "--share": `${100 * share}%` } as CSSProperties,
+  };
+}
+
 type BlockProps = {
   system: string;
-  question?: EvalQuestion;
+  answers: EvalQuestion[];
   selected: boolean;
   faded: boolean;
   onClick: () => void;
 };
 
-function Block({ system, question, selected, faded, onClick }: BlockProps) {
-  if (!question) return <span />;
-  const { correct } = question.score;
+function Block({ system, answers, selected, faded, onClick }: BlockProps) {
+  if (!answers.length) return <span />;
+  const { className, style } = gauge(answers);
   return (
     <button
-      className={`cell ${correct ? "" : "no"} ${selected ? "sel" : ""} ${faded ? "faded" : ""}`}
-      aria-label={`${system}: ${correct ? "right" : "wrong"}. ${question.question}`}
+      className={`${className} ${selected ? "sel" : ""} ${faded ? "faded" : ""}`}
+      style={style}
+      aria-label={`${system}: ${verdict(answers)}. ${answers[0].question}`}
       aria-pressed={selected}
       disabled={faded}
       onClick={onClick}
@@ -263,15 +326,25 @@ function Block({ system, question, selected, faded, onClick }: BlockProps) {
   );
 }
 
-function Answer({ system, question }: { system: string; question: EvalQuestion }) {
-  const { correct } = question.score;
+function Answers({ system, answers }: { system: string; answers: EvalQuestion[] }) {
+  const [shown, setShown] = useState(0);
+  const { answer } = answers[shown];
   return (
     <div>
       <h3>
-        <i className={`cell ${correct ? "" : "no"}`} />
-        {system}: {correct ? "right" : "wrong"}
+        <Gauge answers={answers} />
+        {system}: {verdict(answers)}
       </h3>
-      <p>{question.answer.replace(/ ?\[S\d+(, S\d+)*\]/g, "")}</p>
+      {answers.length > 1 && (
+        <div className="runs" role="group" aria-label={`Answers of ${system}`}>
+          {answers.map((one, i) => (
+            <button key={i} aria-pressed={i === shown} onClick={() => setShown(i)}>
+              Run {i + 1}: {verdict([one])}
+            </button>
+          ))}
+        </div>
+      )}
+      <p>{answer?.replace(/ ?\[S\d+(, S\d+)*\]/g, "") ?? "No answer, because of an error."}</p>
     </div>
   );
 }
