@@ -2,6 +2,7 @@
 
 import asyncio
 import json
+import re
 from collections import Counter
 
 import psycopg
@@ -137,7 +138,9 @@ def test_a_stopped_test_keeps_the_finished_runs(tmp_path, monkeypatch):
 def test_repeating_saved_answers_is_refused():
     """A saved answer is the same every time, so the average would look too sure."""
     result = CliRunner().invoke(cli.app, ["eval", "--repeat", "3"])
-    assert result.exit_code == 2 and "--fresh" in result.output
+    # GitHub turns colors on, and a color code then stands in the middle of "--fresh".
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", result.output)
+    assert result.exit_code == 2 and "--fresh" in plain
 
 
 def test_question_file_has_the_planned_numbers():
