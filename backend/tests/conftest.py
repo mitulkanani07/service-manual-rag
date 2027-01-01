@@ -7,12 +7,25 @@ from pathlib import Path
 import psycopg
 import pytest
 import yaml
+from fastapi.testclient import TestClient
 
+from app import documents, gemini
 from app.config import settings
+from app.main import app
 from app.retrieval import split_serial
 
 BACKEND = Path(__file__).parent.parent
 TEST_URL = settings.database_url.rsplit("/", 1)[0] + "/rag_test"
+
+
+@pytest.fixture(autouse=True)
+def no_real_gemini(monkeypatch):
+    """A forgotten fake gives an error and never a bill."""
+
+    def stop():
+        raise AssertionError("This test asked the real Gemini")
+
+    monkeypatch.setattr(gemini, "client", stop)
 
 
 @pytest.fixture(scope="session")
@@ -85,3 +98,20 @@ def db(test_db):
         return asyncio.run(go())
 
     return run
+
+
+@pytest.fixture
+def api(test_db, monkeypatch, tmp_path):
+    """The web API with its own copy of the test database."""
+    name = "rag_test_api"
+    with psycopg.connect(settings.database_url, autocommit=True) as admin:
+        admin.execute(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
+        admin.execute(f"CREATE DATABASE {name} TEMPLATE rag_test")
+    url = test_db.rsplit("/", 1)[0] + f"/{name}"
+    monkeypatch.setattr(settings, "database_url", url)
+    monkeypatch.setattr(documents, "BACKEND", tmp_path)
+    monkeypatch.setattr(documents, "UPLOADS", tmp_path / "uploads")
+    (tmp_path / "uploads").mkdir()
+    with psycopg.connect(url, autocommit=True) as conn, TestClient(app) as client:
+        client.db = conn
+        yield client

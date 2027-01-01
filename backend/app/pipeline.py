@@ -273,14 +273,14 @@ def format_sources(chunks: list[dict]) -> str:
     def extra(chunk: dict) -> str:
         """The basic pipeline does not know the section and the condition."""
         return "".join(
-            f' {name}="{chunk[name].replace(chr(34), chr(39))}"'
+            f' {name}="{prompts.as_data(chunk[name]).replace(chr(34), chr(39))}"'
             for name in ("section", "condition")
             if chunk.get(name)
         )
 
     return "\n\n".join(
         f'<source id="S{n}" document="{c["doc_code"]}" effective="{c["effective_on"]}" '
-        f'page="{c["page"]}"{extra(c)}>\n{c["content"]}\n</source>'
+        f'page="{c["page"]}"{extra(c)}>\n{prompts.as_data(c["content"])}\n</source>'
         for n, c in enumerate(chunks, 1)
     )
 

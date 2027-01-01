@@ -19,7 +19,7 @@ from app.checks import check_answer, find_codes
 from app.config import settings
 from app.gemini import Usage, as_document, embed, generate_json
 from app.parse import Box, Picture, Section, chunk_section, join_lines, parse_pdf
-from app.prompts import READ_DETAILS, READ_PICTURE, WRITE_CARD, WRITE_SHORT
+from app.prompts import READ_DETAILS, READ_PICTURE, WRITE_CARD, WRITE_SHORT, as_data
 from app.retrieval import WrongInput, split_serial
 
 BACKEND = Path(__file__).parent.parent
@@ -363,7 +363,7 @@ async def read_pictures(path: Path, pictures: list[Picture]) -> tuple[list[Figur
 
 async def write_card(title: str, rule: str) -> tuple[Card, list[str], list[Usage]]:
     """Write the card and check its numbers. One second try, then a person must decide."""
-    prompt, usages, problems = f"Topic: {title}\n\n<rule>\n{rule}\n</rule>", [], []
+    prompt, usages, problems = f"Topic: {title}\n\n<rule>\n{as_data(rule)}\n</rule>", [], []
     for _ in range(2):
         hint = f"\n\nYour last card had mistakes: {'; '.join(problems)}." if problems else ""
         card, usage = await generate_json(settings.answer_model, WRITE_CARD, prompt + hint, Card)
@@ -382,7 +382,7 @@ async def write_card(title: str, rule: str) -> tuple[Card, list[str], list[Usage
 async def write_short(title: str, card: dict) -> tuple[Short, list[str], list[Usage]]:
     """Like write_card, but written from the card. So its numbers were checked two times."""
     text = json.dumps({"danger": card["danger"], "actions": card["actions"]}, ensure_ascii=False)
-    prompt, usages, problems = f"Topic: {title}\n\n<card>\n{text}\n</card>", [], []
+    prompt, usages, problems = f"Topic: {title}\n\n<card>\n{as_data(text)}\n</card>", [], []
     for _ in range(2):
         hint = f"\n\nYour last text had mistakes: {'; '.join(problems)}." if problems else ""
         short, usage = await generate_json(settings.answer_model, WRITE_SHORT, prompt + hint, Short)
@@ -421,7 +421,10 @@ async def ingest_file(
     # The larger model reads the form and writes the card. The small model mixed up two
     # airplanes in the table of notice 2006-17-04, and that would hide a safety rule.
     details, usage = await generate_json(
-        settings.answer_model, READ_DETAILS, f"<document>\n{text}\n</document>", DocumentDetails
+        settings.answer_model,
+        READ_DETAILS,
+        f"<document>\n{as_data(text)}\n</document>",
+        DocumentDetails,
     )
     usages.append(usage)
     problems = check_details(details, text, affected_text(sections))

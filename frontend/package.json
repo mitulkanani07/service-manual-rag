@@ -6,9 +6,9 @@
     "decoders": "node -e \"fs.cpSync('node_modules/pdfjs-dist/wasm', 'public/pdfjs', { recursive: true })\"",
     "predev": "npm run decoders",
     "prebuild": "npm run decoders",
-    "dev": "next dev",
+    "dev": "next dev -H 127.0.0.1",
     "build": "next build",
-    "start": "next start",
+    "start": "next start -H 127.0.0.1",
     "lint": "eslint"
   },
   "dependencies": {

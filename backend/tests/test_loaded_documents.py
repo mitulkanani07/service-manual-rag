@@ -7,6 +7,7 @@ import psycopg
 import pytest
 from psycopg.rows import dict_row
 
+from app.checks import check_answer
 from app.config import settings
 from app.ingest import split_range
 
@@ -103,6 +104,25 @@ def test_the_picture_table_has_readable_text(loaded):
             )
         )
     assert "17272885" in text and "FR17200656" in text
+
+
+def test_every_number_on_a_card_is_in_its_notice(loaded, key):
+    """The same check as on the day of the loading, now against the text in the database."""
+    with psycopg.connect(settings.database_url) as conn:
+        for notice in key["notices"]:
+            doc = loaded[notice["code"]]
+            [text] = conn.execute(
+                """SELECT concat_ws(' ', (SELECT string_agg(content, ' ') FROM sections
+                                          WHERE document_id = %(id)s),
+                                         (SELECT string_agg(label || ' ' || ai_text, ' ')
+                                          FROM figures WHERE document_id = %(id)s))""",
+                {"id": doc["id"]},
+            ).fetchone()
+            words = [doc["card"]["danger"], *doc["card"]["short"].values()]
+            for action in doc["card"]["actions"]:
+                words += [action["do"], action["deadline"], *action["parts"]]
+            problems = check_answer(" ".join(words) + " [S1]", {1: text}, known_text=doc["title"])
+            assert problems == [], notice["code"]
 
 
 def test_only_managers_may_read_the_prices(loaded):

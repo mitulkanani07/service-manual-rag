@@ -32,8 +32,8 @@ def format_sections(sections: list[dict]) -> str:
     """Only the pieces that the search matched. The full paragraphs would cost much more."""
 
     def one(number: int, section: dict) -> str:
-        heading = section["section"].replace('"', "'")
-        text = " ... ".join(section["matched"])[:MAX_CHARS]
+        heading = prompts.as_data(section["section"]).replace('"', "'")
+        text = prompts.as_data(" ... ".join(section["matched"])[:MAX_CHARS])
         return (
             f'<section id="{number}" document="{section["doc_code"]}" heading="{heading}">\n'
             f"{text}\n</section>"

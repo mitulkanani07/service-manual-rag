@@ -2,35 +2,16 @@
 
 import json
 
-import psycopg
 import pytest
-from fastapi.testclient import TestClient
 
 from app import documents, main, pipeline
-from app.config import settings
 from app.gemini import Usage
 from app.ingest import Result
-from app.main import GENERAL_ERROR, TOO_SLOW, app
+from app.main import GENERAL_ERROR, TOO_SLOW
 
 MANAGER = {"X-Demo-Role": "manager"}
 OIL = {"question": "Must I replace my switch 83278?", "model": "172R", "serial": "17280500"}
 PRICES = "'SHOP-PRICES', 'Prices', 'policy', '2013-01-01', '2013-01-01', 'manager'"
-
-
-@pytest.fixture
-def api(test_db, monkeypatch, tmp_path):
-    name = "rag_test_api"
-    with psycopg.connect(settings.database_url, autocommit=True) as admin:
-        admin.execute(f"DROP DATABASE IF EXISTS {name} WITH (FORCE)")
-        admin.execute(f"CREATE DATABASE {name} TEMPLATE rag_test")
-    url = test_db.rsplit("/", 1)[0] + f"/{name}"
-    monkeypatch.setattr(settings, "database_url", url)
-    monkeypatch.setattr(documents, "BACKEND", tmp_path)
-    monkeypatch.setattr(documents, "UPLOADS", tmp_path / "uploads")
-    (tmp_path / "uploads").mkdir()
-    with psycopg.connect(url, autocommit=True) as conn, TestClient(app) as client:
-        client.db = conn
-        yield client
 
 
 @pytest.fixture
