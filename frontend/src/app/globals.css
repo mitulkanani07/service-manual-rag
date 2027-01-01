@@ -1,37 +1,142 @@
 @import "tailwindcss";
-@import "../styles/base.css" layer(components);
-@import "../styles/airplane.css" layer(components);
-@import "../styles/ask.css" layer(components);
-@import "../styles/runs.css" layer(components);
-@import "../styles/lab.css" layer(components);
-@import "../styles/documents.css" layer(components);
-@import "../styles/widths.css" layer(components);
 
-/* Zinc chromate (the primer inside airplane skins), green-black ink, white, and one red that only
-   means "you must do this" or "wrong". See DESIGN.md for the rules. */
+/* The only CSS file. Everything else is a Tailwind class in the component that needs it.
+   Here are only the values of the design, the plain elements, and two looks that many screens share.
+   See DESIGN.md for the rules. */
+
 @theme static {
+  /* Zinc chromate (the primer inside airplane skins), green-black ink, white, and one red that only
+     means "you must do this" or "wrong". */
   --color-field: #c3c862;
   --color-field-dark: #b4b953;
+  --color-field-light: #d6da80;
+  --color-field-pale: #dfe2b0;
   --color-ink: #1b2418;
+  --color-ink-soft: #33402d;
   --color-quiet: #4c5644;
   --color-paper: #fff;
   --color-tint: #f1f3e0;
   --color-line: #cfd3bd;
   --color-must: #c4200f;
 
-  /* The inside of the airplane, from dark to light. */
+  /* The inside of the airplane, from dark to light, and the red that is visible on it. */
   --color-inside-1: #1d2719;
   --color-inside-2: #2b3823;
   --color-inside-3: #5b6a43;
   --color-inside-4: #8d9a5a;
   --color-inside-5: #d5daa4;
+  --color-inside-must: #f0391f;
 
   --font-sans: var(--font-b612), Verdana, sans-serif;
   --font-mono: var(--font-b612-mono), ui-monospace, monospace;
+
+  /* In pixels, like the text sizes: p-3 is 12px. "pad" is the free space at the sides of a page. */
+  --spacing: 4px;
+  --spacing-pad: clamp(16px, 3.4vw, 52px);
+
+  /* Replaces the sizes of Tailwind, so nothing can be smaller than 13px. */
+  --text-*: initial;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 17px;
+  --text-xl: 18px;
+  --text-2xl: 19px;
+  --text-heading: clamp(21px, 1.75vw, 26px);
+  --text-heading--line-height: 1.2;
+  --text-question: clamp(24px, 2.3vw, 33px);
+  --text-question--line-height: 1.12;
+  --text-title: clamp(29px, 3.05vw, 46px);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -.012em;
+  --text-score: 42px;
+  --text-score--line-height: 1;
+
+  /* Written for a wide window first. "max-phone:" counts up to 720px, "max-tablet:" up to 900px. */
+  --breakpoint-*: initial;
+  --breakpoint-phone: 721px;
+  --breakpoint-tablet: 901px;
+  --breakpoint-laptop: 1181px;
+  --breakpoint-desktop: 1241px;
+  --breakpoint-wide: 1341px;
+
+  /* A row under the mouse gets wider than its text. */
+  --shadow-row: -12px 0 var(--color-tint), 12px 0 var(--color-tint);
+
+  /* A wrong answer: crossed out with one diagonal line. */
+  --background-image-crossed: linear-gradient(
+    to top right,
+    #fff calc(50% - 1.5px),
+    var(--color-must) 0,
+    var(--color-must) calc(50% + 1.5px),
+    #fff 0
+  );
+
+  --animate-taxi: taxi .9s cubic-bezier(.16, .8, .3, 1);
+  --animate-fade: fade .22s ease-out;
+  /* Appears only when an answer takes much longer than the usual 6 seconds. */
+  --animate-late: late 0s 12s backwards;
+
+  @keyframes taxi {
+    from {
+      transform: translateX(105%);
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes late {
+    from {
+      visibility: hidden;
+    }
+  }
 }
 
-:root {
-  color-scheme: light;
-  --r: 4px;
-  --pad: clamp(16px, 3.4vw, 52px);
+/* inline: each element has its own --share, how often the answer was right. That part stays dark. */
+@theme inline {
+  --background-image-gauge: linear-gradient(to top, var(--color-ink) var(--share), #fff 0);
+}
+
+@layer base {
+  * {
+    @apply min-w-0;
+  }
+  h1 {
+    @apply text-title font-bold text-balance;
+  }
+  h2 {
+    @apply text-heading font-bold;
+  }
+  h3 {
+    @apply text-xl leading-[1.35] font-bold;
+  }
+  a {
+    @apply underline;
+  }
+  /* The word in a row that says what a click does, such as "Details". */
+  u {
+    @apply font-bold decoration-2 underline-offset-4;
+  }
+  small {
+    @apply block text-sm;
+  }
+  button {
+    @apply cursor-pointer;
+    text-align: inherit;
+  }
+  :focus-visible {
+    @apply rounded-xs outline-3 outline-offset-3 outline-ink;
+  }
+}
+
+/* A class that stands next to one of these two wins, for example "btn min-h-13". */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center rounded-sm bg-ink px-4.5 font-bold text-paper no-underline hover:bg-ink-soft disabled:cursor-default disabled:bg-quiet;
+}
+
+@utility link {
+  @apply inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-5 hover:decoration-4;
 }

@@ -45,9 +45,12 @@ export function CompareBasic({ turn, earlier, nameOf }: Props) {
   const old = used.filter((code) => filter?.replaced?.includes(code));
   const wrong = used.filter((code) => !old.includes(code) && !filter?.allowed?.includes(code));
   return (
-    <section className="basic" aria-live="polite">
+    <section
+      className="order-1 mt-3 grid flex-[1_0_100%] gap-3 bg-tint px-6 py-5"
+      aria-live="polite"
+    >
       <h3>Basic RAG says</h3>
-      <p className="quiet">
+      <p className="text-md text-quiet">
         It takes the text that sounds most similar. It does not look at the serial number or at
         newer notices.
       </p>
@@ -55,12 +58,12 @@ export function CompareBasic({ turn, earlier, nameOf }: Props) {
       {!state.words && !state.error && <p>Asking basic RAG</p>}
       {state.error && <p role="alert">{state.error}</p>}
       {old.map((code) => (
-        <p className="bad" key={code}>
+        <p className="border-l-5 border-must pl-3.5 font-bold" key={code}>
           It used the old notice {code}. A newer notice replaced it.
         </p>
       ))}
       {wrong.map((code) => (
-        <p className="bad" key={code}>
+        <p className="border-l-5 border-must pl-3.5 font-bold" key={code}>
           It used {nameOf(code)} (notice {code}). That notice is not for this airplane.
         </p>
       ))}

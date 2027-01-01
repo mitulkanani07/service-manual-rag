@@ -19,6 +19,9 @@ type Props = {
 export const WRONG_FORM =
   "Please write the model like 172R and the serial number like 17280500.";
 
+const FIELD =
+  "mt-0.75 block min-h-11 w-full rounded-sm border-2 border-ink bg-paper px-2.5 text-base";
+
 export function AirplanePicker({ open, setOpen, flow, onChange }: Props) {
   const airplane = airplaneStore.useValue();
   const box = useRef<HTMLDivElement>(null);
@@ -83,32 +86,51 @@ export function AirplanePicker({ open, setOpen, flow, onChange }: Props) {
     else setError(WRONG_FORM);
   };
 
+  const place = flow
+    ? "relative flex-none"
+    : "absolute top-5 right-pad max-desktop:relative max-desktop:inset-auto max-desktop:mt-5 max-desktop:mr-pad max-phone:mx-pad max-phone:mt-4.5";
   return (
-    <div className={`pick ${flow ? "flow" : ""}`} ref={box}>
-      <p>Your airplane</p>
-      <button type="button" className="chosen" aria-expanded={open} onClick={() => setOpen(!open)}>
+    <div className={`z-6 w-[330px] max-desktop:w-auto ${place}`} ref={box}>
+      <p className="mb-1.25 text-sm">Your airplane</p>
+      <button
+        type="button"
+        className="flex min-h-14 w-full items-center gap-3 rounded-sm border-2 border-ink bg-paper px-3.5 py-1.5 leading-[1.3]"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
         <Name airplane={airplane} />
-        <u>Change</u>
+        <u className="ml-auto">Change</u>
       </button>
       {open && (
-        <div className="menu">
-          <form noValidate onSubmit={submit}>
-            <h3>Type your airplane</h3>
-            <label>
+        <div className="absolute inset-x-0 mt-1 rounded-sm border-2 border-ink bg-paper">
+          <form
+            className="grid grid-cols-[1fr_1.55fr] gap-2.5 border-b-2 border-ink px-3.5 pt-3 pb-3.5"
+            noValidate
+            onSubmit={submit}
+          >
+            <h3 className="col-span-full text-base">Type your airplane</h3>
+            <label className="text-sm">
               Model
-              <input name="model" list="models" autoComplete="off" autoFocus maxLength={8} />
+              <input
+                className={FIELD}
+                name="model"
+                list="models"
+                autoComplete="off"
+                autoFocus
+                maxLength={8}
+              />
             </label>
-            <label>
+            <label className="text-sm">
               Serial number
-              <input name="serial" autoComplete="off" maxLength={14} />
+              <input className={FIELD} name="serial" autoComplete="off" maxLength={14} />
             </label>
-            <p className="hint">
+            <p className="col-span-full text-sm leading-[1.4] text-quiet">
               For example 172R and 17281573. Both are on the data plate of the airplane.
             </p>
-            <p className="err" role="alert">
+            <p className="col-span-full text-md leading-[1.4] font-bold text-must empty:hidden" role="alert">
               {error}
             </p>
-            <button className="btn" disabled={checking}>
+            <button className="btn col-span-full" disabled={checking}>
               {checking ? "Checking" : "Use this airplane"}
             </button>
             <datalist id="models">
@@ -117,21 +139,23 @@ export function AirplanePicker({ open, setOpen, flow, onChange }: Props) {
               ))}
             </datalist>
           </form>
-          {samples.length > 0 && <h3>Or try a sample</h3>}
+          {samples.length > 0 && <h3 className="px-3.5 pt-2.5 pb-1.5 text-base">Or try a sample</h3>}
           <ul>
-            {samples.map((sample) => (
-              <li key={sample.serial}>
-                <button
-                  type="button"
-                  aria-pressed={
-                    sample.serial === airplane.serial && sample.model === airplane.model
-                  }
-                  onClick={() => choose(sample)}
-                >
-                  <Name airplane={sample} />
-                </button>
-              </li>
-            ))}
+            {samples.map((sample) => {
+              const chosen = sample.serial === airplane.serial && sample.model === airplane.model;
+              return (
+                <li key={sample.serial} className="border-t border-line">
+                  <button
+                    type="button"
+                    className={`flex min-h-12.5 w-full items-center gap-3 px-3.5 py-1 leading-[1.3] hover:bg-tint ${chosen ? "bg-field" : ""}`}
+                    aria-pressed={chosen}
+                    onClick={() => choose(sample)}
+                  >
+                    <Name airplane={sample} />
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       )}
@@ -144,7 +168,7 @@ function Name({ airplane }: { airplane: Airplane }) {
   const paint = paintOf(airplane.serial);
   return (
     <>
-      <svg viewBox="0 0 30 26" aria-hidden="true">
+      <svg className="h-7 w-8 flex-none" viewBox="0 0 30 26" aria-hidden="true">
         <path d="M2 25 L15 2 H25 L28 25Z" fill="#fff" stroke="#1b2418" strokeWidth="1.5" />
         <path d="M8.6 13.4 L12 7.4 H25.8 L26.5 13.4Z" fill={paint.main} />
         <path d="M7 16.3 L8.6 13.4 H26.5 L26.9 16.3Z" fill={paint.stripe} />

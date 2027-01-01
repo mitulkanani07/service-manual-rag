@@ -2,6 +2,11 @@ import { type RefObject, useEffect } from "react";
 
 const MIN_WIDTH = 900;
 
+/** The elements that the line needs have a data-proof with their name. */
+type Proof = "desk" | "bar" | "source" | "paragraph" | "view";
+const find = (root: ParentNode | null, name: Proof) =>
+  root?.querySelector<HTMLElement>(`[data-proof=${name}]`);
+
 /** Draws the line from the open source button to the marked paragraph, and keeps the green side as
  * high as the free space above the question bar. Both follow every scroll, so this changes the
  * elements directly and does not draw the whole page again. */
@@ -11,16 +16,16 @@ export function useProofLine(area: RefObject<HTMLElement | null>, line: RefObjec
     const draw = () => {
       waiting = 0;
       const root = area.current;
-      const desk = root?.querySelector<HTMLElement>(".desk");
+      const desk = find(root, "desk");
       if (!root || !desk || !line.current) return;
-      const bar = document.querySelector<HTMLElement>(".dock")?.offsetHeight ?? 0;
+      const bar = find(document, "bar")?.offsetHeight ?? 0;
       const outer = root.getBoundingClientRect();
       const bottom = innerHeight - bar;
       desk.style.height = innerWidth > MIN_WIDTH ? `${bottom - Math.max(0, outer.top)}px` : "";
 
-      const button = root.querySelector(".src.now")?.getBoundingClientRect();
-      const box = root.querySelector(".page .box.first")?.getBoundingClientRect();
-      const view = root.querySelector(".view")?.getBoundingClientRect();
+      const button = find(root, "source")?.getBoundingClientRect();
+      const box = find(root, "paragraph")?.getBoundingClientRect();
+      const view = find(root, "view")?.getBoundingClientRect();
       const from = button ? button.top + button.height / 2 : -1;
       const visible = button && box && view && from >= 0 && from <= bottom && innerWidth > MIN_WIDTH;
       if (!visible) return line.current.removeAttribute("d");
@@ -40,7 +45,7 @@ export function useProofLine(area: RefObject<HTMLElement | null>, line: RefObjec
     // The page of the PDF appears later than the answer, and it changes the size of the view.
     const watch = new MutationObserver(plan);
     if (area.current) {
-      watch.observe(area.current, { childList: true, subtree: true, attributeFilter: ["class"] });
+      watch.observe(area.current, { childList: true, subtree: true, attributeFilter: ["data-proof"] });
     }
     addEventListener("scroll", plan, { passive: true, capture: true });
     addEventListener("resize", plan);

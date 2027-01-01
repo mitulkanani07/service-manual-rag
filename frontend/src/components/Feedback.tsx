@@ -12,7 +12,7 @@ export function Feedback({ runId }: { runId: string }) {
       (error: Error) => setMessage(error.message),
     );
   return (
-    <p className="feedback" role="status">
+    <p className="flex items-center gap-3.5" role="status">
       {message || (
         <>
           Did this help?

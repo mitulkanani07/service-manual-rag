@@ -1,3 +1,5 @@
+import { QuestionRows } from "./QuestionRows";
+
 type Props = { title: string; list: string[]; onAsk: (question: string) => void };
 
 /** Short rows below an answer or an error. A click asks the question. */
@@ -6,13 +8,7 @@ export function NextQuestions({ title, list, onAsk }: Props) {
   return (
     <div>
       <h3>{title}</h3>
-      <ul className="tries small">
-        {list.map((question) => (
-          <li key={question}>
-            <button onClick={() => onAsk(question)}>{question}</button>
-          </li>
-        ))}
-      </ul>
+      <QuestionRows small rows={list.map((question) => ({ question, onAsk: () => onAsk(question) }))} />
     </div>
   );
 }

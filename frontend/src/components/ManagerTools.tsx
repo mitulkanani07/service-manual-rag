@@ -5,6 +5,8 @@ import { call, type Document, type Link as Replacement, type Role, sendJson } fr
 import { day, sentence } from "@/lib/text";
 import { PdfLink } from "./PdfLink";
 
+const FIELD = "min-h-12 rounded-sm border-2 border-ink bg-paper px-2.5 text-base";
+
 type Common = { role: Role; onChange: () => void };
 
 /** Runs one change. While it runs, its buttons are off. Its error stays on the screen. */
@@ -47,25 +49,35 @@ export function Upload({ role, onChange }: Common) {
   };
 
   return (
-    <section>
+    <section className="not-first:mt-11">
       <h2>Add a document</h2>
-      <p className="quiet">
+      <p className="mt-1 text-md text-quiet">
         A newer file with the same number takes the place of the old one. Gemini reads the file.
         This takes up to a minute and costs a few cents.
       </p>
-      <form className="upload" onSubmit={submit}>
-        <label>
+      <form
+        className="mt-3.5 mb-2.5 flex flex-wrap items-end gap-x-6 gap-y-3.5 bg-field px-5 py-4.5"
+        onSubmit={submit}
+      >
+        <label className="grid gap-1 text-sm">
           PDF, at most 20 MB
-          <input type="file" name="file" accept="application/pdf" required disabled={busy} />
+          <input
+            className={`${FIELD} file:mr-3.5 file:h-11 file:font-bold file:underline`}
+            type="file"
+            name="file"
+            accept="application/pdf"
+            required
+            disabled={busy}
+          />
         </label>
-        <label>
+        <label className="grid gap-1 text-sm">
           Who may read it?
-          <select name="access_level" defaultValue="technician" disabled={busy}>
+          <select className={FIELD} name="access_level" defaultValue="technician" disabled={busy}>
             <option value="technician">Everyone</option>
             <option value="manager">Only managers</option>
           </select>
         </label>
-        <button className="btn" disabled={busy}>
+        <button className="btn min-h-12" disabled={busy}>
           {busy ? "Gemini is reading it" : "Add document"}
         </button>
       </form>
@@ -88,8 +100,8 @@ export function DeleteDocument({ document, role, onChange }: Common & { document
     );
   }
   return (
-    <button className="link remove" onClick={() => setAsking(true)}>
-      Delete<span className="hidden-text"> {document.doc_code}</span>
+    <button className="link mt-3.75 min-h-6 justify-end" onClick={() => setAsking(true)}>
+      Delete<span className="sr-only"> {document.doc_code}</span>
     </button>
   );
 }
@@ -101,8 +113,12 @@ function DeleteQuestion({ document, role, onChange, onClose }: QuestionProps) {
   const remove = () =>
     run(() => call(`/api/documents/${document.id}`, role, { method: "DELETE" }));
   return (
-    <div className="question" role="group" aria-label={`Delete ${document.doc_code}`}>
-      <p>Delete {document.doc_code} with all its text? This cannot be undone.</p>
+    <div
+      className="col-span-full mb-3.5 flex flex-wrap items-center gap-x-6 gap-y-2 bg-field px-4.5 py-3.5"
+      role="group"
+      aria-label={`Delete ${document.doc_code}`}
+    >
+      <p className="font-bold">Delete {document.doc_code} with all its text? This cannot be undone.</p>
       <button className="btn" disabled={busy} onClick={remove}>
         Delete it
       </button>
@@ -119,18 +135,24 @@ export function ReviewDocument({ document, role, onChange }: Common & { document
   const { card } = document;
   const url = `/api/documents/${document.id}`;
   return (
-    <article className="review">
+    <article className="mt-4.5 grid gap-4 border-2 border-ink px-6 py-5.5">
       <h3>
         {document.doc_code}: {sentence(document.title)}
       </h3>
       <Problems lines={document.ingest_error?.split("\n") ?? []} />
-      <dl>
+      <dl className="grid gap-3">
         <Fact name="Counts from">{day(document.effective_on)}</Fact>
         <Fact name="Readers">
           {document.access_level === "manager" ? "Only managers" : "Everyone"}
         </Fact>
         <Fact name="Airplanes">
-          <ul>{document.airplanes?.map((line) => <li key={line}>{line}</li>)}</ul>
+          <ul className="columns-2">
+            {document.airplanes?.map((line) => (
+              <li key={line} className="not-first:mt-1.5">
+                {line}
+              </li>
+            ))}
+          </ul>
         </Fact>
         {card?.short && (
           <Fact name="Short text">
@@ -142,8 +164,9 @@ export function ReviewDocument({ document, role, onChange }: Common & { document
           <Fact name="All steps">
             <ol>
               {card.actions.map((action, i) => (
-                <li key={i}>
-                  {action.section_ref} {action.do} <small>Deadline: {action.deadline}</small>
+                <li key={i} className="not-first:mt-1.5">
+                  {action.section_ref} {action.do}{" "}
+                  <small className="text-quiet">Deadline: {action.deadline}</small>
                 </li>
               ))}
             </ol>
@@ -166,12 +189,12 @@ export function ReviewDocument({ document, role, onChange }: Common & { document
 
 export function ReviewLink({ link, role, onChange }: Common & { link: Replacement }) {
   return (
-    <article className="review">
+    <article className="mt-4.5 grid gap-4 border-2 border-ink px-6 py-5.5">
       <h3>
         Does notice {link.new_code} replace notice {link.old_code}?
       </h3>
       <Problems lines={link.problems} />
-      <dl>
+      <dl className="grid gap-3">
         <Fact name="Topic">{sentence(link.title)}</Fact>
         <Fact name="The new notice says">
           {link.proof ? <q>{link.proof}</q> : "Nothing about the old notice was found."}
@@ -201,7 +224,7 @@ function Decide({ url, role, onChange, yes, blocked, children }: DecideProps) {
   const decide = (decision: "approve" | "reject") =>
     run(() => sendJson(url, role, "PATCH", { decision }));
   return (
-    <div className="acts">
+    <div className="mt-4.5 flex flex-wrap gap-x-6.5 gap-y-1.5">
       <button className="btn" disabled={busy || blocked} onClick={() => decide("approve")}>
         {yes}
       </button>
@@ -216,8 +239,8 @@ function Decide({ url, role, onChange, yes, blocked, children }: DecideProps) {
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div>
-      <dt>{name}</dt>
+    <div className="grid grid-cols-[170px_minmax(0,1fr)] gap-x-6 gap-y-0.5">
+      <dt className="text-quiet">{name}</dt>
       <dd>{children}</dd>
     </div>
   );
@@ -225,7 +248,7 @@ function Fact({ name, children }: { name: string; children: ReactNode }) {
 
 const Problem = ({ text }: { text: string }) =>
   text ? (
-    <p className="bad" role="alert">
+    <p className="border-l-5 border-must pl-3.5 font-bold" role="alert">
       {text}
     </p>
   ) : null;
@@ -233,9 +256,9 @@ const Problem = ({ text }: { text: string }) =>
 function Problems({ lines }: { lines: string[] }) {
   if (!lines.length) return null;
   return (
-    <div className="bad">
+    <div className="border-l-5 border-must pl-3.5 font-bold">
       Please look at this first:
-      <ul>
+      <ul className="font-normal">
         {lines.map((line) => (
           <li key={line}>{line}</li>
         ))}

@@ -115,6 +115,21 @@ a rule opens. All movement is off for people who ask for less motion.
 
 1440, 1280, 1024, 820, 600 and 375 px wide, with no sideways scroll. Click targets are at least 24 px apart.
 
+## How to write styles
+
+Use Tailwind classes in the component. Write CSS in `src/app/globals.css` only if Tailwind has no class
+for it.
+
+- **Values** come from `@theme` in that file: `bg-field`, `text-quiet`, `px-pad`. One step of spacing is
+  4 px, so `p-3` is 12 px.
+- **Text sizes** are our own, and `text-xs` (13 px) is the smallest: `xs` 13, `sm` 14, `md` 15, `base` 16,
+  `lg` 17, `xl` 18, `2xl` 19. Plain `h1`, `h2` and `h3` already have their size.
+- **Small windows:** write the wide window first, then `max-wide:` (up to 1340 px), `max-desktop:` (1240),
+  `max-laptop:` (1180), `max-tablet:` (900) and `max-phone:` (720). `sm:`, `md:` and `lg:` do not exist.
+- **Shared looks:** `btn` and `link`. A class next to them wins: `btn min-h-13`. If several elements
+  repeat together, make a component, such as `PageHead`, `Remark`, `QuestionRows`, `AskBar` or `Swatch`.
+- **`data-proof`** marks the elements that the line on "Ask" needs. It is not a style, so do not remove it.
+
 ## Limits
 
 - The drawing shows a high-wing airplane like the 172. The places are approximate.

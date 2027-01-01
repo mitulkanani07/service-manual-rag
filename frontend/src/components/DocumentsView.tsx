@@ -44,36 +44,38 @@ export function DocumentsView() {
 
   return (
     <main>
-      <section className="dochead">
+      <section className="-mt-px flex flex-wrap items-end justify-between gap-x-10 gap-y-4.5 bg-field px-pad pt-6.5 pb-8.5">
         <div>
           <h1>{title}</h1>
           {error ? (
-            <p role="alert">
+            <p className="mt-3 max-w-[36em] text-xl" role="alert">
               {error}{" "}
               <button className="link" onClick={reload}>
                 Try again
               </button>
             </p>
           ) : (
-            <p>Every answer comes from these papers. Click one to read the original PDF.</p>
+            <p className="mt-3 max-w-[36em] text-xl">
+              Every answer comes from these papers. Click one to read the original PDF.
+            </p>
           )}
         </div>
         <RoleSwitch title="Show what this person may read" />
       </section>
 
-      <div className="docs">
+      <div className="px-pad pt-8.5 pb-18">
         {mayChange && data && <Upload role={role} onChange={changed} />}
         {manager && saved && (
-          <section>
+          <section className="not-first:mt-11">
             <h2>Papers cannot be added in this demo.</h2>
-            <p>Gemini reads each new paper, and that needs a Gemini API key.</p>
+            <p className="mt-1">Gemini reads each new paper, and that needs a Gemini API key.</p>
           </section>
         )}
 
         {manager && (waiting.length > 0 || (links.data?.length ?? 0) > 0) && (
-          <section>
+          <section className="not-first:mt-11">
             <h2>Waiting for your decision</h2>
-            <p className="quiet">
+            <p className="mt-1 text-md text-quiet">
               Gemini read these papers. The app does not use them until a person says that
               everything is correct.
             </p>
@@ -124,10 +126,10 @@ export function DocumentsView() {
 function Group({ title, text, rows }: { title: string; text: string; rows: React.ReactNode[] }) {
   if (!rows.length) return null;
   return (
-    <section>
+    <section className="not-first:mt-11">
       <h2>{title}</h2>
-      <p className="quiet">{text}</p>
-      <ul>{rows}</ul>
+      <p className="mt-1 text-md text-quiet">{text}</p>
+      <ul className="mt-3.5 border-b-2 border-ink">{rows}</ul>
     </section>
   );
 }
@@ -151,34 +153,36 @@ function Row({ document, others, mayChange, third, role, onChange }: RowProps) {
   const twins = others.includes(document) && others.filter((d) => nameOf(d) === name).length > 1;
   const serials = twins ? serialsOf(document) : [];
   return (
-    <li className={mayChange ? "managed" : ""}>
+    <li
+      className={`border-t-2 border-ink ${mayChange ? "grid grid-cols-[minmax(0,1fr)_62px] items-start gap-x-6.5" : ""}`}
+    >
       <PdfLink
-        className={document.replaced_by ? "gone" : ""}
+        className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1.3fr)_minmax(0,1.1fr)_110px] items-baseline gap-x-6 gap-y-0.5 py-3.75 no-underline hover:bg-tint hover:shadow-row max-tablet:grid-cols-[minmax(0,1fr)_auto]"
         documentId={document.id}
         role={role}
         secret={document.access_level === "manager"}
       >
         <span>
-          <b>{name}</b>
-          {title.toLowerCase() !== name.toLowerCase() && <small>{title}</small>}
+          <b className={document.replaced_by ? "font-normal" : ""}>{name}</b>
+          {title.toLowerCase() !== name.toLowerCase() && <small className="text-quiet">{title}</small>}
         </span>
-        <span className="quiet">
+        <span className="text-md text-quiet max-tablet:col-1">
           {serials.length > 0
             ? serials.map((text) => (
-                <span className="ser" key={text}>
+                <span className="block whitespace-nowrap" key={text}>
                   {text}
                 </span>
               ))
             : airplanesOf(document)}
         </span>
-        <span className="quiet">
+        <span className="text-md text-quiet max-tablet:col-1">
           {third.map((text) => (
-            <span className="ser" key={text}>
+            <span className="block whitespace-nowrap" key={text}>
               {text}
             </span>
           ))}
         </span>
-        <u>Open PDF</u>
+        <u className="text-right max-tablet:col-2 max-tablet:row-1">Open PDF</u>
       </PdfLink>
       {mayChange && <DeleteDocument document={document} role={role} onChange={onChange} />}
     </li>

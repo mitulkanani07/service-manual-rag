@@ -53,30 +53,49 @@ export function PlaneView(props: Props) {
   return (
     <svg
       ref={svg}
-      className={`plane ${rolling ? "taxi" : ""}`}
+      className={`relative block h-auto w-full max-desktop:col-span-full max-desktop:mt-2.5 max-phone:mt-1.5 max-phone:ml-[-3%] max-phone:w-[200%] ${rolling ? "motion-safe:animate-taxi" : ""}`}
       onAnimationEnd={onStopped}
       viewBox={view.join(" ")}
       role="group"
       aria-label="Drawing of the airplane. The labels show the rough place of each part that has a rule."
     >
       <PlaneDrawing serial={airplane.serial} paint={paintOf(airplane.serial)} marks={marksOf(notices)} />
-      {labels.map(({ notice, name, x, y, width, height, line }) => (
-        <g
-          key={notice.doc_code}
-          className={`lab ${markOf(notice)} ${open === notice.doc_code ? "now" : ""}`}
-          role="button"
-          tabIndex={0}
-          aria-label={`${name}: show the rule`}
-          onClick={() => onOpen(notice.doc_code)}
-          onKeyDown={key(notice.doc_code)}
-        >
-          <line {...line} />
-          <rect rx="5" x={x} y={y} width={width} height={height} />
-          <text x={x + size * 0.65} y={y + height * 0.67} fontSize={size}>
-            {name}
-          </text>
-        </g>
-      ))}
+      {labels.map(({ notice, name, x, y, width, height, line }) => {
+        const maybe = markOf(notice) === "maybe";
+        const look = maybe
+          ? "fill-paper stroke-ink [stroke-dasharray:7_5] group-focus-visible:[stroke-dasharray:none]"
+          : "fill-must stroke-paper group-focus-visible:stroke-ink";
+        const edge = open === notice.doc_code ? "stroke-7" : "stroke-3 group-hover:stroke-7";
+        return (
+          <g
+            key={notice.doc_code}
+            className="group cursor-pointer focus-visible:outline-none"
+            role="button"
+            tabIndex={0}
+            aria-label={`${name}: show the rule`}
+            onClick={() => onOpen(notice.doc_code)}
+            onKeyDown={key(notice.doc_code)}
+          >
+            <line className="stroke-paper stroke-[3.5]" {...line} />
+            <rect
+              className={`${look} ${edge} group-focus-visible:stroke-8`}
+              rx="5"
+              x={x}
+              y={y}
+              width={width}
+              height={height}
+            />
+            <text
+              className={`font-bold ${maybe ? "fill-ink" : "fill-paper"}`}
+              x={x + size * 0.65}
+              y={y + height * 0.67}
+              fontSize={size}
+            >
+              {name}
+            </text>
+          </g>
+        );
+      })}
     </svg>
   );
 }

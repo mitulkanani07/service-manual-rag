@@ -9,6 +9,7 @@ import { AnswerText, letter } from "./AnswerText";
 import { CompareBasic } from "./CompareBasic";
 import { Feedback } from "./Feedback";
 import { NextQuestions } from "./NextQuestions";
+import { Remark } from "./Remark";
 
 type Props = {
   turn: Turn;
@@ -22,6 +23,10 @@ type Props = {
   more: string[];
   onAsk: (question: string) => void;
 };
+
+/** One question with its answer. The last one is as high as the window, so it can start at the top. */
+export const TURN =
+  "grid content-start gap-5 border-ink pt-7 pr-[clamp(20px,3.4vw,56px)] pb-7.5 pl-pad not-first:border-t-2 not-first:last:min-h-[calc(100vh-84px)] max-tablet:px-pad max-tablet:not-first:last:min-h-0";
 
 const plain = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
 
@@ -44,29 +49,29 @@ export function TurnView(props: Props) {
   const paperOf = (code: string) => (code.startsWith("SHOP") ? nameOf(code) : `Notice ${code}`);
 
   return (
-    <article className="turn">
+    <article className={TURN}>
       <div>
-        <Title>{turn.question}</Title>
+        <Title className="text-question">{turn.question}</Title>
         {meant && plain(meant) !== plain(turn.question) && (
-          <p className="quiet">Understood as: {meant}</p>
+          <p className="mt-2 text-md text-quiet">Understood as: {meant}</p>
         )}
       </div>
 
       <AnswerText text={turn.answer} citations={citations} now={now} onSource={onSource} />
 
       {[...conditions].map(([code, condition]) => (
-        <div className="older" key={code}>
-          <b>{paperOf(code)} counts only if you have this part.</b>
-          <p>{condition}</p>
-        </div>
+        <Remark key={code} title={`${paperOf(code)} counts only if you have this part.`}>
+          {condition}
+        </Remark>
       ))}
 
-      <div className="srcs">
+      <div className="grid justify-items-start gap-2">
         <p>{sourcesTitle(answered, citations.length)}</p>
         {citations.map((citation, i) => (
           <button
             key={citation.source}
-            className={`src ${now === i ? "now" : ""}`}
+            className={sourceLook(now === i)}
+            data-proof={now === i ? "source" : undefined}
             aria-pressed={now === i}
             onClick={() => onSource(i)}
           >
@@ -75,23 +80,20 @@ export function TurnView(props: Props) {
           </button>
         ))}
         {!citations.length && (
-          <button className={`src ${now === 0 ? "now" : ""}`} onClick={() => onSource(0)}>
+          <button className={sourceLook(now === 0)} onClick={() => onSource(0)}>
             Show what was searched
           </button>
         )}
       </div>
 
       {newer.map((notice) => (
-        <div className="older" key={notice.doc_code}>
-          <b>Be careful with the old notice.</b>
-          <p>
-            Notice {notice.replaces?.join(" and ")} was replaced by notice {notice.doc_code} on{" "}
-            {day(notice.effective_on)}. It was not used for this answer.
-          </p>
-        </div>
+        <Remark key={notice.doc_code} title="Be careful with the old notice.">
+          Notice {notice.replaces?.join(" and ")} was replaced by notice {notice.doc_code} on{" "}
+          {day(notice.effective_on)}. It was not used for this answer.
+        </Remark>
       ))}
 
-      <div className="after">
+      <div className="flex flex-wrap items-center gap-x-6.5">
         <Link className="link" href={`/runs/${turn.runId}`}>
           How was this answer made?
         </Link>
@@ -103,6 +105,9 @@ export function TurnView(props: Props) {
     </article>
   );
 }
+
+const sourceLook = (now: boolean) =>
+  `min-h-11 rounded-sm px-3.5 py-1 font-bold ${now ? "bg-ink text-paper" : "bg-field hover:bg-field-dark"}`;
 
 function sourcesTitle(answered: boolean, count: number) {
   if (!count) return "Try other words, or the name of the part.";

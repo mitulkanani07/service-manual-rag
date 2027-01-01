@@ -12,10 +12,13 @@ import { questionAbout, sentence, shortOf } from "@/lib/text";
 import { useProofLine } from "@/lib/useProofLine";
 import { AirplanePicker } from "./AirplanePicker";
 import { AnswerText } from "./AnswerText";
+import { AskBar } from "./AskBar";
 import { NextQuestions } from "./NextQuestions";
+import { QuestionRows } from "./QuestionRows";
+import { Remark } from "./Remark";
 import { RoleSwitch } from "./RoleSwitch";
 import { SourceViewer } from "./SourceViewer";
-import { TurnView } from "./TurnView";
+import { TURN, TurnView } from "./TurnView";
 
 export function Ask() {
   const airplane = airplaneStore.useValue();
@@ -59,7 +62,7 @@ export function Ask() {
   const liveQuestion = live?.question;
   useEffect(() => {
     if (!liveQuestion) return;
-    const all = area.current?.querySelectorAll(".turn");
+    const all = area.current?.querySelectorAll("article");
     if (all && all.length > 1) scrollTo(all[all.length - 1]);
     else window.scrollTo(0, 0);
   }, [liveQuestion]);
@@ -87,33 +90,40 @@ export function Ask() {
   const showSource = (turn: number, source: number) => {
     setPicked({ turns: turns.length, turn, source });
     // On a phone the page stands below the answer.
-    if (innerWidth <= 900) scrollTo(area.current?.querySelector(".desk"));
+    if (innerWidth <= 900) scrollTo(area.current?.querySelector("[data-proof=desk]"));
   };
 
   return (
-    <main className="chat">
-      <section className="band">
+    <main className="flex min-h-[calc(100vh-92px)] flex-col">
+      {/* The title gets its own line, because the two switches beside it never shrink. */}
+      <section className="-mt-px flex items-end justify-between gap-x-10 gap-y-3.5 bg-field px-pad pt-3.5 pb-5 max-tablet:flex-wrap max-phone:flex-col max-phone:flex-nowrap max-phone:items-stretch">
         {talking ? (
-          <button className="link" onClick={startAgain}>
+          <button
+            className="link mr-auto min-h-14 max-tablet:flex-[1_0_100%] max-phone:min-h-11 max-phone:flex-none"
+            onClick={startAgain}
+          >
             Start a new question
           </button>
         ) : (
-          <div>
+          <div className="mr-auto max-tablet:flex-[1_0_100%] max-phone:flex-none">
             <h1>What do you want to know?</h1>
-            <p>
+            <p className="mt-2.5 text-xl">
               {saved
                 ? "Click one of these questions. The answers are saved."
                 : "Type a question below, or click one of these."}
             </p>
           </div>
         )}
-        <RoleSwitch title="You ask as" />
+        <RoleSwitch tall title="You ask as" />
         <AirplanePicker flow open={picking} setOpen={setPicking} />
       </section>
 
       {talking ? (
-        <div className="ask" ref={area}>
-          <div className="thread">
+        <div
+          className="relative grid min-h-[calc(100vh-84px)] flex-1 grid-cols-2 border-t-2 border-ink before:col-2 before:row-1 before:bg-field max-tablet:min-h-0 max-tablet:grid-cols-1 max-tablet:before:hidden"
+          ref={area}
+        >
+          <div className="col-1 row-1">
             {turns.map((turn, i) => (
               <TurnView
                 key={turn.runId}
@@ -142,7 +152,11 @@ export function Ask() {
               />
             )}
           </div>
-          <section className="desk" aria-label="The original page">
+          <section
+            className="sticky top-0 col-2 row-1 flex h-[60vh] flex-col gap-3.5 self-start overflow-auto bg-field pt-7 pr-pad pb-6.5 pl-[clamp(28px,4vw,64px)] max-tablet:relative max-tablet:col-1 max-tablet:row-2 max-tablet:px-pad"
+            data-proof="desk"
+            aria-label="The original page"
+          >
             {open && (
               <SourceViewer
                 key={`${open.runId} ${now.source}`}
@@ -154,73 +168,61 @@ export function Ask() {
               />
             )}
           </section>
-          <svg className="wire" aria-hidden="true">
-            <path ref={line} />
+          <svg
+            className="pointer-events-none absolute inset-0 z-3 size-full overflow-visible max-tablet:hidden"
+            aria-hidden="true"
+          >
+            <path className="fill-none stroke-ink stroke-3" ref={line} />
           </svg>
         </div>
       ) : (
-        <div className="ask one">
-          <section className="turn">
+        <div className="relative grid flex-1 content-start border-t-2 border-ink">
+          <section className="grid content-start gap-5 px-pad pt-7 pb-7.5">
             <h2>
               {ready && !first.length
                 ? "No answer is saved for this airplane."
                 : "Questions for this airplane"}
             </h2>
-            <ul className="tries">
-              {(ready ? first : []).map((question) => (
-                <li key={question}>
-                  <button onClick={() => ask(question)}>
-                    {question}
-                    <u>Ask</u>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <QuestionRows
+              rows={(ready ? first : []).map((question) => ({ question, onAsk: () => ask(question) }))}
+            />
             {saved && (
               <>
                 <h2>Questions for other airplanes</h2>
-                <ul className="tries">
-                  {savedElsewhere(saved, airplane).map((other) => (
-                    <li key={other.question}>
-                      <button onClick={() => askElsewhere(other)}>
-                        <span>
-                          {other.question}
-                          <small>
-                            Cessna {other.model}, serial number {other.serial}
-                          </small>
-                        </span>
-                        <u>Ask</u>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                <QuestionRows
+                  rows={savedElsewhere(saved, airplane).map((other) => ({
+                    question: other.question,
+                    about: (
+                      <>
+                        Cessna {other.model}, serial number {other.serial}
+                      </>
+                    ),
+                    onAsk: () => askElsewhere(other),
+                  }))}
+                />
               </>
             )}
           </section>
         </div>
       )}
 
-      <form className="apron dock" onSubmit={submit}>
-        <label htmlFor="question">{turns.length ? "Ask a follow-up question" : "Ask a question"}</label>
-        <input
-          id="question"
-          ref={field}
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          autoComplete="off"
-          maxLength={500}
-          placeholder={
-            saved
-              ? "Only saved questions"
-              : turns.length
-                ? "The app remembers your earlier questions"
-                : "For example: When must I check the seat rails?"
-          }
-        />
-        <button className="btn" disabled={busy}>
-          Ask
-        </button>
-      </form>
+      <AskBar
+        docked
+        id="question"
+        label={turns.length ? "Ask a follow-up question" : "Ask a question"}
+        ref={field}
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+        placeholder={
+          saved
+            ? "Only saved questions"
+            : turns.length
+              ? "The app remembers your earlier questions"
+              : "For example: When must I check the seat rails?"
+        }
+        busy={busy}
+        onSubmit={submit}
+      />
     </main>
   );
 }
@@ -243,28 +245,27 @@ function LiveTurn({ live, first, saved, onAsk, onWriteAgain, onChangeAirplane }:
   const otherAirplane = live.error?.startsWith("You selected");
   if (live.error?.startsWith(NOT_SAVED)) {
     return (
-      <article className="turn">
-        <Title>{live.question}</Title>
-        <div className="older" role="alert">
-          <b>The answer to this question is not saved.</b>
-          <p>{live.error}</p>
-        </div>
+      <article className={TURN}>
+        <Title className="text-question">{live.question}</Title>
+        <Remark alert title="The answer to this question is not saved.">
+          {live.error}
+        </Remark>
         <NextQuestions title="These questions have a saved answer" list={saved} onAsk={onAsk} />
       </article>
     );
   }
   return (
-    <article className="turn">
-      <Title>{live.question}</Title>
+    <article className={TURN}>
+      <Title className="text-question">{live.question}</Title>
       {live.error ? (
         <>
-          <div className="older" role="alert">
-            <b>
-              {otherAirplane ? "This question is about another airplane." : "This did not work."}
-            </b>
-            <p>{live.error}</p>
-          </div>
-          <div className="acts">
+          <Remark
+            alert
+            title={otherAirplane ? "This question is about another airplane." : "This did not work."}
+          >
+            {live.error}
+          </Remark>
+          <div className="mt-4.5 flex flex-wrap gap-x-6.5 gap-y-1.5">
             {otherAirplane && (
               <button className="btn" onClick={onChangeAirplane}>
                 Change the airplane
@@ -276,22 +277,28 @@ function LiveTurn({ live, first, saved, onAsk, onWriteAgain, onChangeAirplane }:
           </div>
         </>
       ) : (
-        <div className="live" role="status">
+        <div className="grid gap-4.5" role="status">
           {live.words ? (
             <>
               <AnswerText text={live.words.replace(/\[S[^\]]*$/, "")} />
-              <p className="quiet">Still writing and checking the numbers.</p>
+              <p className="text-md text-quiet">Still writing and checking the numbers.</p>
             </>
           ) : (
             <>
-              <ol className="wait">
-                {WAITING.map(({ name, title }) => (
-                  <li key={name} className={done.has(name) ? "done" : name === current ? "now" : ""}>
-                    {title}
-                  </li>
-                ))}
+              <ol className="grid gap-2.5 text-xl">
+                {WAITING.map(({ name, title }) => {
+                  const box = done.has(name) ? "before:bg-ink" : name === current ? "before:bg-field" : "";
+                  return (
+                    <li
+                      key={name}
+                      className={`flex items-center gap-3 before:size-3.5 before:rounded-xs before:border-2 before:border-ink ${box} ${name === current ? "font-bold" : "text-quiet"}`}
+                    >
+                      {title}
+                    </li>
+                  );
+                })}
               </ol>
-              <p className="quiet slow">The AI is slow right now. Please wait a little longer.</p>
+              <p className="mt-4.5 animate-late text-md text-quiet">The AI is slow right now. Please wait a little longer.</p>
             </>
           )}
         </div>

@@ -17,6 +17,14 @@ const HOLES = Array.from({ length: 11 }, (_, i) => (
   <circle key={i} cx={708 + i * 18} cy="552" r="2.6" fill="var(--color-inside-1)" />
 ));
 
+/** A part with a rule is red ("must") or white ("maybe"). The group of the part knows its mark. */
+const PART = "group fill-inside-5 data-[mark=maybe]:fill-paper data-[mark=must]:fill-inside-must";
+const INSIDE = "fill-inside-5 group-data-[mark=must]:fill-inside-must";
+const PIPE =
+  "fill-none stroke-inside-5 stroke-6 group-data-mark:stroke-9 group-data-[mark=maybe]:stroke-paper group-data-[mark=must]:stroke-inside-must";
+const HOLE = "fill-inside-1";
+const CUT = "fill-none stroke-inside-1 stroke-3";
+
 function Cylinder({ x }: { x: number }) {
   return (
     <>
@@ -48,9 +56,7 @@ function Wheel({ x, y, r }: { x: number; y: number; r: number }) {
 /** The cutaway drawing. 250 units are 1 metre, the nose is on the left, the ground is at y = 770.
  * Every part that a notice can talk about is a group, so the screen can mark it. */
 export function PlaneDrawing({ serial, paint, marks }: Props) {
-  const part = (name: Part, kind = "") => ({
-    className: `part ${kind} ${marks[name] ? `on ${marks[name]}` : ""}`,
-  });
+  const part = (name: Part) => ({ className: PART, "data-mark": marks[name] });
 
   return (
     <>
@@ -130,19 +136,19 @@ export function PlaneDrawing({ serial, paint, marks }: Props) {
         <rect x="478" y="414" width="26" height="22" rx="4" fill="var(--color-inside-5)" />
         <rect x="478" y="442" width="30" height="36" rx="7" fill="var(--color-inside-3)" />
         <path d="M452 530 C452 500 462 486 470 470" fill="none" stroke="var(--color-inside-4)" strokeWidth="7" />
-        <g {...part("hoses", "line")}>
-          <path d="M480 541 C508 541 510 512 494 474" />
+        <g {...part("hoses")}>
+          <path className={PIPE} d="M480 541 C508 541 510 512 494 474" />
         </g>
         <g {...part("servo")}>
           <rect x="428" y="526" width="50" height="28" rx="5" />
           <rect x="440" y="518" width="24" height="10" rx="2" />
-          <circle cx="453" cy="540" r="7" className="hole" />
+          <circle cx="453" cy="540" r="7" className={HOLE} />
         </g>
         <path d="M512 396 C520 388 522 384 526 372" fill="none" stroke="var(--color-inside-5)" strokeWidth="3" />
         <g {...part("oil")}>
           <rect x="494" y="388" width="22" height="28" rx="4" />
           <rect x="499" y="414" width="12" height="10" />
-          <path d="M494 398h22" className="cut" />
+          <path d="M494 398h22" className={CUT} />
         </g>
       </g>
       {/* space behind the engine */}
@@ -154,16 +160,16 @@ export function PlaneDrawing({ serial, paint, marks }: Props) {
         <rect x="612" y="402" width="22" height="20" rx="4" fill="var(--color-inside-3)" />
         <g {...part("breakers")}>
           <rect x="550" y="384" width="34" height="40" rx="3" />
-          <path d="M558 394h18M558 404h18M558 414h18" className="cut" />
+          <path d="M558 394h18M558 404h18M558 414h18" className={CUT} />
         </g>
         <g {...part("autopilot")}>
           <rect x="582" y="438" width="52" height="32" rx="3" />
-          <path d="M590 449h26M590 459h16" className="cut" />
+          <path d="M590 449h26M590 459h16" className={CUT} />
         </g>
         <path d="M584 480 L576 520 M576 520 L540 566" stroke="var(--color-inside-4)" strokeWidth="8" strokeLinecap="round" fill="none" />
         <path d="M568 502 Q582 506 596 522" stroke="var(--color-inside-5)" strokeWidth="9" strokeLinecap="round" fill="none" />
-        <g {...part("fuel", "line")}>
-          <path d="M540 512 C560 512 556 546 580 548 L660 548" />
+        <g {...part("fuel")}>
+          <path className={PIPE} d="M540 512 C560 512 556 546 580 548 L660 548" />
         </g>
       </g>
       {/* cabin */}
@@ -181,17 +187,17 @@ export function PlaneDrawing({ serial, paint, marks }: Props) {
         <rect x="860" y="538" width="26" height="9" rx="4" fill="var(--color-inside-5)" />
         <g {...part("rail")}>
           <rect x="694" y="546" width="210" height="13" rx="2" />{HOLES}</g>
-          <g {...part("maplight", "line")}>
-            <path d="M684 470 L684 346 L742 250" />
-            <rect x="690" y="306" width="24" height="26" rx="5" className="solid" />
+          <g {...part("maplight")}>
+            <path className={PIPE} d="M684 470 L684 346 L742 250" />
+            <rect x="690" y="306" width="24" height="26" rx="5" className={INSIDE} />
           </g>
         </g>
         {/* near strut, fitting, wing */}
         <g {...part("strut")}>
-          <path d="M676 566 L802 192 L824 192 L696 566Z" className="skin" />
+          <path d="M676 566 L802 192 L824 192 L696 566Z" className="fill-[#f4f4ee]" />
           <path d="M688 566 L814 192 L824 192 L696 566Z" fill="#1b2418" opacity=".16" />
-          <circle cx="685" cy="556" r="15" className="fit" />
-          <circle cx="685" cy="556" r="4.5" className="hole" />
+          <circle cx="685" cy="556" r="15" className="fill-[#cfd2c4] group-data-[mark=must]:fill-inside-must" />
+          <circle cx="685" cy="556" r="4.5" className={HOLE} />
         </g>
         <path d="M700 196 C716 178 820 166 920 170 C1010 174 1080 184 1128 199 L1116 208 L722 208 C708 207 698 204 700 196Z" fill="#aeb39c" />
         <path d="M682 176 C682 154 742 134 836 131 C950 128 1062 150 1150 183 L1138 189 C1010 186 860 188 722 190 C698 190 682 188 682 176Z" fill="url(#plane-wing-paint)" />

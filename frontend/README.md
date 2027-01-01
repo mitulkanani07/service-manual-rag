@@ -33,7 +33,7 @@ must also allow this page: set its `FRONTEND_ORIGIN`.
 | `src/app` | One small file for each address |
 | `src/components` | The screens and their parts |
 | `src/lib` | API calls, the conversation, the shared values and small helpers |
-| `src/styles` | One CSS file for each screen. `widths.css` holds all changes for smaller windows. |
+| `src/app/globals.css` | The only CSS file: colors, sizes and window widths for Tailwind, and the plain elements. All other styles are Tailwind classes in the components. |
 
 `npm run dev` and `npm run build` first copy the picture decoders of pdf.js to `public/pdfjs`. The
 drawings in the notices stay empty without them.

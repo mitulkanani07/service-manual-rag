@@ -8,22 +8,27 @@ type Props = {
   citations?: Citation[];
   now?: number;
   onSource?: (index: number) => void;
+  className?: string;
 };
 
 /** The answer as normal text elements. It is never inserted as HTML, because its words come from
  * documents and from a model. */
-export function AnswerText({ text, ...sources }: Props) {
+export function AnswerText({ text, className = "", ...sources }: Props) {
   const blocks: ReactNode[] = [];
   let items: ReactNode[] = [];
   const endList = () => {
-    if (items.length) blocks.push(<ol key={blocks.length}>{items}</ol>);
+    if (items.length) blocks.push(
+        <ol key={blocks.length} className="not-first:mt-3">
+          {items}
+        </ol>,
+      );
     items = [];
   };
   for (const line of text.trim().split(/\n+/)) {
     const item = line.match(/^\s*(?:(\d+)\.|[-*•]) (.*)/);
     if (item) {
       items.push(
-        <li key={items.length}>
+        <li key={items.length} className="grid grid-cols-[1.6em_1fr] not-first:mt-3">
           <b>{item[1] ?? "–"}</b>
           <span>
             <Line text={item[2]} {...sources} />
@@ -33,14 +38,14 @@ export function AnswerText({ text, ...sources }: Props) {
     } else {
       endList();
       blocks.push(
-        <p key={blocks.length}>
+        <p key={blocks.length} className="not-first:mt-3">
           <Line text={line} {...sources} />
         </p>,
       );
     }
   }
   endList();
-  return <div className="answer">{blocks}</div>;
+  return <div className={`max-w-[37em] text-xl leading-[1.6] ${className}`}>{blocks}</div>;
 }
 
 /** "**bold**" and "word [S1, S2]." One source needs no letters, because it is named under the
@@ -61,7 +66,7 @@ function Line({ text, citations = [], now, onSource }: Props) {
       return (
         <button
           key={n}
-          className={`cite ${now === index ? "now" : ""}`}
+          className={`ml-1 inline-grid h-6 min-w-6 place-items-center rounded-[3px] text-sm font-bold ${now === index ? "bg-ink text-paper" : "bg-field"}`}
           aria-label={`Source ${letter(index)}`}
           onClick={() => onSource?.(index)}
         >
@@ -71,7 +76,7 @@ function Line({ text, citations = [], now, onSource }: Props) {
     });
     // A letter stays on the same line as the word before it.
     return (
-      <span className="cited" key={i}>
+      <span className="whitespace-nowrap" key={i}>
         {word}
         {letters}
         {end}

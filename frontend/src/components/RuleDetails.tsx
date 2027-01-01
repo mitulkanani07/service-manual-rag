@@ -20,9 +20,9 @@ export function RuleDetails({ notice, role, onAsk }: Props) {
   const question = saved ? savedAbout(saved, airplane, notice.doc_code) : questionAbout(notice);
   const page = notice.rule_boxes?.[0]?.page ?? 1;
   return (
-    <div className="sheet">
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(300px,.62fr)] gap-x-[clamp(28px,5vw,84px)] gap-y-5 pt-1 pb-9.5 pl-9.5 motion-safe:animate-fade max-tablet:grid-cols-1 max-tablet:pl-0">
       <div>
-        <p className="why">
+        <p className="mb-6 max-w-[38em] text-xl">
           <b>Why:</b> {shortOf(notice).why}
         </p>
         {notice.only_if && (
@@ -32,16 +32,21 @@ export function RuleDetails({ notice, role, onAsk }: Props) {
           </>
         )}
         <h3>All steps from the notice</h3>
-        <ol className="steps">
+        <ol className="mt-1 [counter-reset:step]">
           {notice.card.actions.map((action, i) => (
-            <li key={i}>
+            <li
+              key={i}
+              className="relative border-line py-3 pl-8 [counter-increment:step] not-first:border-t before:absolute before:left-0 before:font-bold before:content-[counter(step)]"
+            >
               {action.do}
-              <small>Deadline: {action.deadline}</small>
-              {action.parts.length > 0 && <small>Parts: {action.parts.join(", ")}</small>}
+              <small className="mt-0.75 text-quiet">Deadline: {action.deadline}</small>
+              {action.parts.length > 0 && (
+                <small className="mt-0.75 text-quiet">Parts: {action.parts.join(", ")}</small>
+              )}
             </li>
           ))}
         </ol>
-        <div className="acts">
+        <div className="mt-4.5 flex flex-wrap gap-x-6.5 gap-y-1.5">
           {ready && question && (
             <button className="btn" onClick={() => onAsk(question)}>
               Ask about this
@@ -60,7 +65,7 @@ export function RuleDetails({ notice, role, onAsk }: Props) {
       </div>
       <figure>
         <CutOut notice={notice} role={role} />
-        <figcaption>
+        <figcaption className="mt-2 text-sm">
           The original text of notice {notice.doc_code}.{" "}
           <PdfLink documentId={notice.id} page={page} role={role}>
             Open the PDF, page {page}
@@ -84,9 +89,13 @@ function CutOut({ notice, role }: { notice: Notice; role: Role }) {
   const high = Math.min(bottom - top + 4, wide * 1.9);
   const scale = width / wide;
   return (
-    <div className="crop" ref={frame} style={{ aspectRatio: `${wide} / ${high}` }}>
+    <div
+      className="relative overflow-hidden border-2 border-ink"
+      ref={frame}
+      style={{ aspectRatio: `${wide} / ${high}` }}
+    >
       {width > 0 && (
-        <div style={{ position: "absolute", left: (8 - left) * scale, top: (1 - top) * scale }}>
+        <div className="absolute" style={{ left: (8 - left) * scale, top: (1 - top) * scale }}>
           <LazyPdfPage documentId={notice.id} role={role} page={page} scale={scale} />
         </div>
       )}

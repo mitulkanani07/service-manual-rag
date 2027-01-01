@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/Page/TextLayer.css";
 import { type Box, fileUrl, type Role, roleHeader } from "@/lib/api";
@@ -13,6 +13,8 @@ pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 ).toString();
 // The drawings in the notices are JBIG2 pictures. Without this decoder they stay empty.
 const OPTIONS = { wasmUrl: "/pdfjs/" };
+
+const NOTE = "min-w-[260px] p-4";
 
 type Props = {
   documentId: number;
@@ -47,38 +49,55 @@ export default function PdfPage(props: Props) {
     setMarks(found);
     onReady?.(box, box && inside(box));
   };
+  // react-pdf draws the text again when it gets a new function. findMarks is new in every render and
+  // starts a render itself, so react-pdf gets one that never changes. Otherwise this never ends.
+  const newest = useRef(findMarks);
+  useLayoutEffect(() => {
+    newest.current = findMarks;
+  });
+  const textIsReady = useCallback(() => newest.current(), []);
+
   const first = boxes.findIndex((box) => marks.some((mark) => isInside(mark, box)));
 
   return (
-    <div className="page" ref={paper}>
+    <div className="relative w-max" ref={paper}>
       <Document
         file={file}
         options={OPTIONS}
         suspense={false}
-        loading={<p className="note">Loading the original page</p>}
-        error={<p className="note">The original page could not be loaded. Is the backend running?</p>}
+        loading={<p className={NOTE}>Loading the original page</p>}
+        error={<p className={NOTE}>The original page could not be loaded. Is the backend running?</p>}
       >
         <Page
           pageNumber={page}
           scale={scale}
           suspense={false}
-          loading={<p className="note">Loading the original page</p>}
-          error={<p className="note">This page could not be shown.</p>}
+          loading={<p className={NOTE}>Loading the original page</p>}
+          error={<p className={NOTE}>This page could not be shown.</p>}
           renderAnnotationLayer={false}
           onLoadSuccess={({ originalWidth, originalHeight }) =>
             setSize([originalWidth, originalHeight])
           }
-          onRenderTextLayerSuccess={findMarks}
+          onRenderTextLayerSuccess={textIsReady}
         />
       </Document>
       {size && boxes.length > 0 && (
-        <svg viewBox={`0 0 ${size[0]} ${size[1]}`} aria-hidden="true">
-          <path className="shade" fillRule="evenodd" d={around(size, boxes)} />
+        <svg
+          className="absolute inset-0 size-full"
+          viewBox={`0 0 ${size[0]} ${size[1]}`}
+          aria-hidden="true"
+        >
+          <path className="fill-field/66" fillRule="evenodd" d={around(size, boxes)} />
           {marks.map((mark) => (
-            <rect key={mark.join()} className="number" {...rectOf(mark, 0.8)} />
+            <rect key={mark.join()} className="fill-field mix-blend-multiply" {...rectOf(mark, 0.8)} />
           ))}
           {boxes.map((box, i) => (
-            <rect key={box.join()} className={i === Math.max(0, first) ? "box first" : "box"} {...rectOf(box, 3)} />
+            <rect
+              key={box.join()}
+              className="fill-none stroke-ink stroke-3 [vector-effect:non-scaling-stroke]"
+              data-proof={i === Math.max(0, first) ? "paragraph" : undefined}
+              {...rectOf(box, 3)}
+            />
           ))}
         </svg>
       )}

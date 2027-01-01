@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${b612.variable} ${b612Mono.variable}`}>
-      <body>
+    <html lang="en" className={`${b612.variable} ${b612Mono.variable} scheme-light`}>
+      <body className="overflow-x-clip bg-paper text-base leading-[1.55] text-ink">
         <Header />
         {children}
       </body>

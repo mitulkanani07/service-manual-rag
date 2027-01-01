@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import type { Box, Document, Role } from "@/lib/api";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import type { Box, Citation, Document, Role } from "@/lib/api";
 import { joinBoxes, numbersIn } from "@/lib/boxes";
 import type { Turn } from "@/lib/session";
 import { lastStep } from "@/lib/steps";
@@ -13,15 +13,18 @@ type Props = { turn: Turn; source: number; role: Role; documents: Document[]; na
 
 /** The original page with the used paragraph. Trust comes from here, so it stands next to the
  * answer and not behind a link. */
-export function SourceViewer({ turn, source, role, documents, nameOf }: Props) {
-  const citation = turn.citations[source];
+export function SourceViewer({ source, ...rest }: Props) {
+  const citation = rest.turn.citations[source];
+  return citation ? <Proof citation={citation} {...rest} /> : <Searched {...rest} />;
+}
+
+function Proof({ citation, turn, role, documents, nameOf }: Omit<Props, "source"> & { citation: Citation }) {
   const [picked, setPicked] = useState<number | null>(null);
-  const [marked, setMarked] = useState(false);
+  // The paragraph to show, and a number of the answer inside it. Known when the text is ready.
+  const [place, setPlace] = useState<{ box?: Box; mark?: Box }>({});
   const view = useRef<HTMLDivElement>(null);
   const { width } = useSpace(view);
   const numbers = useMemo(() => numbersIn(turn.answer).map(({ value }) => value), [turn.answer]);
-
-  if (!citation) return <Searched turn={turn} role={role} documents={documents} nameOf={nameOf} />;
 
   const places = citation.boxes?.length
     ? citation.boxes
@@ -37,15 +40,17 @@ export function SourceViewer({ turn, source, role, documents, nameOf }: Props) {
   const scale = Math.min(2.35, (width - 44) / column);
   const secret = documents.find((d) => d.id === citation.document_id)?.access_level === "manager";
 
-  const goTo = (box: Box | undefined, mark: Box | undefined) => {
-    setMarked(Boolean(mark));
+  // Goes to the paragraph when the text is ready and when the window gets another width. Between
+  // that, the reader can scroll.
+  useLayoutEffect(() => {
+    const { box, mark } = place;
     if (!box || !view.current) return;
     view.current.scrollLeft = box[0] * scale - (width < 500 ? 14 : 28);
     view.current.scrollTop = Math.max(box[1] * scale - 24, mark ? mark[1] * scale - 110 : 0);
-  };
+  }, [place, scale, width]);
 
   let hint = "";
-  if (marked) hint = "The numbers from the answer are marked.";
+  if (place.mark) hint = "The numbers from the answer are marked.";
   else if (boxes.length) hint = "The used text is white.";
 
   return (
@@ -59,10 +64,15 @@ export function SourceViewer({ turn, source, role, documents, nameOf }: Props) {
           </PdfLink>
         </p>
         {pages.length > 1 && (
-          <p className="pages">
+          <p className="flex flex-wrap items-center gap-x-3.5">
             This text is on {pages.length} pages:
             {pages.map((n) => (
-              <button key={n} className="link" aria-pressed={n === page} onClick={() => setPicked(n)}>
+              <button
+                key={n}
+                className="link aria-pressed:no-underline"
+                aria-pressed={n === page}
+                onClick={() => setPicked(n)}
+              >
                 Page {n}
               </button>
             ))}
@@ -70,7 +80,8 @@ export function SourceViewer({ turn, source, role, documents, nameOf }: Props) {
         )}
       </div>
       <div
-        className="view"
+        className="relative flex-1 overflow-auto bg-field-pale max-tablet:h-[460px] max-tablet:flex-none"
+        data-proof="view"
         ref={view}
         tabIndex={0}
         role="region"
@@ -86,7 +97,7 @@ export function SourceViewer({ turn, source, role, documents, nameOf }: Props) {
             scale={scale}
             boxes={boxes}
             numbers={numbers}
-            onReady={goTo}
+            onReady={(box, mark) => setPlace({ box, mark })}
           />
         )}
       </div>
@@ -107,10 +118,15 @@ function Searched({ turn, role, documents, nameOf }: Omit<Props, "source">) {
           them.
         </p>
       </div>
-      <ul className="papers">
+      <ul className="border-b-2 border-ink">
         {papers.map((paper) => (
           <li key={paper.id}>
-            <PdfLink documentId={paper.id} role={role} secret={paper.access_level === "manager"}>
+            <PdfLink
+              className="flex justify-between gap-5 border-t-2 border-ink py-3.25 no-underline hover:bg-field-dark"
+              documentId={paper.id}
+              role={role}
+              secret={paper.access_level === "manager"}
+            >
               <b>{nameOf(paper.doc_code)}</b>
               <u>Open</u>
             </PdfLink>
