@@ -12,6 +12,10 @@
   margin-top: 10px;
   font-size: 18px;
 }
+.band > .role,
+.band > .pick {
+  flex: none;
+}
 .band .link {
   min-height: 56px;
 }
@@ -157,6 +161,7 @@
   box-shadow: -12px 0 var(--color-tint), 12px 0 var(--color-tint);
 }
 .tries small {
+  display: block;
   font-weight: 400;
   font-size: 14px;
   color: var(--color-quiet);

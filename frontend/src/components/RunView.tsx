@@ -45,6 +45,7 @@ export function RunView({ id }: { id: string }) {
         <p>
           Asked for a Cessna {run.model}, serial number {run.serial}, on {day(run.created_at)}.
           Answered in {seconds(run.latency_ms)} for ${Number(run.cost_usd).toFixed(4)}.
+          {run.trace.replay && " This is a saved answer, so showing it cost nothing."}
         </p>
       </section>
       <div className="run">

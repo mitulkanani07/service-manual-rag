@@ -16,6 +16,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 from pydantic import BaseModel, BeforeValidator, Field, StringConstraints
 
+from app import demo
 from app.config import settings
 from app.documents import (
     add_document,
@@ -50,6 +51,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     async with AsyncConnectionPool(
         settings.database_url, kwargs={"autocommit": True}, max_size=10, timeout=5, open=False
     ) as app.state.pool:
+        if settings.demo_mode:
+            async with app.state.pool.connection() as conn:
+                await demo.check_ready(conn)
         yield
 
 
@@ -92,6 +96,12 @@ def only_manager(role: Annotated[str, Depends(role_of)]) -> None:
         raise HTTPException(403, "Only a manager can do this.")
 
 
+def not_in_demo() -> None:
+    """Reading a new file needs Gemini, and the saved answers need their documents."""
+    if settings.demo_mode:
+        raise HTTPException(403, demo.READ_ONLY)
+
+
 def clean(text: object) -> object:
     return text.strip().upper() if isinstance(text, str) else text
 
@@ -99,6 +109,7 @@ def clean(text: object) -> object:
 Db = Annotated[AsyncConnection, Depends(connection)]
 Role = Annotated[str, Depends(role_of)]
 MANAGER = [Depends(only_manager)]
+CHANGE = [*MANAGER, Depends(not_in_demo)]
 # 172R, FRA150L, 210-5A, T337H-SP
 Model = Annotated[
     str,
@@ -146,11 +157,9 @@ async def ask(body: AskRequest, role: Role, request: Request) -> StreamingRespon
 
 async def answer_events(pool: AsyncConnectionPool, question: Ask, role: str) -> AsyncIterator[str]:
     """The answer starts with "200 OK", so a later problem can only be sent as an event."""
+    answer = demo.replay if settings.demo_mode else new_answer
     try:
-        async with (
-            pool.connection() as conn,
-            aclosing(run_pipeline(conn, question, role)) as events,
-        ):
+        async with aclosing(answer(pool, question, role)) as events:
             async for name, data in events:
                 yield as_event(name, data)
     except WrongInput as error:
@@ -161,6 +170,17 @@ async def answer_events(pool: AsyncConnectionPool, question: Ask, role: str) -> 
     except Exception:
         log.exception("A question failed")  # the details stay on the server
         yield as_event("error", {"message": GENERAL_ERROR})
+
+
+async def new_answer(
+    pool: AsyncConnectionPool, question: Ask, role: str
+) -> AsyncIterator[tuple[str, dict]]:
+    async with (
+        pool.connection() as conn,
+        aclosing(run_pipeline(conn, question, role)) as events,
+    ):
+        async for event in events:
+            yield event
 
 
 def as_event(name: str, data: dict) -> str:
@@ -186,6 +206,13 @@ async def give_feedback(run_id: UUID, body: Feedback, conn: Db, role: Role) -> N
         (body.value, run_id, role),
     )
     found(result.rowcount)
+
+
+@app.get("/api/demo")
+async def demo_questions(role: Role) -> dict:
+    """The screens offer only these questions in demo mode."""
+    on = settings.demo_mode
+    return {"demo": on, "questions": demo.questions_for(role) if on else []}
 
 
 # ---------- Airplanes and notices ----------
@@ -235,7 +262,7 @@ async def figure(figure_id: int, conn: Db, role: Role) -> FileResponse:
     return send_file(await figure_file(conn, figure_id, role))
 
 
-@app.post("/api/documents", status_code=201, dependencies=MANAGER)
+@app.post("/api/documents", status_code=201, dependencies=CHANGE)
 async def upload(
     file: UploadFile, conn: Db, access_level: Annotated[AccessLevel | None, Form()] = None
 ) -> dict:
@@ -250,7 +277,7 @@ async def upload(
     }
 
 
-@app.patch("/api/documents/{document_id}", dependencies=MANAGER)
+@app.patch("/api/documents/{document_id}", dependencies=CHANGE)
 async def review_document(document_id: int, body: Decision, conn: Db) -> dict:
     status = await decide_document(conn, document_id, body.decision == "approve")
     if not status:
@@ -258,7 +285,7 @@ async def review_document(document_id: int, body: Decision, conn: Db) -> dict:
     return {"ingest_status": status}
 
 
-@app.delete("/api/documents/{document_id}", status_code=204, dependencies=MANAGER)
+@app.delete("/api/documents/{document_id}", status_code=204, dependencies=CHANGE)
 async def remove_document(document_id: int, conn: Db) -> None:
     try:
         found(await delete_document(conn, document_id))
@@ -274,7 +301,7 @@ async def waiting_links(conn: Db) -> list[dict]:
     return [link for link in await load_links(conn) if link["review_status"] == "suggested"]
 
 
-@app.patch("/api/supersessions/{link_id}", dependencies=MANAGER)
+@app.patch("/api/supersessions/{link_id}", dependencies=CHANGE)
 async def review_link(link_id: int, body: Decision, conn: Db) -> dict:
     link = found(next((x for x in await load_links(conn) if x["id"] == link_id), None))
     status = {"approve": "approved", "reject": "rejected"}[body.decision]

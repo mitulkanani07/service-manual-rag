@@ -108,7 +108,7 @@ export type Run = {
   outcome: Outcome;
   answer: string;
   citations: Citation[];
-  trace: { steps: Step[] };
+  trace: { steps: Step[]; replay?: boolean }; // replay: a saved answer of the demo mode
   input_tokens: number;
   output_tokens: number;
   cost_usd: string;

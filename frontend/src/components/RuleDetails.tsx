@@ -3,6 +3,8 @@
 import { useRef, useState } from "react";
 import type { Notice, Role } from "@/lib/api";
 import { joinBoxes } from "@/lib/boxes";
+import { savedAbout, useDemo } from "@/lib/demo";
+import { airplaneStore } from "@/lib/session";
 import { questionAbout, shortOf } from "@/lib/text";
 import { useSpace } from "@/lib/useSpace";
 import { LazyPdfPage } from "./LazyPdfPage";
@@ -13,6 +15,9 @@ type Props = { notice: Notice; role: Role; onAsk: (question: string) => void };
 
 export function RuleDetails({ notice, role, onAsk }: Props) {
   const [comparing, setComparing] = useState(false);
+  const airplane = airplaneStore.useValue();
+  const { ready, saved } = useDemo(role);
+  const question = saved ? savedAbout(saved, airplane, notice.doc_code) : questionAbout(notice);
   const page = notice.rule_boxes?.[0]?.page ?? 1;
   return (
     <div className="sheet">
@@ -37,9 +42,11 @@ export function RuleDetails({ notice, role, onAsk }: Props) {
           ))}
         </ol>
         <div className="acts">
-          <button className="btn" onClick={() => onAsk(questionAbout(notice))}>
-            Ask about this
-          </button>
+          {ready && question && (
+            <button className="btn" onClick={() => onAsk(question)}>
+              Ask about this
+            </button>
+          )}
           {notice.replaces && (
             <button
               className="link"

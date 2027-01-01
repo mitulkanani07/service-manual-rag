@@ -8,6 +8,7 @@ import { day } from "@/lib/text";
 import { AnswerText, letter } from "./AnswerText";
 import { CompareBasic } from "./CompareBasic";
 import { Feedback } from "./Feedback";
+import { NextQuestions } from "./NextQuestions";
 
 type Props = {
   turn: Turn;
@@ -98,18 +99,7 @@ export function TurnView(props: Props) {
         <Feedback runId={turn.runId} />
       </div>
 
-      {more.length > 0 && (
-        <div>
-          <h3>Ask more about this</h3>
-          <ul className="tries small">
-            {more.map((question) => (
-              <li key={question}>
-                <button onClick={() => onAsk(question)}>{question}</button>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <NextQuestions title="Ask more" list={more} onAsk={onAsk} />
     </article>
   );
 }

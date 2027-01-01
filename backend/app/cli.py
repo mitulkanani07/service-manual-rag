@@ -14,11 +14,15 @@ from psycopg.types.json import Jsonb
 
 from app.config import settings
 from app.costs import cost_usd
+from app.demo import ANSWERS, QUESTIONS, record
+from app.demo import PIPELINES as DEMO_PIPELINES
 from app.documents import decide_document, load_documents
 from app.ingest import ingest_file, write_short
 from app.links import decide_link, load_links
 from app.pipeline import PIPELINES, UNCONFIRMED_TEXT, Ask, run_pipeline
 from app.retrieval import Airplane, check_serial, my_airplane
+from app.seed import SEED, compare_with_seed, load_seed
+from app.seed import export_seed as write_seed
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -321,6 +325,79 @@ def describe(hit: dict) -> str:
         return f"{hit['points']} points  ({before})  {place}, {hit['section'][:50]}"
     ranks = f"meaning {hit['by_meaning'] or '-':>2}, words {hit['by_words'] or '-':>2}"
     return f"{hit['score']:.4f}  ({ranks})  {place}, {hit['section'][:50]}"
+
+
+@app.command()
+def export_seed() -> None:
+    """Save the loaded documents to seed/, with their chunks and vectors. No AI, so it is free."""
+
+    async def work() -> dict[str, int]:
+        async with await psycopg.AsyncConnection.connect(settings.database_url) as conn:
+            return await write_seed(conn)
+
+    try:
+        counts = asyncio.run(work())
+    except ValueError as error:
+        typer.secho(str(error), fg="red", err=True)
+        raise typer.Exit(1) from None
+    for table, rows in counts.items():
+        size = (SEED / f"{table}.csv.gz").stat().st_size
+        typer.echo(f"  {table:<24}{rows:>6,} rows {size / 1024:>8,.0f} KB")
+    typer.echo("Saved in seed/")
+
+
+@app.command("load-seed")
+def load() -> None:
+    """Fill an empty database from seed/. Needs no API key and costs nothing."""
+
+    async def work() -> tuple[str, dict[str, int]]:
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True
+        ) as conn:
+            state = await compare_with_seed(conn)
+            return state, await load_seed(conn) if state == "empty" else {}
+
+    state, counts = asyncio.run(work())
+    if state == "same":
+        typer.echo("The documents from seed/ are already in the database. Nothing to do.")
+        return
+    if state == "other":
+        typer.secho(
+            "The database already has other documents. Nothing was changed.", fg="red", err=True
+        )
+        raise typer.Exit(1)
+    for table, rows in counts.items():
+        typer.echo(f"  {table:<24}{rows:>6,} rows")
+    typer.echo("Loaded from seed/. Gemini was not asked.")
+
+
+@app.command()
+def save_answers() -> None:
+    """Ask Gemini the 12 questions of the demo mode and save the answers. Costs about 15 cents."""
+
+    async def work() -> list[dict]:
+        answers = []
+        async with await psycopg.AsyncConnection.connect(
+            settings.database_url, autocommit=True
+        ) as conn:
+            for question in QUESTIONS:
+                typer.echo(question.question)
+                for pipeline in DEMO_PIPELINES:
+                    saved = await record(conn, question, pipeline)
+                    answers.append(saved)
+                    done = saved["events"][-1]["data"]
+                    codes = sorted({c["document"] for c in done["citations"]})
+                    typer.echo(
+                        f"  {pipeline:<6}{done['outcome']:<10}{saved['latency_ms'] / 1000:>5.1f} s"
+                        f"  ${Decimal(saved['cost_usd']):.4f}  {', '.join(codes) or 'no source'}"
+                    )
+        return answers
+
+    answers = asyncio.run(work())
+    # Only now, so a problem in the middle keeps the old file.
+    ANSWERS.write_text(json.dumps(answers, ensure_ascii=False, indent=1) + "\n")
+    total = sum(Decimal(a["cost_usd"]) for a in answers)
+    typer.echo(f"{len(answers)} answers for ${total:.2f}, saved in seed/{ANSWERS.name}")
 
 
 @app.command("eval")

@@ -1,6 +1,7 @@
 "use client";
 
 import { type Document, type Link as Replacement, type Role, useApi } from "@/lib/api";
+import { useDemo } from "@/lib/demo";
 import { roleStore } from "@/lib/session";
 import { count, sentence, shortOf } from "@/lib/text";
 import { DeleteDocument, ReviewDocument, ReviewLink, Upload } from "./ManagerTools";
@@ -11,6 +12,8 @@ export function DocumentsView() {
   const role = roleStore.useValue();
   const manager = role === "manager";
   const { data, error, reload } = useApi<Document[]>("/api/documents", role);
+  const { ready: known, saved } = useDemo(role);
+  const mayChange = manager && known && !saved;
   const links = useApi<Replacement[]>(manager ? "/api/supersessions" : null, role);
   const changed = () => {
     reload();
@@ -28,6 +31,7 @@ export function DocumentsView() {
       key={document.id}
       document={document}
       others={current}
+      mayChange={mayChange}
       third={third}
       role={role}
       onChange={changed}
@@ -58,7 +62,13 @@ export function DocumentsView() {
       </section>
 
       <div className="docs">
-        {manager && data && <Upload role={role} onChange={changed} />}
+        {mayChange && data && <Upload role={role} onChange={changed} />}
+        {manager && saved && (
+          <section>
+            <h2>Papers cannot be added in this demo.</h2>
+            <p>Gemini reads each new paper, and that needs a Gemini API key.</p>
+          </section>
+        )}
 
         {manager && (waiting.length > 0 || (links.data?.length ?? 0) > 0) && (
           <section>
@@ -128,19 +138,20 @@ const nameOf = (document: Document) =>
 type RowProps = {
   document: Document;
   others: Document[];
+  mayChange: boolean;
   third: string[];
   role: Role;
   onChange: () => void;
 };
 
-function Row({ document, others, third, role, onChange }: RowProps) {
+function Row({ document, others, mayChange, third, role, onChange }: RowProps) {
   const name = nameOf(document);
   const title = sentence(document.title);
   // Three notices are about the same fuel pipe. Only the serial numbers tell them apart.
   const twins = others.includes(document) && others.filter((d) => nameOf(d) === name).length > 1;
   const serials = twins ? serialsOf(document) : [];
   return (
-    <li className={role === "manager" ? "managed" : ""}>
+    <li className={mayChange ? "managed" : ""}>
       <PdfLink
         className={document.replaced_by ? "gone" : ""}
         documentId={document.id}
@@ -169,7 +180,7 @@ function Row({ document, others, third, role, onChange }: RowProps) {
         </span>
         <u>Open PDF</u>
       </PdfLink>
-      {role === "manager" && <DeleteDocument document={document} role={role} onChange={onChange} />}
+      {mayChange && <DeleteDocument document={document} role={role} onChange={onChange} />}
     </li>
   );
 }

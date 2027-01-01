@@ -80,6 +80,10 @@ numbers. Titles 29 to 46 px, text 16 to 17 px, nothing under 13 px. Sentence cas
   and the safe choice "Keep it" has the focus.
 - **Document list:** notices that count today, old notices that were replaced, workshop papers. Similar
   notices show their serial numbers, because nothing else tells them apart.
+- **Demo mode:** saved answers, no API key. The line above the menu says "and saved answers". "Ask" offers
+  only questions that have a saved answer, also those of the other sample airplanes. One click changes
+  the airplane and asks. Any other question gets one calm message with the saved questions below it. The
+  details of a saved answer show its real date, time and price. Buttons that need Gemini do not exist.
 - **Lines and corners:** 2 px ink lines separate things. Corners are 4 px at most.
 
 ## Do not use

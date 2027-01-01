@@ -1,0 +1,6906 @@
+[
+ {
+  "question": "My oil switch is an 83278. Do I have to do anything?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": null,
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:44:42.2617+00",
+  "input_tokens": 5478,
+  "output_tokens": 552,
+  "cost_usd": "0.006474",
+  "latency_ms": 6928,
+  "events": [
+   {
+    "wait_ms": 23,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 23,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2004-15-18",
+       "2012-22-01",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": [
+       "2000-04-01",
+       "2003-24-13"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1917,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 1911,
+     "detail": {
+      "standalone_question": "My oil switch is an 83278. Do I have to do anything?",
+      "search_queries": [
+       "oil switch pressure switch 83278 required action compliance"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 738,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 738,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: oil switch pressure switch 83278 required action compliance"
+     }
+    }
+   },
+   {
+    "wait_ms": 73,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 73,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 3,
+        "score": 0.0323
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 5,
+        "score": 0.0313
+       },
+       {
+        "chunk_id": 2457,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(f) Compliance",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 14,
+        "score": 0.0296
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": 7,
+        "score": 0.0294
+       },
+       {
+        "chunk_id": 3097,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "1 Job report 1, oil pressure switch",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 4,
+        "score": 0.0293
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 8,
+        "score": 0.0288
+       },
+       {
+        "chunk_id": 2464,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(j) Material Incorporated by Reference",
+        "from_search": 1,
+        "by_meaning": 12,
+        "by_words": 15,
+        "score": 0.0272
+       },
+       {
+        "chunk_id": 2450,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Cessna Aircraft Company: 2013-11-11:",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 29,
+        "score": 0.0259
+       },
+       {
+        "chunk_id": 3130,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 21,
+        "by_words": 16,
+        "score": 0.0255
+       },
+       {
+        "chunk_id": 2440,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Conclusion",
+        "from_search": 1,
+        "by_meaning": 20,
+        "by_words": 18,
+        "score": 0.0253
+       },
+       {
+        "chunk_id": 2447,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "For the reasons discussed above, I certify that this AD:",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 22,
+        "score": 0.0252
+       },
+       {
+        "chunk_id": 2462,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(h) Alternative Methods of Compliance (AMOCs)",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 24,
+        "score": 0.0251
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": null,
+        "score": 0.0154
+       },
+       {
+        "chunk_id": 2438,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 6,
+        "score": 0.0152
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1392,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1392,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 3,
+        "score": 0.0323,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 5,
+        "score": 0.0313,
+        "points": 2,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": 7,
+        "score": 0.0294,
+        "points": 2,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": null,
+        "score": 0.0154,
+        "points": 2,
+        "place_before": 13
+       },
+       {
+        "chunk_id": 2457,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(f) Compliance",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 14,
+        "score": 0.0296,
+        "points": 1,
+        "place_before": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1747,
+    "name": "token",
+    "data": {
+     "text": "Yes, you must check the airplane or engine logbooks to find the flying hours of the part"
+    }
+   },
+   {
+    "wait_ms": 132,
+    "name": "token",
+    "data": {
+     "text": " number 83278 engine oil pressure switch [S1]. \n\nIf you cannot positively identify its flying hours, replace it before"
+    }
+   },
+   {
+    "wait_ms": 198,
+    "name": "token",
+    "data": {
+     "text": " further flight with a new, zero time, part number 83278 switch [S1]. \n\nWhen the switch"
+    }
+   },
+   {
+    "wait_ms": 109,
+    "name": "token",
+    "data": {
+     "text": " reaches 3,000 flying hours or within 50 flying hours after August 1, 201"
+    }
+   },
+   {
+    "wait_ms": 130,
+    "name": "token",
+    "data": {
+     "text": "3, whichever occurs later, replace it with a new, zero time, part number 83278 switch"
+    }
+   },
+   {
+    "wait_ms": 208,
+    "name": "token",
+    "data": {
+     "text": " [S1]. \n\nYou must replace the part number 83278 switch repeatedly at intervals not to exceed 3"
+    }
+   },
+   {
+    "wait_ms": 168,
+    "name": "token",
+    "data": {
+     "text": ",000 flying hours [S1]. \n\nWhenever you replace it, record the part number, date, and airplane hours in"
+    }
+   },
+   {
+    "wait_ms": 52,
+    "name": "token",
+    "data": {
+     "text": " the airplane logbook [S1]."
+    }
+   },
+   {
+    "wait_ms": 40,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2784,
+     "detail": {
+      "input": 2096,
+      "output": 187
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 33,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "Yes, you must check the airplane or engine logbooks to find the flying hours of the part number 83278 engine oil pressure switch [S1]. \n\nIf you cannot positively identify its flying hours, replace it before further flight with a new, zero time, part number 83278 switch [S1]. \n\nWhen the switch reaches 3,000 flying hours or within 50 flying hours after August 1, 2013, whichever occurs later, replace it with a new, zero time, part number 83278 switch [S1]. \n\nYou must replace the part number 83278 switch repeatedly at intervals not to exceed 3,000 flying hours [S1]. \n\nWhenever you replace it, record the part number, date, and airplane hours in the airplane logbook [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 37,
+       "document": "2013-11-11",
+       "chunk_id": 2461,
+       "page": 2,
+       "bbox": [
+        399.0,
+        59.7356,
+        561.968,
+        138.1356
+       ],
+       "boxes": [
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          305.5196,
+          389.428,
+          500.3356
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          501.2316,
+          388.976,
+          696.0476
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          696.9436,
+          382.312,
+          740.7356
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          399,
+          59.7356,
+          561.968,
+          138.1356
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "My oil switch is an 83278. Do I have to do anything?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": null,
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:44:45.270915+00",
+  "input_tokens": 1992,
+  "output_tokens": 80,
+  "cost_usd": "0.003588",
+  "latency_ms": 2979,
+  "events": [
+   {
+    "wait_ms": 604,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 604,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: My oil switch is an 83278. Do I have to do anything?"
+     }
+    }
+   },
+   {
+    "wait_ms": 26,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 26,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2351,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.832
+       },
+       {
+        "chunk_id": 2361,
+        "document": "2000-04-01",
+        "page": 3,
+        "similarity": 0.8
+       },
+       {
+        "chunk_id": 2362,
+        "document": "2000-04-01",
+        "page": 3,
+        "similarity": 0.789
+       },
+       {
+        "chunk_id": 2477,
+        "document": "2013-11-11",
+        "page": 2,
+        "similarity": 0.788
+       },
+       {
+        "chunk_id": 2348,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.784
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1969,
+    "name": "token",
+    "data": {
+     "text": "If a part number 83278 (or FAA-approved equivalent part number) oil"
+    }
+   },
+   {
+    "wait_ms": 108,
+    "name": "token",
+    "data": {
+     "text": " pressure switch is installed, no further action is required by the notice [S4]. \n\nHowever, you must not"
+    }
+   },
+   {
+    "wait_ms": 168,
+    "name": "token",
+    "data": {
+     "text": " install a part number 77041 (or FAA-approved equivalent part number) oil pressure switch on any"
+    }
+   },
+   {
+    "wait_ms": 86,
+    "name": "token",
+    "data": {
+     "text": " affected airplane [S1, S3, S4]."
+    }
+   },
+   {
+    "wait_ms": 18,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2349,
+     "detail": {
+      "input": 1992,
+      "output": 80
+     }
+    }
+   },
+   {
+    "wait_ms": 5,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "If a part number 83278 (or FAA-approved equivalent part number) oil pressure switch is installed, no further action is required by the notice [S4]. \n\nHowever, you must not install a part number 77041 (or FAA-approved equivalent part number) oil pressure switch on any affected airplane [S1, S3, S4].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 37,
+       "document": "2013-11-11",
+       "chunk_id": 2477,
+       "page": 2,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S3",
+       "document_id": 35,
+       "document": "2000-04-01",
+       "chunk_id": 2361,
+       "page": 3,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S4",
+       "document_id": 35,
+       "document": "2000-04-01",
+       "chunk_id": 2362,
+       "page": 3,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if I do not know how many hours it has?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": "My oil switch is an 83278. Do I have to do anything?",
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:44:49.952184+00",
+  "input_tokens": 5361,
+  "output_tokens": 479,
+  "cost_usd": "0.006021",
+  "latency_ms": 4673,
+  "events": [
+   {
+    "wait_ms": 7,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 7,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2004-15-18",
+       "2012-22-01",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": [
+       "2000-04-01",
+       "2003-24-13"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 756,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 754,
+     "detail": {
+      "standalone_question": "What if I do not know how many hours the oil switch 83278 has?",
+      "search_queries": [
+       "What is the procedure or limit if the operating hours are unknown for oil switch 83278?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 585,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 585,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What is the procedure or limit if the operating hours are unknown for oil switch 83278?"
+     }
+    }
+   },
+   {
+    "wait_ms": 37,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 37,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 3,
+        "score": 0.0323
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 6,
+        "score": 0.0313
+       },
+       {
+        "chunk_id": 3097,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "1 Job report 1, oil pressure switch",
+        "from_search": 1,
+        "by_meaning": 12,
+        "by_words": 4,
+        "score": 0.0295
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 8,
+        "score": 0.0294
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 7,
+        "score": 0.029
+       },
+       {
+        "chunk_id": 2438,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 5,
+        "score": 0.0276
+       },
+       {
+        "chunk_id": 3130,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 10,
+        "score": 0.0273
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 30,
+        "score": 0.027
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 17,
+        "score": 0.0261
+       },
+       {
+        "chunk_id": 3107,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 25,
+        "by_words": 11,
+        "score": 0.0258
+       },
+       {
+        "chunk_id": 2455,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(d) Subject",
+        "from_search": 1,
+        "by_meaning": 29,
+        "by_words": 24,
+        "score": 0.0231
+       },
+       {
+        "chunk_id": 2450,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Cessna Aircraft Company: 2013-11-11:",
+        "from_search": 1,
+        "by_meaning": 7,
+        "by_words": null,
+        "score": 0.0149
+       },
+       {
+        "chunk_id": 2457,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(f) Compliance",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": null,
+        "score": 0.0145
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1046,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1046,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 3,
+        "score": 0.0323,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 6,
+        "score": 0.0313,
+        "points": 2,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 3097,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "1 Job report 1, oil pressure switch",
+        "from_search": 1,
+        "by_meaning": 12,
+        "by_words": 4,
+        "score": 0.0295,
+        "points": 1,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 8,
+        "score": 0.0294,
+        "points": 1,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 7,
+        "score": 0.029,
+        "points": 1,
+        "place_before": 5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1545,
+    "name": "token",
+    "data": {
+     "text": "If you cannot positively identify the flying hours on the part number 83278 engine oil pressure switch"
+    }
+   },
+   {
+    "wait_ms": 186,
+    "name": "token",
+    "data": {
+     "text": " after the required inspection, replace it before further flight [S2]. \n\nReplace the engine oil pressure switch with a"
+    }
+   },
+   {
+    "wait_ms": 163,
+    "name": "token",
+    "data": {
+     "text": " new, zero time, part number 83278 engine oil pressure switch [S2]. \n\nRecord the engine oil pressure switch"
+    }
+   },
+   {
+    "wait_ms": 161,
+    "name": "token",
+    "data": {
+     "text": " part number, date, and airplane hours in the airplane log book [S2]. \n\nThe recorded flying hours will be used"
+    }
+   },
+   {
+    "wait_ms": 158,
+    "name": "token",
+    "data": {
+     "text": " as the benchmark to calculate the 3,000 flying hours limit on the switch [S2]."
+    }
+   },
+   {
+    "wait_ms": 29,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2242,
+     "detail": {
+      "input": 2167,
+      "output": 123
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 26,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "If you cannot positively identify the flying hours on the part number 83278 engine oil pressure switch after the required inspection, replace it before further flight [S2]. \n\nReplace the engine oil pressure switch with a new, zero time, part number 83278 engine oil pressure switch [S2]. \n\nRecord the engine oil pressure switch part number, date, and airplane hours in the airplane log book [S2]. \n\nThe recorded flying hours will be used as the benchmark to calculate the 3,000 flying hours limit on the switch [S2].",
+     "citations": [
+      {
+       "source": "S2",
+       "document_id": 37,
+       "document": "2013-11-11",
+       "chunk_id": 2461,
+       "page": 2,
+       "bbox": [
+        399.0,
+        59.7356,
+        561.968,
+        138.1356
+       ],
+       "boxes": [
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          305.5196,
+          389.428,
+          500.3356
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          501.2316,
+          388.976,
+          696.0476
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          696.9436,
+          382.312,
+          740.7356
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          399,
+          59.7356,
+          561.968,
+          138.1356
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if I do not know how many hours it has?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": "My oil switch is an 83278. Do I have to do anything?",
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:44:53.052858+00",
+  "input_tokens": 2015,
+  "output_tokens": 110,
+  "cost_usd": "0.003848",
+  "latency_ms": 3075,
+  "events": [
+   {
+    "wait_ms": 739,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 739,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: My oil switch is an 83278. Do I have to do anything? What if I do not know how many hours it has?"
+     }
+    }
+   },
+   {
+    "wait_ms": 17,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 17,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2351,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.832
+       },
+       {
+        "chunk_id": 2361,
+        "document": "2000-04-01",
+        "page": 3,
+        "similarity": 0.8
+       },
+       {
+        "chunk_id": 2477,
+        "document": "2013-11-11",
+        "page": 2,
+        "similarity": 0.793
+       },
+       {
+        "chunk_id": 2348,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.784
+       },
+       {
+        "chunk_id": 2478,
+        "document": "2013-11-11",
+        "page": 2,
+        "similarity": 0.783
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1726,
+    "name": "token",
+    "data": {
+     "text": "Check the airplane or engine logbooks to find the flying hours of the part number 83"
+    }
+   },
+   {
+    "wait_ms": 155,
+    "name": "token",
+    "data": {
+     "text": "278 engine oil pressure switch [S2]. \n\nIf you cannot positively identify the flying hours on the part number 832"
+    }
+   },
+   {
+    "wait_ms": 184,
+    "name": "token",
+    "data": {
+     "text": "78 engine oil pressure switch, replace it before further flight with a new, zero time, part number 832"
+    }
+   },
+   {
+    "wait_ms": 138,
+    "name": "token",
+    "data": {
+     "text": "78 engine oil pressure switch [S2]. \n\nThen, record the engine oil pressure switch part number, date, and"
+    }
+   },
+   {
+    "wait_ms": 88,
+    "name": "token",
+    "data": {
+     "text": " airplane hours in the airplane logbook [S2]."
+    }
+   },
+   {
+    "wait_ms": 28,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2319,
+     "detail": {
+      "input": 2015,
+      "output": 110
+     }
+    }
+   },
+   {
+    "wait_ms": 5,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "Check the airplane or engine logbooks to find the flying hours of the part number 83278 engine oil pressure switch [S2]. \n\nIf you cannot positively identify the flying hours on the part number 83278 engine oil pressure switch, replace it before further flight with a new, zero time, part number 83278 engine oil pressure switch [S2]. \n\nThen, record the engine oil pressure switch part number, date, and airplane hours in the airplane logbook [S2].",
+     "citations": [
+      {
+       "source": "S2",
+       "document_id": 37,
+       "document": "2013-11-11",
+       "chunk_id": 2478,
+       "page": 2,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "And what about the old part 77041?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": "My oil switch is an 83278. Do I have to do anything?",
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:44:57.663894+00",
+  "input_tokens": 5661,
+  "output_tokens": 469,
+  "cost_usd": "0.005973",
+  "latency_ms": 4602,
+  "events": [
+   {
+    "wait_ms": 8,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 8,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2004-15-18",
+       "2012-22-01",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": [
+       "2000-04-01",
+       "2003-24-13"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 757,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 755,
+     "detail": {
+      "standalone_question": "Do I have to do anything about the old oil switch part 77041?",
+      "search_queries": [
+       "What are the requirements or actions for oil switch part 77041?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 495,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 495,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What are the requirements or actions for oil switch part 77041?"
+     }
+    }
+   },
+   {
+    "wait_ms": 35,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 35,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 4,
+        "score": 0.032
+       },
+       {
+        "chunk_id": 2459,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 1,
+        "score": 0.032
+       },
+       {
+        "chunk_id": 3097,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "1 Job report 1, oil pressure switch",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 3,
+        "score": 0.03
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 7,
+        "score": 0.0292
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 14,
+        "by_words": 8,
+        "score": 0.0282
+       },
+       {
+        "chunk_id": 2464,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(j) Material Incorporated by Reference",
+        "from_search": 1,
+        "by_meaning": 12,
+        "by_words": 12,
+        "score": 0.0278
+       },
+       {
+        "chunk_id": 2438,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": 24,
+        "by_words": 6,
+        "score": 0.0271
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 18,
+        "score": 0.026
+       },
+       {
+        "chunk_id": 2444,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Authority for This Rulemaking",
+        "from_search": 1,
+        "by_meaning": 29,
+        "by_words": 16,
+        "score": 0.0244
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": null,
+        "score": 0.0154
+       },
+       {
+        "chunk_id": 2457,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(f) Compliance",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": null,
+        "score": 0.0152
+       },
+       {
+        "chunk_id": 2450,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Cessna Aircraft Company: 2013-11-11:",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": null,
+        "score": 0.0147
+       },
+       {
+        "chunk_id": 2564,
+        "document": "2004-15-18",
+        "page": 2,
+        "section": "Has FAA taken any action to this point?",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 9,
+        "score": 0.0145
+       },
+       {
+        "chunk_id": 2449,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Adoption of the Amendment",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 11,
+        "score": 0.0141
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1329,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1329,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2459,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 1,
+        "score": 0.032,
+        "points": 3,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 4,
+        "score": 0.032,
+        "points": 2,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 3097,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "1 Job report 1, oil pressure switch",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 3,
+        "score": 0.03,
+        "points": 2,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": null,
+        "score": 0.0154,
+        "points": 2,
+        "place_before": 10
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 7,
+        "score": 0.0292,
+        "points": 1,
+        "place_before": 4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1424,
+    "name": "token",
+    "data": {
+     "text": "After August"
+    }
+   },
+   {
+    "wait_ms": 115,
+    "name": "token",
+    "data": {
+     "text": " 1, 2013, do not install a part number 77041"
+    }
+   },
+   {
+    "wait_ms": 133,
+    "name": "token",
+    "data": {
+     "text": " engine oil pressure switch on any affected airplane [S2]. \n\nIf part number 77041 is installed"
+    }
+   },
+   {
+    "wait_ms": 128,
+    "name": "token",
+    "data": {
+     "text": ", replace it before further flight with a new, zero-time part number 83278 switch [S2]. \n\n"
+    }
+   },
+   {
+    "wait_ms": 154,
+    "name": "token",
+    "data": {
+     "text": "Record the switch part number, date, and airplane flying hours in the airplane log book [S2]."
+    }
+   },
+   {
+    "wait_ms": 21,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1976,
+     "detail": {
+      "input": 2181,
+      "output": 97
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 13,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "After August 1, 2013, do not install a part number 77041 engine oil pressure switch on any affected airplane [S2]. \n\nIf part number 77041 is installed, replace it before further flight with a new, zero-time part number 83278 switch [S2]. \n\nRecord the switch part number, date, and airplane flying hours in the airplane log book [S2].",
+     "citations": [
+      {
+       "source": "S2",
+       "document_id": 37,
+       "document": "2013-11-11",
+       "chunk_id": 2459,
+       "page": 2,
+       "bbox": [
+        222.0,
+        501.2316,
+        388.976,
+        696.0476
+       ],
+       "boxes": [
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          305.5196,
+          389.428,
+          500.3356
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          501.2316,
+          388.976,
+          696.0476
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          222,
+          696.9436,
+          382.312,
+          740.7356
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          399,
+          59.7356,
+          561.968,
+          138.1356
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "And what about the old part 77041?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": "My oil switch is an 83278. Do I have to do anything?",
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:00.072839+00",
+  "input_tokens": 2005,
+  "output_tokens": 51,
+  "cost_usd": "0.003390",
+  "latency_ms": 2395,
+  "events": [
+   {
+    "wait_ms": 781,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 781,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: My oil switch is an 83278. Do I have to do anything? And what about the old part 77041?"
+     }
+    }
+   },
+   {
+    "wait_ms": 10,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 10,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2351,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.834
+       },
+       {
+        "chunk_id": 2361,
+        "document": "2000-04-01",
+        "page": 3,
+        "similarity": 0.803
+       },
+       {
+        "chunk_id": 2362,
+        "document": "2000-04-01",
+        "page": 3,
+        "similarity": 0.797
+       },
+       {
+        "chunk_id": 2477,
+        "document": "2013-11-11",
+        "page": 2,
+        "similarity": 0.791
+       },
+       {
+        "chunk_id": 2348,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.782
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1385,
+    "name": "token",
+    "data": {
+     "text": "If part number 83278 is installed, no further action is required by the"
+    }
+   },
+   {
+    "wait_ms": 152,
+    "name": "token",
+    "data": {
+     "text": " notice [S4]. However, you must not install an engine oil pressure switch with part number 77041"
+    }
+   },
+   {
+    "wait_ms": 41,
+    "name": "token",
+    "data": {
+     "text": " [S1, S4]."
+    }
+   },
+   {
+    "wait_ms": 25,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1604,
+     "detail": {
+      "input": 2005,
+      "output": 51
+     }
+    }
+   },
+   {
+    "wait_ms": 6,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "If part number 83278 is installed, no further action is required by the notice [S4]. However, you must not install an engine oil pressure switch with part number 77041 [S1, S4].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 37,
+       "document": "2013-11-11",
+       "chunk_id": 2477,
+       "page": 2,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S4",
+       "document_id": 35,
+       "document": "2000-04-01",
+       "chunk_id": 2362,
+       "page": 3,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What is the right tire pressure?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": null,
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:05.107901+00",
+  "input_tokens": 7251,
+  "output_tokens": 640,
+  "cost_usd": "0.003775",
+  "latency_ms": 5027,
+  "events": [
+   {
+    "wait_ms": 7,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 7,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2004-15-18",
+       "2012-22-01",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": [
+       "2000-04-01",
+       "2003-24-13"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 724,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 722,
+     "detail": {
+      "standalone_question": "What is the right tire pressure?",
+      "search_queries": [
+       "What is the right tire pressure inflation limit?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 529,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 529,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What is the right tire pressure inflation limit?"
+     }
+    }
+   },
+   {
+    "wait_ms": 32,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 32,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 4,
+        "score": 0.0315
+       },
+       {
+        "chunk_id": 2370,
+        "document": "2012-22-01",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 8,
+        "score": 0.0308
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 22,
+        "score": 0.0276
+       },
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 29,
+        "by_words": 5,
+        "score": 0.0266
+       },
+       {
+        "chunk_id": 2450,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Cessna Aircraft Company: 2013-11-11:",
+        "from_search": 1,
+        "by_meaning": 20,
+        "by_words": 19,
+        "score": 0.0252
+       },
+       {
+        "chunk_id": 2464,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(j) Material Incorporated by Reference",
+        "from_search": 1,
+        "by_meaning": 27,
+        "by_words": 28,
+        "score": 0.0229
+       },
+       {
+        "chunk_id": 2394,
+        "document": "2012-22-01",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": null,
+        "score": 0.0164
+       },
+       {
+        "chunk_id": 2438,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 2,
+        "score": 0.0161
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": null,
+        "score": 0.0156
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 6,
+        "score": 0.0152
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": null,
+        "score": 0.0152
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 7,
+        "score": 0.0149
+       },
+       {
+        "chunk_id": 3126,
+        "document": "2001-06-17",
+        "page": 2,
+        "section": "What airplanes are affected by this AD?",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": null,
+        "score": 0.0147
+       },
+       {
+        "chunk_id": 2399,
+        "document": "2012-22-01",
+        "page": 3,
+        "section": "(g) Inspect the Fuel Return Line Assembly",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": null,
+        "score": 0.0143
+       },
+       {
+        "chunk_id": 2455,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(d) Subject",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 10,
+        "score": 0.0143
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1228,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1228,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 4,
+        "score": 0.0315,
+        "points": 0,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2370,
+        "document": "2012-22-01",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 8,
+        "score": 0.0308,
+        "points": 0,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 22,
+        "score": 0.0276,
+        "points": 0,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 29,
+        "by_words": 5,
+        "score": 0.0266,
+        "points": 0,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 2450,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Cessna Aircraft Company: 2013-11-11:",
+        "from_search": 1,
+        "by_meaning": 20,
+        "by_words": 19,
+        "score": 0.0252,
+        "points": 0,
+        "place_before": 5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 932,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 932,
+     "detail": {
+      "standalone_question": "What is the right tire pressure?",
+      "search_queries": [
+       "What is the right tire pressure inflation PSI for the main landing gear wheel tire?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 485,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 485,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What is the right tire pressure inflation PSI for the main landing gear wheel tire?"
+     }
+    }
+   },
+   {
+    "wait_ms": 22,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 22,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 4,
+        "score": 0.0315
+       },
+       {
+        "chunk_id": 2370,
+        "document": "2012-22-01",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 8,
+        "score": 0.0308
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 12,
+        "score": 0.0295
+       },
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 27,
+        "by_words": 3,
+        "score": 0.0274
+       },
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 7,
+        "by_words": 23,
+        "score": 0.027
+       },
+       {
+        "chunk_id": 2450,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "Cessna Aircraft Company: 2013-11-11:",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 20,
+        "score": 0.0257
+       },
+       {
+        "chunk_id": 3107,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 30,
+        "score": 0.0248
+       },
+       {
+        "chunk_id": 2464,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(j) Material Incorporated by Reference",
+        "from_search": 1,
+        "by_meaning": 23,
+        "by_words": 28,
+        "score": 0.0234
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": null,
+        "score": 0.0164
+       },
+       {
+        "chunk_id": 2438,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 5,
+        "score": 0.0154
+       },
+       {
+        "chunk_id": 2394,
+        "document": "2012-22-01",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": null,
+        "score": 0.0152
+       },
+       {
+        "chunk_id": 2456,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 6,
+        "score": 0.0152
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 7,
+        "score": 0.0149
+       },
+       {
+        "chunk_id": 2455,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(d) Subject",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 10,
+        "score": 0.0143
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1068,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1068,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2453,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 7,
+        "by_words": 23,
+        "score": 0.027,
+        "points": 1,
+        "place_before": 5
+       },
+       {
+        "chunk_id": 2394,
+        "document": "2012-22-01",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": null,
+        "score": 0.0152,
+        "points": 1,
+        "place_before": 11
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 4,
+        "score": 0.0315,
+        "points": 0,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2370,
+        "document": "2012-22-01",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 8,
+        "score": 0.0308,
+        "points": 0,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 12,
+        "score": 0.0295,
+        "points": 0,
+        "place_before": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 0,
+    "name": "token",
+    "data": {
+     "text": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists."
+    }
+   },
+   {
+    "wait_ms": 13,
+    "name": "done",
+    "data": {
+     "outcome": "not_found",
+     "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+     "citations": []
+    }
+   }
+  ]
+ },
+ {
+  "question": "What is the right tire pressure?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": null,
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:07.557205+00",
+  "input_tokens": 2063,
+  "output_tokens": 3,
+  "cost_usd": "0.003117",
+  "latency_ms": 2436,
+  "events": [
+   {
+    "wait_ms": 490,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 490,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What is the right tire pressure?"
+     }
+    }
+   },
+   {
+    "wait_ms": 17,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 17,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2351,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.722
+       },
+       {
+        "chunk_id": 2422,
+        "document": "2012-22-01",
+        "page": 2,
+        "similarity": 0.709
+       },
+       {
+        "chunk_id": 2348,
+        "document": "2000-04-01",
+        "page": 1,
+        "similarity": 0.704
+       },
+       {
+        "chunk_id": 2669,
+        "document": "2008-03-02",
+        "page": 1,
+        "similarity": 0.702
+       },
+       {
+        "chunk_id": 2880,
+        "document": "2007-08-03",
+        "page": 2,
+        "similarity": 0.699
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1928,
+    "name": "token",
+    "data": {
+     "text": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists."
+    }
+   },
+   {
+    "wait_ms": 0,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1928,
+     "detail": {
+      "input": 2063,
+      "output": 3
+     }
+    }
+   },
+   {
+    "wait_ms": 4,
+    "name": "done",
+    "data": {
+     "outcome": "not_found",
+     "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+     "citations": []
+    }
+   }
+  ]
+ },
+ {
+  "question": "How big must the gap around my fuel pipe be?",
+  "model": "172R",
+  "serial": "17281450",
+  "after": null,
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:12.516333+00",
+  "input_tokens": 6314,
+  "output_tokens": 565,
+  "cost_usd": "0.006651",
+  "latency_ms": 4953,
+  "events": [
+   {
+    "wait_ms": 4,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 4,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2012-02-02",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": []
+     }
+    }
+   },
+   {
+    "wait_ms": 878,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 877,
+     "detail": {
+      "standalone_question": "How big must the gap around my fuel pipe be?",
+      "search_queries": [
+       "What is the required clearance limit for the fuel pipe fuel return line gap?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 420,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 420,
+     "detail": {
+      "text": "Cessna 172R, serial number 17281450: What is the required clearance limit for the fuel pipe fuel return line gap?"
+     }
+    }
+   },
+   {
+    "wait_ms": 41,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 41,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2715,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 1,
+        "score": 0.0328
+       },
+       {
+        "chunk_id": 2687,
+        "document": "2012-02-02",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 2,
+        "score": 0.0323
+       },
+       {
+        "chunk_id": 2714,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(h) Replacement Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 5,
+        "score": 0.0308
+       },
+       {
+        "chunk_id": 2710,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": 3,
+        "score": 0.0304
+       },
+       {
+        "chunk_id": 2699,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 4,
+        "score": 0.0303
+       },
+       {
+        "chunk_id": 2713,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 10,
+        "score": 0.0299
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 14,
+        "score": 0.0278
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 12,
+        "by_words": 13,
+        "score": 0.0276
+       },
+       {
+        "chunk_id": 3099,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "3 Job report 3, smell of fuel",
+        "from_search": 1,
+        "by_meaning": 30,
+        "by_words": 6,
+        "score": 0.0263
+       },
+       {
+        "chunk_id": 2720,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(l) Material Incorporated by Reference",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 22,
+        "score": 0.0259
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 25,
+        "by_words": 15,
+        "score": 0.0251
+       },
+       {
+        "chunk_id": 2700,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "Authority for This Rulemaking",
+        "from_search": 1,
+        "by_meaning": 23,
+        "by_words": 19,
+        "score": 0.0247
+       },
+       {
+        "chunk_id": 2709,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(d) Subject",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 20,
+        "score": 0.0247
+       },
+       {
+        "chunk_id": 3107,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 21,
+        "by_words": 23,
+        "score": 0.0244
+       },
+       {
+        "chunk_id": 3112,
+        "document": "2001-06-17",
+        "page": 2,
+        "section": "What does this AD require?",
+        "from_search": 1,
+        "by_meaning": 26,
+        "by_words": 24,
+        "score": 0.0235
+       },
+       {
+        "chunk_id": 2708,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": null,
+        "score": 0.0159
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1176,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1176,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2715,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 1,
+        "score": 0.0328,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2687,
+        "document": "2012-02-02",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 2,
+        "score": 0.0323,
+        "points": 2,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2699,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 4,
+        "score": 0.0303,
+        "points": 2,
+        "place_before": 5
+       },
+       {
+        "chunk_id": 2708,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": null,
+        "score": 0.0159,
+        "points": 2,
+        "place_before": 16
+       },
+       {
+        "chunk_id": 2714,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(h) Replacement Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 5,
+        "score": 0.0308,
+        "points": 1,
+        "place_before": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1589,
+    "name": "token",
+    "data": {
+     "text": "You must inspect for a minimum clearance (gap) of 0.5 inch throughout the entire range of copilot"
+    }
+   },
+   {
+    "wait_ms": 189,
+    "name": "token",
+    "data": {
+     "text": " rudder pedal travel [S1]. \n\nThis 0.5 inch clearance is required between:\n1. The fuel return"
+    }
+   },
+   {
+    "wait_ms": 160,
+    "name": "token",
+    "data": {
+     "text": " line assembly (Cessna part number 0500118-49) and the steering tube assembly (Cess"
+    }
+   },
+   {
+    "wait_ms": 119,
+    "name": "token",
+    "data": {
+     "text": "na part number MC0543022-2C) [S1].\n2. The fuel"
+    }
+   },
+   {
+    "wait_ms": 97,
+    "name": "token",
+    "data": {
+     "text": " return line assembly (Cessna part number 0500118-49) and the airplane"
+    }
+   },
+   {
+    "wait_ms": 193,
+    "name": "token",
+    "data": {
+     "text": " structure [S1].\n\nIf you find less than 0.5 inch of clearance, you must adjust it before further flight [S1"
+    }
+   },
+   {
+    "wait_ms": 61,
+    "name": "token",
+    "data": {
+     "text": "]."
+    }
+   },
+   {
+    "wait_ms": 25,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2433,
+     "detail": {
+      "input": 2141,
+      "output": 155
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 5,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "You must inspect for a minimum clearance (gap) of 0.5 inch throughout the entire range of copilot rudder pedal travel [S1]. \n\nThis 0.5 inch clearance is required between:\n1. The fuel return line assembly (Cessna part number 0500118-49) and the steering tube assembly (Cessna part number MC0543022-2C) [S1].\n2. The fuel return line assembly (Cessna part number 0500118-49) and the airplane structure [S1].\n\nIf you find less than 0.5 inch of clearance, you must adjust it before further flight [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 41,
+       "document": "2012-02-02",
+       "chunk_id": 2715,
+       "page": 3,
+       "bbox": [
+        45.0,
+        325.232,
+        212.784,
+        520.048
+       ],
+       "boxes": [
+        {
+         "page": 3,
+         "bbox": [
+          45,
+          325.232,
+          212.784,
+          520.048
+         ]
+        },
+        {
+         "page": 3,
+         "bbox": [
+          45,
+          520.944,
+          208.036,
+          528.944
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "How big must the gap around my fuel pipe be?",
+  "model": "172R",
+  "serial": "17281450",
+  "after": null,
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:14.63099+00",
+  "input_tokens": 1922,
+  "output_tokens": 3,
+  "cost_usd": "0.002906",
+  "latency_ms": 2108,
+  "events": [
+   {
+    "wait_ms": 519,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 519,
+     "detail": {
+      "text": "Cessna 172R, serial number 17281450: How big must the gap around my fuel pipe be?"
+     }
+    }
+   },
+   {
+    "wait_ms": 11,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 11,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2682,
+        "document": "2008-03-02",
+        "page": 3,
+        "similarity": 0.765
+       },
+       {
+        "chunk_id": 2426,
+        "document": "2012-22-01",
+        "page": 3,
+        "similarity": 0.762
+       },
+       {
+        "chunk_id": 2301,
+        "document": "2013-03-15",
+        "page": 3,
+        "similarity": 0.758
+       },
+       {
+        "chunk_id": 2425,
+        "document": "2012-22-01",
+        "page": 3,
+        "similarity": 0.757
+       },
+       {
+        "chunk_id": 2739,
+        "document": "2012-02-02",
+        "page": 3,
+        "similarity": 0.75
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1578,
+    "name": "token",
+    "data": {
+     "text": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists."
+    }
+   },
+   {
+    "wait_ms": 0,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1578,
+     "detail": {
+      "input": 1922,
+      "output": 3
+     }
+    }
+   },
+   {
+    "wait_ms": 16,
+    "name": "done",
+    "data": {
+     "outcome": "not_found",
+     "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+     "citations": []
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if the gap is smaller?",
+  "model": "172R",
+  "serial": "17281450",
+  "after": "How big must the gap around my fuel pipe be?",
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:20.053935+00",
+  "input_tokens": 6036,
+  "output_tokens": 501,
+  "cost_usd": "0.006244",
+  "latency_ms": 5401,
+  "events": [
+   {
+    "wait_ms": 12,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 12,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2012-02-02",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": []
+     }
+    }
+   },
+   {
+    "wait_ms": 659,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 657,
+     "detail": {
+      "standalone_question": "What if the gap around the fuel pipe, or fuel return line, is smaller?",
+      "search_queries": [
+       "What is the required action when the gap around the fuel pipe or fuel return line is smaller than specified?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 413,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 413,
+     "detail": {
+      "text": "Cessna 172R, serial number 17281450: What is the required action when the gap around the fuel pipe or fuel return line is smaller than specified?"
+     }
+    }
+   },
+   {
+    "wait_ms": 35,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 35,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2687,
+        "document": "2012-02-02",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 1,
+        "score": 0.0328
+       },
+       {
+        "chunk_id": 2715,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 2,
+        "score": 0.0323
+       },
+       {
+        "chunk_id": 2714,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(h) Replacement Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 8,
+        "score": 0.0303
+       },
+       {
+        "chunk_id": 2710,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 3,
+        "score": 0.0302
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 7,
+        "by_words": 7,
+        "score": 0.0299
+       },
+       {
+        "chunk_id": 2699,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 4,
+        "score": 0.0297
+       },
+       {
+        "chunk_id": 2713,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(g) Inspection Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008)",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 12,
+        "score": 0.0286
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 16,
+        "score": 0.0285
+       },
+       {
+        "chunk_id": 2720,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(l) Material Incorporated by Reference",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 15,
+        "score": 0.0263
+       },
+       {
+        "chunk_id": 2700,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "Authority for This Rulemaking",
+        "from_search": 1,
+        "by_meaning": 27,
+        "by_words": 14,
+        "score": 0.025
+       },
+       {
+        "chunk_id": 3107,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 25,
+        "score": 0.0249
+       },
+       {
+        "chunk_id": 3112,
+        "document": "2001-06-17",
+        "page": 2,
+        "section": "What does this AD require?",
+        "from_search": 1,
+        "by_meaning": 18,
+        "by_words": 26,
+        "score": 0.0244
+       },
+       {
+        "chunk_id": 3113,
+        "document": "2001-06-17",
+        "page": 2,
+        "section": "Why is FAA not requiring the actions specified in the service bulletin?",
+        "from_search": 1,
+        "by_meaning": 30,
+        "by_words": 27,
+        "score": 0.0226
+       },
+       {
+        "chunk_id": 2708,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(c) Applicability",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": null,
+        "score": 0.0159
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1373,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1373,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2715,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 2,
+        "score": 0.0323,
+        "points": 3,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2699,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 4,
+        "score": 0.0297,
+        "points": 2,
+        "place_before": 6
+       },
+       {
+        "chunk_id": 2687,
+        "document": "2012-02-02",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 1,
+        "score": 0.0328,
+        "points": 1,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2714,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(h) Replacement Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 8,
+        "score": 0.0303,
+        "points": 1,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 2710,
+        "document": "2012-02-02",
+        "page": 2,
+        "section": "(e) Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 3,
+        "score": 0.0302,
+        "points": 1,
+        "place_before": 4
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 2361,
+    "name": "token",
+    "data": {
+     "text": "If less than 0.5 inch clearance is found, you must adjust the clearance before further flight"
+    }
+   },
+   {
+    "wait_ms": 109,
+    "name": "token",
+    "data": {
+     "text": " [S1]. \n\nTo make this adjustment, follow paragraph 6 of the Instructions section of Cessna Service Bulletin SB"
+    }
+   },
+   {
+    "wait_ms": 117,
+    "name": "token",
+    "data": {
+     "text": "07-28-01, dated June 18, 2007, or Cessna Service Bulletin SB0"
+    }
+   },
+   {
+    "wait_ms": 101,
+    "name": "token",
+    "data": {
+     "text": "7-28-01, Revision 1, dated September 22, 2011 ["
+    }
+   },
+   {
+    "wait_ms": 130,
+    "name": "token",
+    "data": {
+     "text": "S1]. \n\nThe notice requires a minimum clearance of 0.5 inch, which takes precedence over the actions"
+    }
+   },
+   {
+    "wait_ms": 60,
+    "name": "token",
+    "data": {
+     "text": " in the service information [S1]."
+    }
+   },
+   {
+    "wait_ms": 31,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2909,
+     "detail": {
+      "input": 2121,
+      "output": 127
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 10,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "If less than 0.5 inch clearance is found, you must adjust the clearance before further flight [S1]. \n\nTo make this adjustment, follow paragraph 6 of the Instructions section of Cessna Service Bulletin SB07-28-01, dated June 18, 2007, or Cessna Service Bulletin SB07-28-01, Revision 1, dated September 22, 2011 [S1]. \n\nThe notice requires a minimum clearance of 0.5 inch, which takes precedence over the actions in the service information [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 41,
+       "document": "2012-02-02",
+       "chunk_id": 2715,
+       "page": 3,
+       "bbox": [
+        45.0,
+        325.232,
+        212.784,
+        520.048
+       ],
+       "boxes": [
+        {
+         "page": 3,
+         "bbox": [
+          45,
+          325.232,
+          212.784,
+          520.048
+         ]
+        },
+        {
+         "page": 3,
+         "bbox": [
+          45,
+          520.944,
+          208.036,
+          528.944
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if the gap is smaller?",
+  "model": "172R",
+  "serial": "17281450",
+  "after": "How big must the gap around my fuel pipe be?",
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:22.239298+00",
+  "input_tokens": 1840,
+  "output_tokens": 3,
+  "cost_usd": "0.002783",
+  "latency_ms": 2167,
+  "events": [
+   {
+    "wait_ms": 499,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 499,
+     "detail": {
+      "text": "Cessna 172R, serial number 17281450: How big must the gap around my fuel pipe be? What if the gap is smaller?"
+     }
+    }
+   },
+   {
+    "wait_ms": 23,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 23,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2682,
+        "document": "2008-03-02",
+        "page": 3,
+        "similarity": 0.77
+       },
+       {
+        "chunk_id": 2426,
+        "document": "2012-22-01",
+        "page": 3,
+        "similarity": 0.768
+       },
+       {
+        "chunk_id": 2425,
+        "document": "2012-22-01",
+        "page": 3,
+        "similarity": 0.767
+       },
+       {
+        "chunk_id": 2301,
+        "document": "2013-03-15",
+        "page": 3,
+        "similarity": 0.767
+       },
+       {
+        "chunk_id": 2880,
+        "document": "2007-08-03",
+        "page": 2,
+        "similarity": 0.758
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1644,
+    "name": "token",
+    "data": {
+     "text": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists."
+    }
+   },
+   {
+    "wait_ms": 0,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1644,
+     "detail": {
+      "input": 1840,
+      "output": 3
+     }
+    }
+   },
+   {
+    "wait_ms": 15,
+    "name": "done",
+    "data": {
+     "outcome": "not_found",
+     "answer": "I found no answer in the 15 notices of this demo. That does not mean that no rule exists.",
+     "citations": []
+    }
+   }
+  ]
+ },
+ {
+  "question": "Which size of circuit breaker belongs in the main power box?",
+  "model": "172S",
+  "serial": "172S9500",
+  "after": null,
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:26.353527+00",
+  "input_tokens": 5439,
+  "output_tokens": 437,
+  "cost_usd": "0.005406",
+  "latency_ms": 4107,
+  "events": [
+   {
+    "wait_ms": 11,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 11,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2005-13-10",
+       "2012-02-02",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": [
+       "2008-03-02"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 683,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 682,
+     "detail": {
+      "standalone_question": "Which size of circuit breaker belongs in the main power box?",
+      "search_queries": [
+       "What is the correct rating amperage size for the circuit breaker in the main power distribution box junction panel"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 548,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 548,
+     "detail": {
+      "text": "Cessna 172S, serial number 172S9500: What is the correct rating amperage size for the circuit breaker in the main power distribution box junction panel"
+     }
+    }
+   },
+   {
+    "wait_ms": 34,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 34,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2748,
+        "document": "2005-13-10",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 3,
+        "score": 0.0323
+       },
+       {
+        "chunk_id": 2752,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 5,
+        "score": 0.0315
+       },
+       {
+        "chunk_id": 2755,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Has FAA taken any action to this point?",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 4,
+        "score": 0.0312
+       },
+       {
+        "chunk_id": 2780,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Is the Unsafe Condition Presented in This AD?",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 1,
+        "score": 0.0311
+       },
+       {
+        "chunk_id": 2782,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Must I Do To Address This Problem?",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 7,
+        "score": 0.0308
+       },
+       {
+        "chunk_id": 2753,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "What is the potential impact if FAA took no action?",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 6,
+        "score": 0.0305
+       },
+       {
+        "chunk_id": 3101,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "5 Job report 5, lost power on the radios",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 9,
+        "score": 0.0282
+       },
+       {
+        "chunk_id": 2786,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "Does This AD Incorporate Any Material by Reference?",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 12,
+        "score": 0.028
+       },
+       {
+        "chunk_id": 2761,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Costs of Compliance How many airplanes does this AD impact?",
+        "from_search": 1,
+        "by_meaning": 19,
+        "by_words": 23,
+        "score": 0.0247
+       },
+       {
+        "chunk_id": 2767,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "What is the cost impact of this AD on owners/operators of the affected airplanes?",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 28,
+        "score": 0.0244
+       },
+       {
+        "chunk_id": 2756,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Comments Was the public invited to comment?",
+        "from_search": 1,
+        "by_meaning": 30,
+        "by_words": 19,
+        "score": 0.0238
+       },
+       {
+        "chunk_id": 2779,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Airplanes Are Affected by This AD?",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": null,
+        "score": 0.0145
+       },
+       {
+        "chunk_id": 2757,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Conclusion What is FAA's final determination on this issue?",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 10,
+        "score": 0.0143
+       },
+       {
+        "chunk_id": 2775,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "2005-13-10 Cessna Aircraft Company:",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": null,
+        "score": 0.0143
+       },
+       {
+        "chunk_id": 2770,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Regulatory Findings Will this AD impact various entities?",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 11,
+        "score": 0.0141
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 13,
+        "score": 0.0137
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1397,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1397,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2748,
+        "document": "2005-13-10",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 3,
+        "score": 0.0323,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2752,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 5,
+        "score": 0.0315,
+        "points": 3,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2755,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Has FAA taken any action to this point?",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 4,
+        "score": 0.0312,
+        "points": 3,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 2780,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Is the Unsafe Condition Presented in This AD?",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 1,
+        "score": 0.0311,
+        "points": 3,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 2782,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Must I Do To Address This Problem?",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 7,
+        "score": 0.0308,
+        "points": 3,
+        "place_before": 5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1415,
+    "name": "token",
+    "data": {
+     "text": "The main electrical power junction box requires a 40-amp circuit breaker [S1"
+    }
+   },
+   {
+    "wait_ms": 11,
+    "name": "token",
+    "data": {
+     "text": ", S2, S5]."
+    }
+   },
+   {
+    "wait_ms": 7,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1433,
+     "detail": {
+      "input": 2131,
+      "output": 25
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 5,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "The main electrical power junction box requires a 40-amp circuit breaker [S1, S2, S5].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2748,
+       "page": 1,
+       "bbox": [
+        398.9999,
+        60.863,
+        565.8869,
+        387.7666
+       ],
+       "boxes": [
+        {
+         "page": 1,
+         "bbox": [
+          222,
+          734.2418,
+          299.319,
+          740.2418
+         ]
+        },
+        {
+         "page": 1,
+         "bbox": [
+          398.9999,
+          60.863,
+          565.8869,
+          387.7666
+         ]
+        },
+        {
+         "page": 1,
+         "bbox": [
+          398.9999,
+          388.7665,
+          565.2623,
+          641.3674
+         ]
+        },
+        {
+         "page": 1,
+         "bbox": [
+          398.9992,
+          642.3673,
+          564.9529,
+          741.2665
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          45,
+          59.863,
+          209.9227,
+          131.1629
+         ]
+        }
+       ],
+       "condition": null
+      },
+      {
+       "source": "S2",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2752,
+       "page": 2,
+       "bbox": [
+        44.9993,
+        161.8682,
+        211.3643,
+        280.8671
+       ],
+       "boxes": [
+        {
+         "page": 2,
+         "bbox": [
+          44.9993,
+          161.8682,
+          211.3643,
+          280.8671
+         ]
+        }
+       ],
+       "condition": null
+      },
+      {
+       "source": "S5",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2782,
+       "page": 3,
+       "bbox": [
+        45.3,
+        390.6559,
+        566.9632,
+        487.356
+       ],
+       "boxes": [
+        {
+         "page": 3,
+         "bbox": [
+          399,
+          362.8159,
+          557.532,
+          379.8159
+         ]
+        },
+        {
+         "page": 3,
+         "bbox": [
+          45.3,
+          390.6559,
+          566.9632,
+          487.356
+         ]
+        },
+        {
+         "page": 3,
+         "bbox": [
+          45.3,
+          496.656,
+          454.7416,
+          531.656
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "Which size of circuit breaker belongs in the main power box?",
+  "model": "172S",
+  "serial": "172S9500",
+  "after": null,
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:29.31038+00",
+  "input_tokens": 1943,
+  "output_tokens": 73,
+  "cost_usd": "0.003462",
+  "latency_ms": 2949,
+  "events": [
+   {
+    "wait_ms": 881,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 881,
+     "detail": {
+      "text": "Cessna 172S, serial number 172S9500: Which size of circuit breaker belongs in the main power box?"
+     }
+    }
+   },
+   {
+    "wait_ms": 16,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 16,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2795,
+        "document": "2005-13-10",
+        "page": 1,
+        "similarity": 0.753
+       },
+       {
+        "chunk_id": 2798,
+        "document": "2005-13-10",
+        "page": 2,
+        "similarity": 0.74
+       },
+       {
+        "chunk_id": 2799,
+        "document": "2005-13-10",
+        "page": 2,
+        "similarity": 0.737
+       },
+       {
+        "chunk_id": 2809,
+        "document": "2005-13-10",
+        "page": 3,
+        "similarity": 0.736
+       },
+       {
+        "chunk_id": 2796,
+        "document": "2005-13-10",
+        "page": 1,
+        "similarity": 0.728
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1693,
+    "name": "token",
+    "data": {
+     "text": "The main electrical power junction box requires 40-amp circuit breakers [S1"
+    }
+   },
+   {
+    "wait_ms": 138,
+    "name": "token",
+    "data": {
+     "text": ", S2, S4]. Circuit breakers are safety switches that stop too much electrical current [S1, S2]. You"
+    }
+   },
+   {
+    "wait_ms": 134,
+    "name": "token",
+    "data": {
+     "text": " must inspect the box for correct amperage and replace any incorrect circuit breaker with the required 40-amp circuit breaker ["
+    }
+   },
+   {
+    "wait_ms": 59,
+    "name": "token",
+    "data": {
+     "text": "S1, S4]."
+    }
+   },
+   {
+    "wait_ms": 27,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2051,
+     "detail": {
+      "input": 1943,
+      "output": 73
+     }
+    }
+   },
+   {
+    "wait_ms": 7,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "The main electrical power junction box requires 40-amp circuit breakers [S1, S2, S4]. Circuit breakers are safety switches that stop too much electrical current [S1, S2]. You must inspect the box for correct amperage and replace any incorrect circuit breaker with the required 40-amp circuit breaker [S1, S4].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2795,
+       "page": 1,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S2",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2798,
+       "page": 2,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S4",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2809,
+       "page": 3,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if I find another size?",
+  "model": "172S",
+  "serial": "172S9500",
+  "after": "Which size of circuit breaker belongs in the main power box?",
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:33.679739+00",
+  "input_tokens": 6255,
+  "output_tokens": 490,
+  "cost_usd": "0.006090",
+  "latency_ms": 4357,
+  "events": [
+   {
+    "wait_ms": 9,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 9,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2005-13-10",
+       "2012-02-02",
+       "2013-11-11",
+       "SHOP-JOBS"
+      ],
+      "replaced": [
+       "2008-03-02"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 966,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 964,
+     "detail": {
+      "standalone_question": "What if I find another size of circuit breaker in the main power box?",
+      "search_queries": [
+       "What action to take when incorrect circuit breaker size or amperage is found in the main power box?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 465,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 465,
+     "detail": {
+      "text": "Cessna 172S, serial number 172S9500: What action to take when incorrect circuit breaker size or amperage is found in the main power box?"
+     }
+    }
+   },
+   {
+    "wait_ms": 29,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 29,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2748,
+        "document": "2005-13-10",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 4,
+        "score": 0.0318
+       },
+       {
+        "chunk_id": 2752,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 3,
+        "score": 0.0317
+       },
+       {
+        "chunk_id": 2782,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Must I Do To Address This Problem?",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 6,
+        "score": 0.0315
+       },
+       {
+        "chunk_id": 2780,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Is the Unsafe Condition Presented in This AD?",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 1,
+        "score": 0.0311
+       },
+       {
+        "chunk_id": 2755,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Has FAA taken any action to this point?",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 5,
+        "score": 0.031
+       },
+       {
+        "chunk_id": 2753,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "What is the potential impact if FAA took no action?",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 7,
+        "score": 0.0303
+       },
+       {
+        "chunk_id": 3101,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "5 Job report 5, lost power on the radios",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 9,
+        "score": 0.0286
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 10,
+        "score": 0.0274
+       },
+       {
+        "chunk_id": 2786,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "Does This AD Incorporate Any Material by Reference?",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 13,
+        "score": 0.0274
+       },
+       {
+        "chunk_id": 2767,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "What is the cost impact of this AD on owners/operators of the affected airplanes?",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 30,
+        "score": 0.0233
+       },
+       {
+        "chunk_id": 2775,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "2005-13-10 Cessna Aircraft Company:",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": null,
+        "score": 0.0145
+       },
+       {
+        "chunk_id": 2779,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Airplanes Are Affected by This AD?",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": null,
+        "score": 0.0143
+       },
+       {
+        "chunk_id": 2715,
+        "document": "2012-02-02",
+        "page": 3,
+        "section": "(i) Inspection and Adjustment Requirement Retained From AD 2008-03-02, Amendment 39-15351 (73 FR 5737, January 31, 2008) For All Airplanes: Before further flight after",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 11,
+        "score": 0.0141
+       },
+       {
+        "chunk_id": 2771,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "Will this AD involve a significant rule or regulatory action?",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 12,
+        "score": 0.0139
+       },
+       {
+        "chunk_id": 2688,
+        "document": "2012-02-02",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 14,
+        "score": 0.0135
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 15,
+        "by_words": null,
+        "score": 0.0133
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1191,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1191,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2748,
+        "document": "2005-13-10",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 4,
+        "score": 0.0318,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2752,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 3,
+        "score": 0.0317,
+        "points": 3,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2782,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Must I Do To Address This Problem?",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 6,
+        "score": 0.0315,
+        "points": 3,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 2780,
+        "document": "2005-13-10",
+        "page": 3,
+        "section": "What Is the Unsafe Condition Presented in This AD?",
+        "from_search": 1,
+        "by_meaning": 8,
+        "by_words": 1,
+        "score": 0.0311,
+        "points": 3,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 2755,
+        "document": "2005-13-10",
+        "page": 2,
+        "section": "Has FAA taken any action to this point?",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 5,
+        "score": 0.031,
+        "points": 3,
+        "place_before": 5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1363,
+    "name": "token",
+    "data": {
+     "text": "You must replace any incorrect amperage (amp) circuit breaker with the required 40-amp circuit"
+    }
+   },
+   {
+    "wait_ms": 112,
+    "name": "token",
+    "data": {
+     "text": " breaker [S1, S3]. \n\nDo this replacement before further flight after the inspection [S3]. \n\n"
+    }
+   },
+   {
+    "wait_ms": 162,
+    "name": "token",
+    "data": {
+     "text": "Follow Cessna Service Bulletin No. SB05-24-01, dated January 31, 20"
+    }
+   },
+   {
+    "wait_ms": 32,
+    "name": "token",
+    "data": {
+     "text": "05 [S3]."
+    }
+   },
+   {
+    "wait_ms": 27,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1696,
+     "detail": {
+      "input": 2174,
+      "output": 76
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 14,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "You must replace any incorrect amperage (amp) circuit breaker with the required 40-amp circuit breaker [S1, S3]. \n\nDo this replacement before further flight after the inspection [S3]. \n\nFollow Cessna Service Bulletin No. SB05-24-01, dated January 31, 2005 [S3].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2748,
+       "page": 1,
+       "bbox": [
+        398.9999,
+        60.863,
+        565.8869,
+        387.7666
+       ],
+       "boxes": [
+        {
+         "page": 1,
+         "bbox": [
+          222,
+          734.2418,
+          299.319,
+          740.2418
+         ]
+        },
+        {
+         "page": 1,
+         "bbox": [
+          398.9999,
+          60.863,
+          565.8869,
+          387.7666
+         ]
+        },
+        {
+         "page": 1,
+         "bbox": [
+          398.9999,
+          388.7665,
+          565.2623,
+          641.3674
+         ]
+        },
+        {
+         "page": 1,
+         "bbox": [
+          398.9992,
+          642.3673,
+          564.9529,
+          741.2665
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          45,
+          59.863,
+          209.9227,
+          131.1629
+         ]
+        }
+       ],
+       "condition": null
+      },
+      {
+       "source": "S3",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2782,
+       "page": 3,
+       "bbox": [
+        45.3,
+        390.6559,
+        566.9632,
+        487.356
+       ],
+       "boxes": [
+        {
+         "page": 3,
+         "bbox": [
+          399,
+          362.8159,
+          557.532,
+          379.8159
+         ]
+        },
+        {
+         "page": 3,
+         "bbox": [
+          45.3,
+          390.6559,
+          566.9632,
+          487.356
+         ]
+        },
+        {
+         "page": 3,
+         "bbox": [
+          45.3,
+          496.656,
+          454.7416,
+          531.656
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if I find another size?",
+  "model": "172S",
+  "serial": "172S9500",
+  "after": "Which size of circuit breaker belongs in the main power box?",
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:37.643259+00",
+  "input_tokens": 1950,
+  "output_tokens": 64,
+  "cost_usd": "0.003405",
+  "latency_ms": 3952,
+  "events": [
+   {
+    "wait_ms": 756,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 756,
+     "detail": {
+      "text": "Cessna 172S, serial number 172S9500: Which size of circuit breaker belongs in the main power box? What if I find another size?"
+     }
+    }
+   },
+   {
+    "wait_ms": 18,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 18,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2795,
+        "document": "2005-13-10",
+        "page": 1,
+        "similarity": 0.769
+       },
+       {
+        "chunk_id": 2798,
+        "document": "2005-13-10",
+        "page": 2,
+        "similarity": 0.759
+       },
+       {
+        "chunk_id": 2809,
+        "document": "2005-13-10",
+        "page": 3,
+        "similarity": 0.757
+       },
+       {
+        "chunk_id": 2799,
+        "document": "2005-13-10",
+        "page": 2,
+        "similarity": 0.754
+       },
+       {
+        "chunk_id": 2796,
+        "document": "2005-13-10",
+        "page": 1,
+        "similarity": 0.744
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 3164,
+    "name": "token",
+    "data": {
+     "text": "The main electrical power junction box requires a 40-amp circuit breaker, which is an electrical safety switch"
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "token",
+    "data": {
+     "text": " [S1, S2, S3]. \n\nIf you find an incorrect amperage circuit breaker, you must replace it"
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "token",
+    "data": {
+     "text": " with the required 40-amp circuit breaker before further flight [S3]."
+    }
+   },
+   {
+    "wait_ms": 12,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 3178,
+     "detail": {
+      "input": 1950,
+      "output": 64
+     }
+    }
+   },
+   {
+    "wait_ms": 8,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "The main electrical power junction box requires a 40-amp circuit breaker, which is an electrical safety switch [S1, S2, S3]. \n\nIf you find an incorrect amperage circuit breaker, you must replace it with the required 40-amp circuit breaker before further flight [S3].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2795,
+       "page": 1,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S2",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2798,
+       "page": 2,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S3",
+       "document_id": 42,
+       "document": "2005-13-10",
+       "chunk_id": 2809,
+       "page": 3,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "How often must the seat rails be inspected?",
+  "model": "172N",
+  "serial": "17273000",
+  "after": null,
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:41.949858+00",
+  "input_tokens": 7405,
+  "output_tokens": 412,
+  "cost_usd": "0.007371",
+  "latency_ms": 4297,
+  "events": [
+   {
+    "wait_ms": 5,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 5,
+     "detail": {
+      "allowed": [
+       "2001-23-03",
+       "2011-10-09",
+       "2020-18-01",
+       "SHOP-JOBS"
+      ],
+      "replaced": []
+     }
+    }
+   },
+   {
+    "wait_ms": 992,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 990,
+     "detail": {
+      "standalone_question": "How often must the seat rails be inspected?",
+      "search_queries": [
+       "What is the inspection interval for the seat rails?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 556,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 556,
+     "detail": {
+      "text": "Cessna 172N, serial number 17273000: What is the inspection interval for the seat rails?"
+     }
+    }
+   },
+   {
+    "wait_ms": 20,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 20,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3295,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Actions",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 4,
+        "score": 0.0315
+       },
+       {
+        "chunk_id": 3315,
+        "document": "2011-10-09",
+        "page": 8,
+        "section": "Figure 5. Seat rail",
+        "from_search": 1,
+        "by_meaning": 11,
+        "by_words": 2,
+        "score": 0.0302
+       },
+       {
+        "chunk_id": 3279,
+        "document": "2011-10-09",
+        "page": 4,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": 13,
+        "score": 0.0289
+       },
+       {
+        "chunk_id": 3246,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 5,
+        "score": 0.0284
+       },
+       {
+        "chunk_id": 3257,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Request Additional Inspection With Diagrams",
+        "from_search": 1,
+        "by_meaning": 23,
+        "by_words": 7,
+        "score": 0.027
+       },
+       {
+        "chunk_id": 3248,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 15,
+        "score": 0.0255
+       },
+       {
+        "chunk_id": 3268,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Requiring Reinspection After Repair or Replacement of Parts",
+        "from_search": 1,
+        "by_meaning": 18,
+        "by_words": 19,
+        "score": 0.0255
+       },
+       {
+        "chunk_id": 3266,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Frameset?",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 29,
+        "score": 0.0249
+       },
+       {
+        "chunk_id": 3264,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Different Requirements for New Seat Rail Installations",
+        "from_search": 1,
+        "by_meaning": 29,
+        "by_words": 17,
+        "score": 0.0242
+       },
+       {
+        "chunk_id": 3260,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Changing Compliance Based on Frequency of Seat Movement",
+        "from_search": 1,
+        "by_meaning": 28,
+        "by_words": 22,
+        "score": 0.0236
+       },
+       {
+        "chunk_id": 3291,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Applicability",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": null,
+        "score": 0.0164
+       },
+       {
+        "chunk_id": 2905,
+        "document": "2020-18-01",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": null,
+        "score": 0.0154
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 972,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 971,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3295,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Actions",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": 4,
+        "score": 0.0315,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 3246,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 5,
+        "score": 0.0284,
+        "points": 2,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 3248,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 15,
+        "score": 0.0255,
+        "points": 2,
+        "place_before": 6
+       },
+       {
+        "chunk_id": 3268,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Requiring Reinspection After Repair or Replacement of Parts",
+        "from_search": 1,
+        "by_meaning": 18,
+        "by_words": 19,
+        "score": 0.0255,
+        "points": 2,
+        "place_before": 7
+       },
+       {
+        "chunk_id": 3279,
+        "document": "2011-10-09",
+        "page": 4,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": 13,
+        "score": 0.0289,
+        "points": 1,
+        "place_before": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1380,
+    "name": "token",
+    "data": {
+     "text": "You must inspect the seat rails initially within the next 100 flying hours after the last"
+    }
+   },
+   {
+    "wait_ms": 69,
+    "name": "token",
+    "data": {
+     "text": " inspection done following AD 87-20-03 R2 or within the next 12 calendar months"
+    }
+   },
+   {
+    "wait_ms": 135,
+    "name": "token",
+    "data": {
+     "text": " after June 17, 2011, whichever occurs first [S1, S2]. \n\nAfter that"
+    }
+   },
+   {
+    "wait_ms": 89,
+    "name": "token",
+    "data": {
+     "text": ", you must repeat the inspections at intervals not to exceed every 100 flying hours or every 12 months"
+    }
+   },
+   {
+    "wait_ms": 60,
+    "name": "token",
+    "data": {
+     "text": ", whichever occurs first [S1]."
+    }
+   },
+   {
+    "wait_ms": 17,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1750,
+     "detail": {
+      "input": 3012,
+      "output": 101
+     }
+    }
+   },
+   {
+    "wait_ms": 2,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 2,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 12,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "You must inspect the seat rails initially within the next 100 flying hours after the last inspection done following AD 87-20-03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first [S1, S2]. \n\nAfter that, you must repeat the inspections at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3295,
+       "page": 5,
+       "bbox": [
+        222.0,
+        313.848,
+        388.952,
+        512.704
+       ],
+       "boxes": [
+        {
+         "page": 5,
+         "bbox": [
+          222,
+          313.848,
+          388.952,
+          512.704
+         ]
+        },
+        {
+         "page": 5,
+         "bbox": [
+          230,
+          514.2,
+          323.248,
+          522.2
+         ]
+        },
+        {
+         "page": 5,
+         "bbox": [
+          399,
+          301.2,
+          566.8,
+          492.8
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          45,
+          513.2419,
+          212.84,
+          609.0159
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          222,
+          514.0159,
+          388.5,
+          608.9919
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          399,
+          513.9919,
+          563.312,
+          590.5919
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          45,
+          301.016,
+          212.4,
+          318.016
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          222,
+          301.016,
+          380.932,
+          318.016
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          45,
+          557.016,
+          211.556,
+          626.616
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          222,
+          557.016,
+          386.312,
+          626.616
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          399,
+          557.016,
+          566.836,
+          623.816
+         ]
+        },
+        {
+         "page": 8,
+         "bbox": [
+          45,
+          416.016,
+          209.692,
+          626.416
+         ]
+        },
+        {
+         "page": 8,
+         "bbox": [
+          45,
+          627.216,
+          211.556,
+          652.912
+         ]
+        }
+       ],
+       "condition": null
+      },
+      {
+       "source": "S2",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3246,
+       "page": 2,
+       "bbox": [
+        45.0,
+        60.268,
+        212.751,
+        270.4667
+       ],
+       "boxes": [
+        {
+         "page": 1,
+         "bbox": [
+          399,
+          440.2418,
+          565.3167,
+          741.2608
+         ]
+        },
+        {
+         "page": 2,
+         "bbox": [
+          45,
+          60.268,
+          212.751,
+          270.4667
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "How often must the seat rails be inspected?",
+  "model": "172N",
+  "serial": "17273000",
+  "after": null,
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:45.149837+00",
+  "input_tokens": 1857,
+  "output_tokens": 99,
+  "cost_usd": "0.003528",
+  "latency_ms": 3187,
+  "events": [
+   {
+    "wait_ms": 862,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 862,
+     "detail": {
+      "text": "Cessna 172N, serial number 17273000: How often must the seat rails be inspected?"
+     }
+    }
+   },
+   {
+    "wait_ms": 18,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 18,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3352,
+        "document": "2011-10-09",
+        "page": 5,
+        "similarity": 0.809
+       },
+       {
+        "chunk_id": 3357,
+        "document": "2011-10-09",
+        "page": 7,
+        "similarity": 0.743
+       },
+       {
+        "chunk_id": 3356,
+        "document": "2011-10-09",
+        "page": 7,
+        "similarity": 0.742
+       },
+       {
+        "chunk_id": 3351,
+        "document": "2011-10-09",
+        "page": 5,
+        "similarity": 0.741
+       },
+       {
+        "chunk_id": 3085,
+        "document": "2001-23-03",
+        "page": 3,
+        "similarity": 0.74
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1863,
+    "name": "token",
+    "data": {
+     "text": "You must repetitively inspect them at intervals not to exceed every 100 flying"
+    }
+   },
+   {
+    "wait_ms": 101,
+    "name": "token",
+    "data": {
+     "text": " hours or every 12 months, whichever occurs first [S1, S4]. \n\nInitially, you must do these actions within"
+    }
+   },
+   {
+    "wait_ms": 130,
+    "name": "token",
+    "data": {
+     "text": " the next 100 flying hours after the last inspection done following AD 87–20–03"
+    }
+   },
+   {
+    "wait_ms": 124,
+    "name": "token",
+    "data": {
+     "text": " R2 or within the next 12 calendar months after the effective date of this AD, whichever occurs first, unless already done [S4"
+    }
+   },
+   {
+    "wait_ms": 62,
+    "name": "token",
+    "data": {
+     "text": "]."
+    }
+   },
+   {
+    "wait_ms": 27,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2307,
+     "detail": {
+      "input": 1857,
+      "output": 99
+     }
+    }
+   },
+   {
+    "wait_ms": 9,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "You must repetitively inspect them at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S1, S4]. \n\nInitially, you must do these actions within the next 100 flying hours after the last inspection done following AD 87–20–03 R2 or within the next 12 calendar months after the effective date of this AD, whichever occurs first, unless already done [S4].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3352,
+       "page": 5,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S4",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3351,
+       "page": 5,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "And what if there is dirt in them?",
+  "model": "172N",
+  "serial": "17273000",
+  "after": "How often must the seat rails be inspected?",
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:49.138618+00",
+  "input_tokens": 8289,
+  "output_tokens": 257,
+  "cost_usd": "0.008058",
+  "latency_ms": 3979,
+  "events": [
+   {
+    "wait_ms": 6,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 6,
+     "detail": {
+      "allowed": [
+       "2001-23-03",
+       "2011-10-09",
+       "2020-18-01",
+       "SHOP-JOBS"
+      ],
+      "replaced": []
+     }
+    }
+   },
+   {
+    "wait_ms": 685,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 684,
+     "detail": {
+      "standalone_question": "What must be done if there is dirt in the seat rails?",
+      "search_queries": [
+       "What action is required when debris or dirt is found in the seat rails?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 635,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 635,
+     "detail": {
+      "text": "Cessna 172N, serial number 17273000: What action is required when debris or dirt is found in the seat rails?"
+     }
+    }
+   },
+   {
+    "wait_ms": 34,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 34,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3295,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 1,
+        "score": 0.0328
+       },
+       {
+        "chunk_id": 3315,
+        "document": "2011-10-09",
+        "page": 8,
+        "section": "Figure 5. Seat rail",
+        "from_search": 1,
+        "by_meaning": 18,
+        "by_words": 3,
+        "score": 0.0287
+       },
+       {
+        "chunk_id": 3293,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 7,
+        "score": 0.0279
+       },
+       {
+        "chunk_id": 3279,
+        "document": "2011-10-09",
+        "page": 4,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 12,
+        "score": 0.0276
+       },
+       {
+        "chunk_id": 3246,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 5,
+        "score": 0.0276
+       },
+       {
+        "chunk_id": 3255,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Request To Remove Models 150, 152, and 188 From Applicability",
+        "from_search": 1,
+        "by_meaning": 23,
+        "by_words": 6,
+        "score": 0.0272
+       },
+       {
+        "chunk_id": 3053,
+        "document": "2001-23-03",
+        "page": 4,
+        "section": "What actions must I accomplish to address this problem?",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 18,
+        "score": 0.026
+       },
+       {
+        "chunk_id": 3248,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": 28,
+        "by_words": 13,
+        "score": 0.0251
+       },
+       {
+        "chunk_id": 3266,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Frameset?",
+        "from_search": 1,
+        "by_meaning": 24,
+        "by_words": 22,
+        "score": 0.0241
+       },
+       {
+        "chunk_id": 3291,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Applicability",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": null,
+        "score": 0.0159
+       },
+       {
+        "chunk_id": 3008,
+        "document": "2001-23-03",
+        "page": 1,
+        "section": "Federal Register",
+        "from_search": 1,
+        "by_meaning": 7,
+        "by_words": null,
+        "score": 0.0149
+       },
+       {
+        "chunk_id": 3264,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Different Requirements for New Seat Rail Installations",
+        "from_search": 1,
+        "by_meaning": null,
+        "by_words": 9,
+        "score": 0.0145
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 842,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 842,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3295,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 1,
+        "score": 0.0328,
+        "points": 3,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 3246,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 5,
+        "score": 0.0276,
+        "points": 2,
+        "place_before": 5
+       },
+       {
+        "chunk_id": 3291,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Applicability",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": null,
+        "score": 0.0159,
+        "points": 2,
+        "place_before": 10
+       },
+       {
+        "chunk_id": 3315,
+        "document": "2011-10-09",
+        "page": 8,
+        "section": "Figure 5. Seat rail",
+        "from_search": 1,
+        "by_meaning": 18,
+        "by_words": 3,
+        "score": 0.0287,
+        "points": 1,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 3293,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 17,
+        "by_words": 7,
+        "score": 0.0279,
+        "points": 1,
+        "place_before": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1756,
+    "name": "token",
+    "data": {
+     "text": "You must remove the dirt or debris before further flight after any inspection where it is found [S1]."
+    }
+   },
+   {
+    "wait_ms": 19,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1775,
+     "detail": {
+      "input": 4020,
+      "output": 21
+     }
+    }
+   },
+   {
+    "wait_ms": 1,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 1,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 6,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "You must remove the dirt or debris before further flight after any inspection where it is found [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3295,
+       "page": 5,
+       "bbox": [
+        222.0,
+        313.848,
+        388.952,
+        512.704
+       ],
+       "boxes": [
+        {
+         "page": 5,
+         "bbox": [
+          222,
+          313.848,
+          388.952,
+          512.704
+         ]
+        },
+        {
+         "page": 5,
+         "bbox": [
+          230,
+          514.2,
+          323.248,
+          522.2
+         ]
+        },
+        {
+         "page": 5,
+         "bbox": [
+          399,
+          301.2,
+          566.8,
+          492.8
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          45,
+          513.2419,
+          212.84,
+          609.0159
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          222,
+          514.0159,
+          388.5,
+          608.9919
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          399,
+          513.9919,
+          563.312,
+          590.5919
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          45,
+          301.016,
+          212.4,
+          318.016
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          222,
+          301.016,
+          380.932,
+          318.016
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          45,
+          557.016,
+          211.556,
+          626.616
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          222,
+          557.016,
+          386.312,
+          626.616
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          399,
+          557.016,
+          566.836,
+          623.816
+         ]
+        },
+        {
+         "page": 8,
+         "bbox": [
+          45,
+          416.016,
+          209.692,
+          626.416
+         ]
+        },
+        {
+         "page": 8,
+         "bbox": [
+          45,
+          627.216,
+          211.556,
+          652.912
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "And what if there is dirt in them?",
+  "model": "172N",
+  "serial": "17273000",
+  "after": "How often must the seat rails be inspected?",
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:51.473684+00",
+  "input_tokens": 1855,
+  "output_tokens": 130,
+  "cost_usd": "0.003758",
+  "latency_ms": 2328,
+  "events": [
+   {
+    "wait_ms": 503,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 503,
+     "detail": {
+      "text": "Cessna 172N, serial number 17273000: How often must the seat rails be inspected? And what if there is dirt in them?"
+     }
+    }
+   },
+   {
+    "wait_ms": 17,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 17,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3352,
+        "document": "2011-10-09",
+        "page": 5,
+        "similarity": 0.821
+       },
+       {
+        "chunk_id": 3351,
+        "document": "2011-10-09",
+        "page": 5,
+        "similarity": 0.754
+       },
+       {
+        "chunk_id": 3357,
+        "document": "2011-10-09",
+        "page": 7,
+        "similarity": 0.742
+       },
+       {
+        "chunk_id": 3356,
+        "document": "2011-10-09",
+        "page": 7,
+        "similarity": 0.735
+       },
+       {
+        "chunk_id": 3325,
+        "document": "2011-10-09",
+        "page": 1,
+        "similarity": 0.732
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1220,
+    "name": "token",
+    "data": {
+     "text": "You must do the initial inspection within the next 100 flying hours after the last inspection"
+    }
+   },
+   {
+    "wait_ms": 87,
+    "name": "token",
+    "data": {
+     "text": " done under AD 87–20–03 R2 or within the next 12 calendar months after June"
+    }
+   },
+   {
+    "wait_ms": 106,
+    "name": "token",
+    "data": {
+     "text": " 17, 2011, whichever occurs first [S2, S5]. \n\nAfter that"
+    }
+   },
+   {
+    "wait_ms": 138,
+    "name": "token",
+    "data": {
+     "text": ", repeat the inspections at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs"
+    }
+   },
+   {
+    "wait_ms": 142,
+    "name": "token",
+    "data": {
+     "text": " first [S1, S2]. \n\nIf dirt or debris is found that may prevent the seat locking pins from engaging, you"
+    }
+   },
+   {
+    "wait_ms": 99,
+    "name": "token",
+    "data": {
+     "text": " must remove it before further flight [S1]."
+    }
+   },
+   {
+    "wait_ms": 18,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1809,
+     "detail": {
+      "input": 1855,
+      "output": 130
+     }
+    }
+   },
+   {
+    "wait_ms": 8,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "You must do the initial inspection within the next 100 flying hours after the last inspection done under AD 87–20–03 R2 or within the next 12 calendar months after June 17, 2011, whichever occurs first [S2, S5]. \n\nAfter that, repeat the inspections at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S1, S2]. \n\nIf dirt or debris is found that may prevent the seat locking pins from engaging, you must remove it before further flight [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3352,
+       "page": 5,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S2",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3351,
+       "page": 5,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S5",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3325,
+       "page": 1,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if I find a crack?",
+  "model": "172N",
+  "serial": "17273000",
+  "after": "How often must the seat rails be inspected?",
+  "role": "technician",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:45:56.237552+00",
+  "input_tokens": 8301,
+  "output_tokens": 506,
+  "cost_usd": "0.009295",
+  "latency_ms": 4751,
+  "events": [
+   {
+    "wait_ms": 7,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 7,
+     "detail": {
+      "allowed": [
+       "2001-23-03",
+       "2011-10-09",
+       "2020-18-01",
+       "SHOP-JOBS"
+      ],
+      "replaced": []
+     }
+    }
+   },
+   {
+    "wait_ms": 678,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 676,
+     "detail": {
+      "standalone_question": "What if I find a crack in the seat rails?",
+      "search_queries": [
+       "What action is required when a crack is found in the seat rails"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 472,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 472,
+     "detail": {
+      "text": "Cessna 172N, serial number 17273000: What action is required when a crack is found in the seat rails"
+     }
+    }
+   },
+   {
+    "wait_ms": 30,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 30,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3315,
+        "document": "2011-10-09",
+        "page": 8,
+        "section": "Figure 5. Seat rail",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 1,
+        "score": 0.0325
+       },
+       {
+        "chunk_id": 3305,
+        "document": "2011-10-09",
+        "page": 7,
+        "section": "Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 5,
+        "score": 0.0318
+       },
+       {
+        "chunk_id": 3279,
+        "document": "2011-10-09",
+        "page": 4,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 12,
+        "score": 0.0282
+       },
+       {
+        "chunk_id": 3293,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Unsafe Condition",
+        "from_search": 1,
+        "by_meaning": 20,
+        "by_words": 8,
+        "score": 0.0272
+       },
+       {
+        "chunk_id": 3255,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Request To Remove Models 150, 152, and 188 From Applicability",
+        "from_search": 1,
+        "by_meaning": 29,
+        "by_words": 7,
+        "score": 0.0262
+       },
+       {
+        "chunk_id": 3264,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Different Requirements for New Seat Rail Installations",
+        "from_search": 1,
+        "by_meaning": 26,
+        "by_words": 9,
+        "score": 0.0261
+       },
+       {
+        "chunk_id": 2950,
+        "document": "2020-18-01",
+        "page": 5,
+        "section": "(i) Corrective Actions",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 18,
+        "score": 0.026
+       },
+       {
+        "chunk_id": 3248,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Discussion",
+        "from_search": 1,
+        "by_meaning": 23,
+        "by_words": 13,
+        "score": 0.0257
+       },
+       {
+        "chunk_id": 3257,
+        "document": "2011-10-09",
+        "page": 2,
+        "section": "Request Additional Inspection With Diagrams",
+        "from_search": 1,
+        "by_meaning": 24,
+        "by_words": 15,
+        "score": 0.0252
+       },
+       {
+        "chunk_id": 3268,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Request Requiring Reinspection After Repair or Replacement of Parts",
+        "from_search": 1,
+        "by_meaning": 19,
+        "by_words": 26,
+        "score": 0.0243
+       },
+       {
+        "chunk_id": 3266,
+        "document": "2011-10-09",
+        "page": 3,
+        "section": "Frameset?",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 25,
+        "score": 0.024
+       },
+       {
+        "chunk_id": 3053,
+        "document": "2001-23-03",
+        "page": 4,
+        "section": "What actions must I accomplish to address this problem?",
+        "from_search": 1,
+        "by_meaning": 28,
+        "by_words": 22,
+        "score": 0.0236
+       },
+       {
+        "chunk_id": 3245,
+        "document": "2011-10-09",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 3,
+        "by_words": null,
+        "score": 0.0159
+       },
+       {
+        "chunk_id": 3291,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Applicability",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": null,
+        "score": 0.0156
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1194,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 1194,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3305,
+        "document": "2011-10-09",
+        "page": 7,
+        "section": "Actions",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 5,
+        "score": 0.0318,
+        "points": 3,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 3315,
+        "document": "2011-10-09",
+        "page": 8,
+        "section": "Figure 5. Seat rail",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 1,
+        "score": 0.0325,
+        "points": 2,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2950,
+        "document": "2020-18-01",
+        "page": 5,
+        "section": "(i) Corrective Actions",
+        "from_search": 1,
+        "by_meaning": 16,
+        "by_words": 18,
+        "score": 0.026,
+        "points": 2,
+        "place_before": 7
+       },
+       {
+        "chunk_id": 3291,
+        "document": "2011-10-09",
+        "page": 5,
+        "section": "Applicability",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": null,
+        "score": 0.0156,
+        "points": 2,
+        "place_before": 14
+       },
+       {
+        "chunk_id": 3279,
+        "document": "2011-10-09",
+        "page": 4,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 12,
+        "score": 0.0282,
+        "points": 1,
+        "place_before": 3
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1589,
+    "name": "token",
+    "data": {
+     "text": "Before further flight, replace the seat rail if cracks exceed the criteria in Figure 5 [S2]."
+    }
+   },
+   {
+    "wait_ms": 187,
+    "name": "token",
+    "data": {
+     "text": " \n\nAccording to Figure 5, you must replace the seat rail if:\n1. Any part of the web or"
+    }
+   },
+   {
+    "wait_ms": 141,
+    "name": "token",
+    "data": {
+     "text": " lower flange is cracked [S3].\n2. Any crack in the crown of the rail goes in any direction other than a"
+    }
+   },
+   {
+    "wait_ms": 118,
+    "name": "token",
+    "data": {
+     "text": " right angle to the rail length [S3].\n3. The total number of cracks on any one rail exceeds four"
+    }
+   },
+   {
+    "wait_ms": 165,
+    "name": "token",
+    "data": {
+     "text": ", or any two cracks are closer than one inch [S3].\n\nReplacing the rail does not end the repetitive inspections [S2]."
+    }
+   },
+   {
+    "wait_ms": 132,
+    "name": "token",
+    "data": {
+     "text": " Also, you cannot use seat rail cargo tie-downs on seat rails that have cracks [S3]."
+    }
+   },
+   {
+    "wait_ms": 37,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 2368,
+     "detail": {
+      "input": 4012,
+      "output": 145
+     }
+    }
+   },
+   {
+    "wait_ms": 2,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 2,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 16,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "Before further flight, replace the seat rail if cracks exceed the criteria in Figure 5 [S2]. \n\nAccording to Figure 5, you must replace the seat rail if:\n1. Any part of the web or lower flange is cracked [S3].\n2. Any crack in the crown of the rail goes in any direction other than a right angle to the rail length [S3].\n3. The total number of cracks on any one rail exceeds four, or any two cracks are closer than one inch [S3].\n\nReplacing the rail does not end the repetitive inspections [S2]. Also, you cannot use seat rail cargo tie-downs on seat rails that have cracks [S3].",
+     "citations": [
+      {
+       "source": "S2",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3305,
+       "page": 7,
+       "bbox": [
+        399.0,
+        557.016,
+        566.836,
+        623.816
+       ],
+       "boxes": [
+        {
+         "page": 5,
+         "bbox": [
+          222,
+          313.848,
+          388.952,
+          512.704
+         ]
+        },
+        {
+         "page": 5,
+         "bbox": [
+          230,
+          514.2,
+          323.248,
+          522.2
+         ]
+        },
+        {
+         "page": 5,
+         "bbox": [
+          399,
+          301.2,
+          566.8,
+          492.8
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          45,
+          513.2419,
+          212.84,
+          609.0159
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          222,
+          514.0159,
+          388.5,
+          608.9919
+         ]
+        },
+        {
+         "page": 6,
+         "bbox": [
+          399,
+          513.9919,
+          563.312,
+          590.5919
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          45,
+          301.016,
+          212.4,
+          318.016
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          222,
+          301.016,
+          380.932,
+          318.016
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          45,
+          557.016,
+          211.556,
+          626.616
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          222,
+          557.016,
+          386.312,
+          626.616
+         ]
+        },
+        {
+         "page": 7,
+         "bbox": [
+          399,
+          557.016,
+          566.836,
+          623.816
+         ]
+        },
+        {
+         "page": 8,
+         "bbox": [
+          45,
+          416.016,
+          209.692,
+          626.416
+         ]
+        },
+        {
+         "page": 8,
+         "bbox": [
+          45,
+          627.216,
+          211.556,
+          652.912
+         ]
+        }
+       ],
+       "condition": null
+      },
+      {
+       "source": "S3",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3315,
+       "page": 8,
+       "bbox": [
+        180.49998,
+        59.160034,
+        431.29996,
+        396.00003
+       ],
+       "boxes": [
+        {
+         "page": 8,
+         "bbox": [
+          180.49998,
+          59.160034,
+          431.29996,
+          396.00003
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What if I find a crack?",
+  "model": "172N",
+  "serial": "17273000",
+  "after": "How often must the seat rails be inspected?",
+  "role": "technician",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:45:58.860005+00",
+  "input_tokens": 1811,
+  "output_tokens": 87,
+  "cost_usd": "0.003369",
+  "latency_ms": 2607,
+  "events": [
+   {
+    "wait_ms": 656,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 656,
+     "detail": {
+      "text": "Cessna 172N, serial number 17273000: How often must the seat rails be inspected? What if I find a crack?"
+     }
+    }
+   },
+   {
+    "wait_ms": 40,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 40,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 3352,
+        "document": "2011-10-09",
+        "page": 5,
+        "similarity": 0.798
+       },
+       {
+        "chunk_id": 3356,
+        "document": "2011-10-09",
+        "page": 7,
+        "similarity": 0.764
+       },
+       {
+        "chunk_id": 2996,
+        "document": "2020-18-01",
+        "page": 6,
+        "similarity": 0.747
+       },
+       {
+        "chunk_id": 3351,
+        "document": "2011-10-09",
+        "page": 5,
+        "similarity": 0.742
+       },
+       {
+        "chunk_id": 2990,
+        "document": "2020-18-01",
+        "page": 5,
+        "similarity": 0.739
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1481,
+    "name": "token",
+    "data": {
+     "text": "Inspect the seat rails at intervals not to exceed every 100 flying hours or every"
+    }
+   },
+   {
+    "wait_ms": 101,
+    "name": "token",
+    "data": {
+     "text": " 12 months, whichever occurs first [S3, S5]. You must visually inspect the seat rails for cracks [S4"
+    }
+   },
+   {
+    "wait_ms": 158,
+    "name": "token",
+    "data": {
+     "text": "]. If there are seat rail cracks that exceed the crack criteria in figure 5, replace the seat rail before further flight"
+    }
+   },
+   {
+    "wait_ms": 146,
+    "name": "token",
+    "data": {
+     "text": " [S4]. Replacing the seat rail does not stop these repeated inspections [S4]."
+    }
+   },
+   {
+    "wait_ms": 24,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1908,
+     "detail": {
+      "input": 1811,
+      "output": 87
+     }
+    }
+   },
+   {
+    "wait_ms": 13,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "Inspect the seat rails at intervals not to exceed every 100 flying hours or every 12 months, whichever occurs first [S3, S5]. You must visually inspect the seat rails for cracks [S4]. If there are seat rail cracks that exceed the crack criteria in figure 5, replace the seat rail before further flight [S4]. Replacing the seat rail does not stop these repeated inspections [S4].",
+     "citations": [
+      {
+       "source": "S3",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3352,
+       "page": 5,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S4",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3356,
+       "page": 7,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      },
+      {
+       "source": "S5",
+       "document_id": 50,
+       "document": "2011-10-09",
+       "chunk_id": 3351,
+       "page": 5,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What does one hour of engine work cost in the workshop?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": null,
+  "role": "manager",
+  "pipeline": "full",
+  "created_at": "2027-01-01 08:46:02.809824+00",
+  "input_tokens": 5877,
+  "output_tokens": 253,
+  "cost_usd": "0.005995",
+  "latency_ms": 3936,
+  "events": [
+   {
+    "wait_ms": 8,
+    "name": "step",
+    "data": {
+     "name": "filter",
+     "ms": 8,
+     "detail": {
+      "allowed": [
+       "2001-06-17",
+       "2004-15-18",
+       "2012-22-01",
+       "2013-11-11",
+       "SHOP-JOBS",
+       "SHOP-PRICES"
+      ],
+      "replaced": [
+       "2000-04-01",
+       "2003-24-13"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1035,
+    "name": "step",
+    "data": {
+     "name": "rewrite",
+     "ms": 1033,
+     "detail": {
+      "standalone_question": "What does one hour of engine work cost in the workshop?",
+      "search_queries": [
+       "What does one hour of engine work cost in the workshop?"
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 498,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 498,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What does one hour of engine work cost in the workshop?"
+     }
+    }
+   },
+   {
+    "wait_ms": 24,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 24,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 1,
+        "score": 0.0325
+       },
+       {
+        "chunk_id": 2901,
+        "document": "SHOP-PRICES",
+        "page": 1,
+        "section": "1 Labor prices",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 6,
+        "score": 0.0315
+       },
+       {
+        "chunk_id": 2380,
+        "document": "2012-22-01",
+        "page": 2,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 5,
+        "score": 0.0308
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 4,
+        "score": 0.0299
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 15,
+        "score": 0.029
+       },
+       {
+        "chunk_id": 2433,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 6,
+        "by_words": 13,
+        "score": 0.0289
+       },
+       {
+        "chunk_id": 3107,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Discussion What events have caused this AD?",
+        "from_search": 1,
+        "by_meaning": 7,
+        "by_words": 12,
+        "score": 0.0288
+       },
+       {
+        "chunk_id": 3109,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "FAA's Determination and an Explanation of the Provisions of this AD What has FAA decided?",
+        "from_search": 1,
+        "by_meaning": 9,
+        "by_words": 23,
+        "score": 0.0265
+       },
+       {
+        "chunk_id": 3100,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "4 Job report 4, rough engine",
+        "from_search": 1,
+        "by_meaning": 13,
+        "by_words": 20,
+        "score": 0.0262
+       },
+       {
+        "chunk_id": 2461,
+        "document": "2013-11-11",
+        "page": 2,
+        "section": "(g) Actions",
+        "from_search": 1,
+        "by_meaning": 27,
+        "by_words": 9,
+        "score": 0.026
+       },
+       {
+        "chunk_id": 2572,
+        "document": "2004-15-18",
+        "page": 2,
+        "section": "What is the cost impact of this AD on owners/operators of the affected airplanes?",
+        "from_search": 1,
+        "by_meaning": 22,
+        "by_words": 14,
+        "score": 0.0257
+       },
+       {
+        "chunk_id": 3112,
+        "document": "2001-06-17",
+        "page": 2,
+        "section": "What does this AD require?",
+        "from_search": 1,
+        "by_meaning": 15,
+        "by_words": 24,
+        "score": 0.0252
+       },
+       {
+        "chunk_id": 3097,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "1 Job report 1, oil pressure switch",
+        "from_search": 1,
+        "by_meaning": 21,
+        "by_words": 19,
+        "score": 0.025
+       },
+       {
+        "chunk_id": 3101,
+        "document": "SHOP-JOBS",
+        "page": 1,
+        "section": "5 Job report 5, lost power on the radios",
+        "from_search": 1,
+        "by_meaning": 25,
+        "by_words": 27,
+        "score": 0.0233
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 843,
+    "name": "step",
+    "data": {
+     "name": "rerank",
+     "ms": 842,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2901,
+        "document": "SHOP-PRICES",
+        "page": 1,
+        "section": "1 Labor prices",
+        "from_search": 1,
+        "by_meaning": 1,
+        "by_words": 6,
+        "score": 0.0315,
+        "points": 2,
+        "place_before": 2
+       },
+       {
+        "chunk_id": 2442,
+        "document": "2013-11-11",
+        "page": 1,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 2,
+        "by_words": 1,
+        "score": 0.0325,
+        "points": 1,
+        "place_before": 1
+       },
+       {
+        "chunk_id": 2380,
+        "document": "2012-22-01",
+        "page": 2,
+        "section": "Costs of Compliance",
+        "from_search": 1,
+        "by_meaning": 5,
+        "by_words": 5,
+        "score": 0.0308,
+        "points": 1,
+        "place_before": 3
+       },
+       {
+        "chunk_id": 3132,
+        "document": "2001-06-17",
+        "page": 3,
+        "section": "What must I do to address this problem?",
+        "from_search": 1,
+        "by_meaning": 10,
+        "by_words": 4,
+        "score": 0.0299,
+        "points": 0,
+        "place_before": 4
+       },
+       {
+        "chunk_id": 3104,
+        "document": "2001-06-17",
+        "page": 1,
+        "section": "Notice details",
+        "from_search": 1,
+        "by_meaning": 4,
+        "by_words": 15,
+        "score": 0.029,
+        "points": 0,
+        "place_before": 5
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1443,
+    "name": "token",
+    "data": {
+     "text": "One hour of engine work costs $136 [S1]. The smallest charge for"
+    }
+   },
+   {
+    "wait_ms": 75,
+    "name": "token",
+    "data": {
+     "text": " this work is 2 hours [S1]."
+    }
+   },
+   {
+    "wait_ms": 9,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1527,
+     "detail": {
+      "input": 2883,
+      "output": 28
+     }
+    }
+   },
+   {
+    "wait_ms": 0,
+    "name": "step",
+    "data": {
+     "name": "check",
+     "ms": 0,
+     "detail": {
+      "problems": []
+     }
+    }
+   },
+   {
+    "wait_ms": 12,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "One hour of engine work costs $136 [S1]. The smallest charge for this work is 2 hours [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 44,
+       "document": "SHOP-PRICES",
+       "chunk_id": 2901,
+       "page": 1,
+       "bbox": [
+        84.0,
+        220.9665,
+        456.1055,
+        284.4665
+       ],
+       "boxes": [
+        {
+         "page": 1,
+         "bbox": [
+          84,
+          220.9665,
+          456.1055,
+          284.4665
+         ]
+        }
+       ],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "question": "What does one hour of engine work cost in the workshop?",
+  "model": "172R",
+  "serial": "17280500",
+  "after": null,
+  "role": "manager",
+  "pipeline": "basic",
+  "created_at": "2027-01-01 08:46:04.930866+00",
+  "input_tokens": 1909,
+  "output_tokens": 27,
+  "cost_usd": "0.003066",
+  "latency_ms": 2108,
+  "events": [
+   {
+    "wait_ms": 601,
+    "name": "step",
+    "data": {
+     "name": "embed",
+     "ms": 601,
+     "detail": {
+      "text": "Cessna 172R, serial number 17280500: What does one hour of engine work cost in the workshop?"
+     }
+    }
+   },
+   {
+    "wait_ms": 16,
+    "name": "step",
+    "data": {
+     "name": "search",
+     "ms": 16,
+     "detail": {
+      "found": [
+       {
+        "chunk_id": 2904,
+        "document": "SHOP-PRICES",
+        "page": 1,
+        "similarity": 0.746
+       },
+       {
+        "chunk_id": 2982,
+        "document": "2020-18-01",
+        "page": 3,
+        "similarity": 0.735
+       },
+       {
+        "chunk_id": 2981,
+        "document": "2020-18-01",
+        "page": 2,
+        "similarity": 0.722
+       },
+       {
+        "chunk_id": 2422,
+        "document": "2012-22-01",
+        "page": 2,
+        "similarity": 0.711
+       },
+       {
+        "chunk_id": 3159,
+        "document": "2001-06-17",
+        "page": 3,
+        "similarity": 0.71
+       }
+      ]
+     }
+    }
+   },
+   {
+    "wait_ms": 1397,
+    "name": "token",
+    "data": {
+     "text": "Engine work costs $136 per hour [S1]. The smallest charge for engine work is"
+    }
+   },
+   {
+    "wait_ms": 66,
+    "name": "token",
+    "data": {
+     "text": " 2 hours [S1]."
+    }
+   },
+   {
+    "wait_ms": 28,
+    "name": "step",
+    "data": {
+     "name": "answer",
+     "ms": 1491,
+     "detail": {
+      "input": 1909,
+      "output": 27
+     }
+    }
+   },
+   {
+    "wait_ms": 6,
+    "name": "done",
+    "data": {
+     "outcome": "answered",
+     "answer": "Engine work costs $136 per hour [S1]. The smallest charge for engine work is 2 hours [S1].",
+     "citations": [
+      {
+       "source": "S1",
+       "document_id": 44,
+       "document": "SHOP-PRICES",
+       "chunk_id": 2904,
+       "page": 1,
+       "bbox": null,
+       "boxes": [],
+       "condition": null
+      }
+     ]
+    }
+   }
+  ]
+ }
+]

@@ -2,7 +2,8 @@
 
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { type Document, type NoticeList, useApi } from "@/lib/api";
-import { newConversation, send } from "@/lib/conversation";
+import { chooseAirplane, newConversation, send } from "@/lib/conversation";
+import { NOT_SAVED, type Saved, savedElsewhere, savedNext, useDemo } from "@/lib/demo";
 import { examplesFor, followUps, MANAGER_QUESTION } from "@/lib/examples";
 import { scrollTo } from "@/lib/scroll";
 import { airplaneStore, type Live, liveStore, roleStore, threadStore } from "@/lib/session";
@@ -11,6 +12,7 @@ import { questionAbout, sentence, shortOf } from "@/lib/text";
 import { useProofLine } from "@/lib/useProofLine";
 import { AirplanePicker } from "./AirplanePicker";
 import { AnswerText } from "./AnswerText";
+import { NextQuestions } from "./NextQuestions";
 import { RoleSwitch } from "./RoleSwitch";
 import { SourceViewer } from "./SourceViewer";
 import { TurnView } from "./TurnView";
@@ -37,6 +39,16 @@ export function Ask() {
     return document.card ? shortOf({ ...document, card: document.card }).name : sentence(document.title);
   };
 
+  // Demo mode offers only questions whose answer is saved.
+  const { ready, saved } = useDemo(role);
+  const savedQuestions = saved && savedNext(saved, airplane, turns);
+  const first = savedQuestions ?? [
+    ...examplesFor(airplane),
+    ...rules.filter((n) => !examplesFor(airplane, n.doc_code).length).map(questionAbout),
+    ...(role === "manager" ? [MANAGER_QUESTION] : []),
+  ];
+  const moreAfter = (question: string) => savedQuestions ?? followUps(airplane, question);
+
   const talking = turns.length > 0 || live !== null;
   const busy = live !== null && !live.error;
   const now = picked.turns === turns.length ? picked : { turn: turns.length - 1, source: 0 };
@@ -55,6 +67,10 @@ export function Ask() {
   const ask = (question: string) => {
     setText("");
     void send(question);
+  };
+  const askElsewhere = (other: Saved) => {
+    chooseAirplane(other);
+    ask(other.question);
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -84,7 +100,11 @@ export function Ask() {
         ) : (
           <div>
             <h1>What do you want to know?</h1>
-            <p>Type a question below, or click one of these.</p>
+            <p>
+              {saved
+                ? "Click one of these questions. The answers are saved."
+                : "Type a question below, or click one of these."}
+            </p>
           </div>
         )}
         <RoleSwitch title="You ask as" />
@@ -103,7 +123,7 @@ export function Ask() {
                 nameOf={nameOf}
                 now={now.turn === i ? now.source : undefined}
                 onSource={(source) => showSource(i, source)}
-                more={i === turns.length - 1 && !live ? followUps(airplane, turn.question) : []}
+                more={i === turns.length - 1 && !live ? moreAfter(turn.question) : []}
                 onAsk={ask}
               />
             ))}
@@ -111,6 +131,8 @@ export function Ask() {
               <LiveTurn
                 live={live}
                 first={!turns.length}
+                saved={savedQuestions ?? []}
+                onAsk={ask}
                 onWriteAgain={() => writeAgain(live.question)}
                 onChangeAirplane={() => {
                   setText(live.question);
@@ -139,13 +161,13 @@ export function Ask() {
       ) : (
         <div className="ask one">
           <section className="turn">
-            <h2>Questions for this airplane</h2>
+            <h2>
+              {ready && !first.length
+                ? "No answer is saved for this airplane."
+                : "Questions for this airplane"}
+            </h2>
             <ul className="tries">
-              {[
-                ...examplesFor(airplane),
-                ...rules.filter((n) => !examplesFor(airplane, n.doc_code).length).map(questionAbout),
-                ...(role === "manager" ? [MANAGER_QUESTION] : []),
-              ].map((question) => (
+              {(ready ? first : []).map((question) => (
                 <li key={question}>
                   <button onClick={() => ask(question)}>
                     {question}
@@ -154,6 +176,26 @@ export function Ask() {
                 </li>
               ))}
             </ul>
+            {saved && (
+              <>
+                <h2>Questions for other airplanes</h2>
+                <ul className="tries">
+                  {savedElsewhere(saved, airplane).map((other) => (
+                    <li key={other.question}>
+                      <button onClick={() => askElsewhere(other)}>
+                        <span>
+                          {other.question}
+                          <small>
+                            Cessna {other.model}, serial number {other.serial}
+                          </small>
+                        </span>
+                        <u>Ask</u>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </section>
         </div>
       )}
@@ -168,9 +210,11 @@ export function Ask() {
           autoComplete="off"
           maxLength={500}
           placeholder={
-            turns.length
-              ? "The app remembers your earlier questions"
-              : "For example: When must I check the seat rails?"
+            saved
+              ? "Only saved questions"
+              : turns.length
+                ? "The app remembers your earlier questions"
+                : "For example: When must I check the seat rails?"
           }
         />
         <button className="btn" disabled={busy}>
@@ -184,16 +228,31 @@ export function Ask() {
 type LiveProps = {
   live: Live;
   first: boolean;
+  /** Demo mode: questions that do have an answer. */
+  saved: string[];
+  onAsk: (question: string) => void;
   onWriteAgain: () => void;
   onChangeAirplane: () => void;
 };
 
 /** The question that is being answered now, or its error. */
-function LiveTurn({ live, first, onWriteAgain, onChangeAirplane }: LiveProps) {
+function LiveTurn({ live, first, saved, onAsk, onWriteAgain, onChangeAirplane }: LiveProps) {
   const Title = first ? "h1" : "h2";
   const done = new Set(live.steps.map((step) => step.name));
   const current = WAITING.find((step) => !done.has(step.name))?.name;
   const otherAirplane = live.error?.startsWith("You selected");
+  if (live.error?.startsWith(NOT_SAVED)) {
+    return (
+      <article className="turn">
+        <Title>{live.question}</Title>
+        <div className="older" role="alert">
+          <b>The answer to this question is not saved.</b>
+          <p>{live.error}</p>
+        </div>
+        <NextQuestions title="These questions have a saved answer" list={saved} onAsk={onAsk} />
+      </article>
+    );
+  }
   return (
     <article className="turn">
       <Title>{live.question}</Title>

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
+import { useDemo } from "@/lib/demo";
+import { roleStore } from "@/lib/session";
 
 const PAGES = [
   { href: "/", name: "My airplane" },
@@ -14,7 +16,7 @@ const PAGES = [
 export function Header() {
   return (
     <>
-      <p className="strip">Demo with 15 notices. Not complete. Not for real maintenance.</p>
+      <Strip />
       <header className="top">
         <Link className="brand" href="/">
           <svg viewBox="0 0 34 30" aria-hidden="true">
@@ -29,6 +31,15 @@ export function Header() {
         </Suspense>
       </header>
     </>
+  );
+}
+
+function Strip() {
+  const { saved } = useDemo(roleStore.useValue());
+  return (
+    <p className="strip">
+      Demo with 15 notices{saved && " and saved answers"}. Not complete. Not for real maintenance.
+    </p>
   );
 }
 
